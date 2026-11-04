@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "text2sql-engine"
+version = "0.1.0"
+description = "Local-first Text-to-SQL engine foundation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3", "psycopg[binary,pool]>=3.2,<4",
+  "sqlglot>=26", "PyYAML>=6,<7", "pgvector>=0.3,<1",
+  "sentence-transformers>=3,<6",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8", "pytest-asyncio>=0.25", "pytest-cov>=6",
+  "hypothesis>=6", "ruff>=0.9", "mypy>=1.14", "pre-commit>=4",
+  "types-PyYAML>=6", "httpx>=0.28,<1", "pre-commit-hooks>=5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/text2sql"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.11"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: requires real PostgreSQL with pgvector (never auto-skipped)"]
+
+[tool.coverage.run]
+source = ["text2sql"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

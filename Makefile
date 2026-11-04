@@ -34,3 +34,7 @@ check: lint typecheck test
 
 run:
 	uv run uvicorn text2sql.api.app:app --reload
+
+.PHONY: db-reset
+db-reset: db-up
+	uv run python -m text2sql.seed.load

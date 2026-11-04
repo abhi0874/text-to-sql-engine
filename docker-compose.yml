@@ -1,6 +1,7 @@
 services:
   db:
     image: pgvector/pgvector:0.8.0-pg17
+    command: ["postgres", "-c", "hba_file=/etc/postgresql/project_hba.conf"]
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
@@ -8,6 +9,7 @@ services:
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
+      - ./docker/project_hba.conf:/etc/postgresql/project_hba.conf:ro
       - postgres_data:/var/lib/postgresql/data
       - ./docker/init/001-enable-vector.sql:/docker-entrypoint-initdb.d/001-enable-vector.sql:ro
     healthcheck:

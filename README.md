@@ -2,8 +2,8 @@
 
 A local-first project for answering business questions over relational data.
 The planned engine combines schema pruning, LLM SQL generation, deterministic AST
-validation, and controlled PostgreSQL execution. Step 0 implements only the
-foundation: configuration, JSON logging, safe errors, and a database-backed health API.
+validation, and controlled PostgreSQL execution. Steps 0–1 implement configuration, JSON logging, safe errors, a database-backed
+health API, a synthetic enterprise schema, and separate database roles.
 
 No measured accuracy, latency, pruning, or safety results exist yet. No generated
 SQL is accepted or executed, and no LLM or embedding model is invoked.
@@ -29,7 +29,7 @@ uv lock --check
 cp .env.example .env
 # Edit .env if using a different local port or credentials.
 docker compose config
-docker compose up -d --wait db
+make db-reset
 docker compose ps
 ```
 
@@ -76,7 +76,7 @@ not constitute full acceptance. No tests contact LLM services or load model weig
 Pre-commit hooks use locked tools from uv. `--all-files` checks Git-tracked files;
 new files must be added to Git first. Optionally run `uv run pre-commit install`.
 The Makefile provides `sync`, `db-up`, `db-down`, `lint`, `format`, `typecheck`,
-`test`, `test-unit`, `check`, and `run`.
+`test`, `test-unit`, `check`, `db-reset`, and `run`.
 
 ## Without Docker
 
@@ -87,7 +87,56 @@ local development user and database (`createuser --pwprompt` and `createdb --own
 can be used); choose your own local credentials. Connect to that database as an
 administrator and run `CREATE EXTENSION IF NOT EXISTS vector;`. Set `DATABASE_URL`
 in your environment or `.env` to its PostgreSQL URL, including database name,
-then run the same API and test commands. This is a development account, not the
-future restricted query role. Docker-specific commands do not apply to this path.
+then run the same API and test commands. Use the stable database/bootstrap name `text2sql_local`, and configure the three
+connection URLs below. Apply the role-specific rules from `docker/project_hba.conf`
+to this dedicated development server's authentication configuration and reload it;
+do not alter an unrelated shared server. Then run `uv run python -m text2sql.seed.load`.
+Docker-specific commands do not apply to this path.
 
 Design decisions and scope are in [docs/DESIGN.md](docs/DESIGN.md).
+
+## Step 1 synthetic database
+
+This is a fully synthetic dataset, **not a public benchmark**. No real personal
+or company data is used. The `business` schema connects customers/accounts, sales,
+products/inventory/procurement, HR, finance, and support/service. Table definitions
+are dependency ordered in `src/text2sql/seed/tables.txt`; generation and loading are
+packaged alongside them so installation and coverage include the tooling.
+
+Copy `.env.example` only on first setup. For an existing Step 0 `.env`, retain its
+local host/port and bootstrap credentials under `BOOTSTRAP_DATABASE_URL`, change
+`DATABASE_URL` to the `text2sql_app` login, and add `QUERY_DATABASE_URL` for
+`text2sql_query`. Supply passwords locally; do not commit them. All three URLs
+must identify the same loopback `text2sql_local` database. Role/schema/database
+names are deliberate stable identifiers. Port selection remains configurable.
+
+`make db-reset` starts the existing Compose database and atomically **destroys and
+rebuilds only the marked `business` schema**, including all its data. It also
+updates project roles and database ACLs, ensures vector, loads fixtures, and
+prints verified table/row counts, seed, and a dataset SHA-256 fingerprint. It
+refuses unmarked business schemas and unrelated database names/hosts. Do not
+store valuable data in this fixture schema. Failed loads roll back the old schema.
+
+Set `DATA_SEED` (default 42) and `DATA_SCALE` (1–20, default 1) in `.env` or the
+environment. The same generator version, seed, and scale produce the same logical
+data; no wall-clock time, external datasets, network providers, or model weights
+are used. Dates begin in 2024. Fingerprints normalize money to two decimal places
+and order records explicitly. Scale changes are for development, not benchmarks.
+
+The application role has CONNECT only; `/health` uses it. The query role has
+CONNECT, business-schema USAGE, and SELECT only, plus default read-only sessions.
+Neither role owns objects or inherits other roles. The bootstrap owner is used
+only for setup and integrity tests. Container authentication rules restrict the
+two roles to the project database, including Unix sockets.
+
+```sh
+make db-reset
+uv run pytest tests/integration tests/security -q
+uv run pytest tests/unit/test_dataset.py::test_determinism -q
+uv run pytest --cov=src/text2sql --cov-report=term-missing
+```
+
+Integration tests intentionally rebuild the local synthetic fixture and verify
+rollback; run them only against the dedicated project database. Permission tests
+send raw SQL directly to PostgreSQL with read-only mode disabled. No AST gate,
+catalog, pruning, LLM generation, safe query executor, evaluation set, or UI exists.

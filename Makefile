@@ -38,3 +38,7 @@ run:
 .PHONY: db-reset
 db-reset: db-up
 	uv run python -m text2sql.seed.load
+
+.PHONY: catalog-refresh
+catalog-refresh:
+	uv run python -m text2sql.catalog.refresh

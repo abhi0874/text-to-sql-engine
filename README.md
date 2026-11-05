@@ -2,8 +2,9 @@
 
 A local-first project for answering business questions over relational data.
 The planned engine combines schema pruning, LLM SQL generation, deterministic AST
-validation, and controlled PostgreSQL execution. Steps 0–1 implement configuration, JSON logging, safe errors, a database-backed
-health API, a synthetic enterprise schema, and separate database roles.
+validation, and controlled PostgreSQL execution. Steps 0–2 implement configuration, JSON logging, safe errors, a database-backed
+health API, a synthetic enterprise schema, separate database roles, and an offline
+schema catalog with incremental refresh.
 
 No measured accuracy, latency, pruning, or safety results exist yet. No generated
 SQL is accepted or executed, and no LLM or embedding model is invoked.
@@ -13,7 +14,8 @@ SQL is accepted or executed, and no LLM or embedding model is invoked.
 Python 3.11+ (use a Python version supported by the locked ML wheels), uv,
 Docker with Compose, and Git. The stack includes FastAPI, Pydantic v2,
 pydantic-settings, psycopg 3, PostgreSQL 17 with pgvector, sqlglot, PyYAML,
-and sentence-transformers. The last three are reserved for future steps.
+and sentence-transformers. sqlglot and PyYAML are reserved for later steps; sentence-transformers is optional
+for local catalog embeddings.
 All dependencies are free; no hosted model account is needed.
 
 ## Local setup
@@ -123,7 +125,7 @@ data; no wall-clock time, external datasets, network providers, or model weights
 are used. Dates begin in 2024. Fingerprints normalize money to two decimal places
 and order records explicitly. Scale changes are for development, not benchmarks.
 
-The application role has CONNECT only; `/health` uses it. The query role has
+The application role has CONNECT and restricted catalog DML; `/health` uses it. The query role has
 CONNECT, business-schema USAGE, and SELECT only, plus default read-only sessions.
 Neither role owns objects or inherits other roles. The bootstrap owner is used
 only for setup and integrity tests. Container authentication rules restrict the
@@ -138,5 +140,62 @@ uv run pytest --cov=src/text2sql --cov-report=term-missing
 
 Integration tests intentionally rebuild the local synthetic fixture and verify
 rollback; run them only against the dedicated project database. Permission tests
-send raw SQL directly to PostgreSQL with read-only mode disabled. No AST gate,
-catalog, pruning, LLM generation, safe query executor, evaluation set, or UI exists.
+send raw SQL directly to PostgreSQL with read-only mode disabled. No AST gate, pruning, SQL generation, safe query executor, evaluation set, or UI exists.
+
+## Step 2 catalog (offline by default)
+
+After configuring the three local connection URLs, run:
+
+```sh
+make db-reset
+make catalog-refresh
+make catalog-refresh
+```
+
+Reset now initializes and clears `catalog.entries` and `catalog.state` atomically
+with the business fixture. Catalog refresh uses the normal application role; it
+never uses bootstrap credentials. The second unchanged refresh reports zero new
+descriptions and embeddings. Per-object fingerprints detect additions, deletions,
+and changes; column changes also invalidate their table representation. Removed
+objects are deleted. A failed refresh rolls back entries and the current schema
+fingerprint together. Missing configured schemas and missing table fixtures fail
+rather than publishing an incomplete catalog.
+
+The version-controlled `src/text2sql/catalog/descriptions.json` contains reviewed
+structural descriptions for every Step 1 table. A minimal completion protocol
+serves these locally. Column descriptions are deterministic renderings of actual
+PostgreSQL types, nullability, defaults, comments, and key membership. Neither
+provider invents undocumented business semantics or calls a network LLM.
+
+`EMBEDDING_PROVIDER=fake` and `EMBEDDING_DIMENSION=16` are defaults. Hash-based fake
+vectors are repeatable test data, **not semantic embeddings**. Ordinary tests and
+catalog acceptance need no Ollama, Gemini, Hugging Face access, or model download.
+No semantic retrieval accuracy, recall, or prompt-token-reduction metrics exist.
+
+An optional sentence-transformers adapter exists. To use a model you already have
+locally, set `EMBEDDING_PROVIDER=sentence-transformers`, `EMBEDDING_MODEL` to its
+local directory, `EMBEDDING_REVISION` to an explicit revision/version you manage,
+and `EMBEDDING_DIMENSION` to its output dimension. Keep
+`EMBEDDING_LOCAL_FILES_ONLY=true` (the default). No model name is hardcoded, and
+model loading is lazy. Missing local files, invalid dimensions, and malformed
+vectors fail explicitly; the adapter never falls back to fake vectors. If you
+replace local model files, update the revision to invalidate stored vectors.
+A user may explicitly disable local-files-only, but acceptance never does so.
+
+`CATALOG_SCHEMAS` is a JSON array of allowed business schemas, defaulting to
+`["business"]`. System, public, and catalog implementation schemas are rejected.
+The application role can manage catalog rows but cannot create/drop catalog tables;
+the query role cannot access catalog storage. Stored vectors have dimension checks
+and provider/model/version provenance. Changing provider, dimension, or description
+revision forces a refresh of affected catalog state.
+
+```sh
+uv run pytest tests/unit/test_catalog_models.py -q
+uv run pytest tests/integration/test_catalog_pg.py -q
+uv run pytest tests/security -q
+uv run pytest --cov=src/text2sql --cov-report=term-missing --cov-fail-under=85
+```
+
+Integration tests reset the disposable local fixture, and DDL probes roll back.
+Run `make catalog-refresh` afterward to populate a catalog cleared by reset tests.
+Step 3 natural-language retrieval and pruning remain unimplemented.

@@ -17,8 +17,8 @@ Ollama evaluation, and an offline UI demonstration are planned. These are design
 intentions, not implemented guarantees.
 
 Step 1 now implements role separation and a generated business schema.
-Step 2+ remains planned and does **not** yet implement
-catalog, pruning, LLM generation, AST gate, safe generated-query execution, retry,
+Step 2 now implements the metadata catalog described below.
+Step 3+ remains planned and does **not** yet implement pruning, LLM generation, AST gate, safe generated-query execution, retry,
 audit, evaluation, or UI. Locking sqlglot, pgvector, and sentence-transformers does
 not invoke them or download model weights. There is no hosted model provider.
 
@@ -118,7 +118,7 @@ come only from settings. Runtime Settings reads the application URL; SetupSettin
 requires and validates all three connections without giving runtime a bootstrap
 connection dependency. Bootstrap and query URLs are SecretStr values.
 
-The app login has CONNECT only. The query login has CONNECT, USAGE on business,
+The app login has CONNECT and, since Step 2, restricted catalog DML. The query login has CONNECT, USAGE on business,
 and SELECT on business tables. Both have no superuser, createdb, createrole,
 replication, bypassrls, or inherited memberships. Objects belong to the trusted
 bootstrap owner. Database PUBLIC CONNECT/CREATE/TEMP and public-schema privileges
@@ -143,3 +143,94 @@ COPY loading, constraints, and row-count checks run in a single transaction;
 exceptions roll everything back. CLI failures use a fixed safe message because
 raw PostgreSQL errors could echo password-changing statements. Reset is destructive
 only for the project's disposable fixture schema; no Docker volumes are removed.
+
+## Step 2 metadata and canonicalization
+
+Frozen Pydantic models represent database identity, tables, ordered columns,
+primary keys, and foreign keys. PostgreSQL 17 pg_class/pg_attribute/pg_constraint
+queries capture format_type (including precision), nullability, default expressions,
+comments, and key arrays expanded WITH ORDINALITY. The allow-list includes only
+configured business schemas. Only ordinary base tables (`relkind=r`) are supported;
+views and partitioned parents are excluded, as are extension-owned relations.
+Catalog/system schemas are explicitly rejected. Metadata access through pg_catalog
+does not require SELECT on business rows.
+
+Canonical UTF-8 JSON uses sorted keys with compact separators and SHA-256. Tables
+sort by schema/name, columns by ordinal/name, and foreign keys by constraint name.
+Composite key column order is preserved because it has relational meaning. The
+whole fingerprint includes database identity; no OIDs, timestamps, Python hashes,
+or physical row ordering appear in it. Stable object IDs are JSON arrays of
+schema/table[/column], avoiding separator collisions for quoted identifiers.
+A typed Drift separates added, removed, changed, and unchanged identities.
+
+Table fingerprints depend on all table metadata. Column fingerprints depend only
+on the column and its participating PK/FKs. Thus a column comment change refreshes
+the column and table, while a table comment change refreshes the table only.
+A new/removed column also refreshes its table. Key changes invalidate participating
+columns and the owning table. Referencing-table descriptions use target identifiers,
+not target descriptions, so target comment changes do not propagate unnecessarily.
+
+## Step 2 descriptions and embedding providers
+
+The LLMClient Protocol exposes only complete(prompt), with a fixture-backed
+implementation. Table description fixtures cover all 67 Step 1 tables and were
+reviewed against the declared entity names, fields, and relationships; they do not
+assert extra business rules. Coverage tests compare fixture keys to real tables.
+Current structural details accompany the table prose. Every column gets a tested,
+deterministic structural description including types, nullability, defaults,
+comments, and PK/FK membership. Unknown table fixtures fail closed; new columns can
+be described from their actual metadata. Changing fixtures invalidates the global
+description revision (a hash of fixture contents plus rendering version).
+
+Fake embeddings use SHA-256 of dimension index plus UTF-8 text, mapped to finite
+float values. They are stable across processes/machines, with no semantic claim.
+The real adapter lazily imports sentence-transformers, constructs the configured
+model on CPU with trust_remote_code disabled, calls eval, and encodes with
+normalization. Local-files-only defaults on. Configuration requires an explicit
+model and revision for the real provider. Local model file changes require the
+operator to change that revision. The real path is tested with an injected backend,
+including NumPy output, without importing the actual model stack or fetching files.
+Both paths enforce batch count, dimension, and finite float32-compatible values.
+
+## Step 2 storage and privileges
+
+Bootstrap owns the dedicated catalog schema and its two tables; the application
+role receives USAGE and SELECT/INSERT/UPDATE/DELETE only, with no CREATE, TRUNCATE,
+ALTER, DROP, or ownership. It also receives USAGE on public so it can use the
+already installed vector type/functions; public CREATE remains revoked. The query
+role and PUBLIC receive no catalog privileges. Real denial tests cover these
+boundaries and preserve every Step 1 mutation test.
+
+Entries store object identity/type, metadata fingerprint, description, provider
+provenance, dimension, vector, and refresh timestamp. State stores one committed
+whole-schema fingerprint and refresh timestamp. Raw metadata is reconstructed by
+introspection, not redundantly copied into storage. Provenance includes fake
+algorithm version or sentence-transformers package/model/revision, normalization,
+device, dimension, and description revision. Timestamp fields are operational state,
+not fingerprint inputs or a request audit log.
+
+pgvector 0.8.0 supports unconstrained vector columns. We use that representation
+with a per-row CHECK vector_dims(embedding)=dimension and dimension bounds. Python
+also validates batches before writes. This permits model dimension changes without
+DDL; provenance changes force all entries to refresh atomically. No vector index
+or application similarity-search feature exists yet. A real self-distance and
+round-trip test proves storage validity only. Future indexed retrieval will need
+to choose dimension-specific indexing and homogeneous provider filters.
+
+## Step 2 refresh and reset transactions
+
+Application refresh uses a REPEATABLE READ transaction and the same advisory
+transaction lock as database reset. It introspects, plans changes, describes and
+embeds changed/new objects only, upserts entries, removes missing objects, then
+updates state. Failures in metadata, fixtures, embeddings, validation, or SQL roll
+back the transaction; tests inject a final state-write failure after entry writes.
+Concurrent schema modifications outside the controlled setup flow may cause a
+transaction error and require an explicit rerun; no automatic retry is implemented.
+An unchanged refresh does no description or embedding work, though it records the
+successful check time. Provider/description version changes trigger recomputation.
+
+`make db-reset` initializes catalog DDL and clears all catalog state within the
+same transaction as the synthetic business rebuild. It never leaves an old catalog
+fingerprint attached to newly reset data. Integration tests verify this lifecycle,
+real DDL drift, removal, incremental call counts, and rollback. No Step 3 retrieval,
+foreign-key expansion, pruning, quality metrics, or SQL-generation features exist.

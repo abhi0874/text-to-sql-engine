@@ -18,7 +18,8 @@ intentions, not implemented guarantees.
 
 Step 1 now implements role separation and a generated business schema.
 Step 2 now implements the metadata catalog described below.
-Step 3+ remains planned and does **not** yet implement pruning, LLM generation, AST gate, safe generated-query execution, retry,
+Step 3 implements retrieval/pruning as described below.
+Later steps do **not** yet implement LLM generation, AST gate, safe generated-query execution, retry,
 audit, evaluation, or UI. Locking sqlglot, pgvector, and sentence-transformers does
 not invoke them or download model weights. There is no hosted model provider.
 
@@ -232,5 +233,102 @@ successful check time. Provider/description version changes trigger recomputatio
 `make db-reset` initializes catalog DDL and clears all catalog state within the
 same transaction as the synthetic business rebuild. It never leaves an old catalog
 fingerprint attached to newly reset data. Integration tests verify this lifecycle,
-real DDL drift, removal, incremental call counts, and rollback. No Step 3 retrieval,
-foreign-key expansion, pruning, quality metrics, or SQL-generation features exist.
+real DDL drift, removal, incremental call counts, and rollback. Step 3 adds bounded retrieval/pruning and a focused retrieval benchmark below.
+SQL generation and the Step 4 AST gate remain absent.
+
+## Step 3 ranking and catalog compatibility
+
+Application-role PostgreSQL queries use pgvector 0.8.0 `<=>` cosine distance in
+ascending order, with identity COLLATE "C" as the secondary order. Similarity is
+reported as 1 minus distance. Table queries require kind='table'; column queries
+require kind='column' and identities from only final selected tables. A windowed
+query bounds candidates per table. Vectors stay in PostgreSQL; only scores and
+metadata are returned to Python. There is no ANN index at this scale.
+
+Before ranking, the transaction verifies the current schema fingerprint, exact
+catalog object identity/fingerprint/kind coverage, embedding dimension, and provider
+and description provenance. Mismatches fail closed and require explicit refresh.
+Pruning takes the shared form of the catalog/reset advisory lock in a REPEATABLE READ
+transaction. One validated, nonzero question vector is reused for table and column
+ranking. Semantic evaluation reuses it for all requested recall k values as well.
+No model downloads occur in evaluation: only the real local-files-only provider is
+accepted. CPU/eval/normalized inference uses the Step 2 adapter. Stability is tested
+on the acceptance machine, not asserted bit-identical across hardware/backends.
+
+Catalog refresh now distinguishes metadata/description changes from provider-only
+changes. Provider/dimension changes reuse stored descriptions when metadata and the
+fixture/rendering revision match, then regenerate vectors atomically. Description
+changes still regenerate both. This avoids unnecessary descriptions during a fake
+to real provider transition without mixing catalog and question vector spaces.
+
+## Step 3 bounded FK connection forest
+
+Graph nodes are schema/table identities. Each FK is traversable in either direction,
+while its original source, ordered composite columns, referenced columns, and
+constraint name remain intact. Only references within the allowed metadata snapshot
+are usable. Neighbor identities and full edge identities provide stable tie-breaking.
+
+Start with the highest-ranked semantic table. For each remaining candidate in rank
+order, breadth-first search finds the shortest path to the current selected set,
+limited to max_join_hops. One visited set per search prevents cycle enumeration.
+Accept the path only if final capacity remains, reserving space for all semantic
+candidates. This incremental approximation avoids unioning every pairwise path.
+It is deterministic, not an optimal Steiner solver. The shortest chosen path can
+be rejected by the budget even if a different connection strategy might fit.
+
+If a candidate cannot connect within hop/table bounds, keep it as a new component.
+Subsequent searches may attach to that component. Output explicitly records selected
+edges/paths, bridge identities, components, and failed semantic connections. No edge
+is invented between components. This layer provides no cartesian-join suggestion;
+the future AST gate will enforce query safety.
+
+## Step 3 columns and compact context
+
+Keep all PK columns and both sides of every selected FK edge. Add the highest-ranked
+nonmandatory columns, with stable score/name ordering. Defaults allow two optional
+columns on semantic tables and zero on bridges, with a hard total cap of eight.
+Mandatory keys exceeding that cap cause a typed error rather than an invalid
+representation. Limits are validated: top-k 1–50, hops 0–8, final tables 1–100,
+optional columns 0–20, total columns 1–100; final-table capacity must cover top-k.
+The result records scores, reasons, mandatory membership, counts, and budgets.
+
+Both contexts use one serializer: quoted qualified table names, selected columns
+with canonical types/nullability, ordered PKs, and selected FK mappings. Tables
+and edges sort by stable identity; columns retain ordinal order. Full context uses
+all tables/columns/FKs under exactly the same conventions. Descriptions are used
+for retrieval but omitted from both contexts to keep this structural representation
+compact. Neither contains system instructions, examples, SQL-generation rules, or
+retry/safety prompt material.
+
+## Step 3 benchmark and measurement
+
+`synthetic-schema-retrieval-v1` contains 36 manually reviewed questions, six per
+domain, spanning single tables, direct/multiple joins, bridges, cross-domain links,
+and ambiguous vocabulary. Gold sets were authored from the Step 1 schema before
+retrieval was run. They encode required named entities/grouping/relationships;
+there is no gold SQL and no claim to cover every alternative valid query plan.
+Questions with no column annotations support functional key-retention tests but
+no column-recall headline. Gold labels must not change in response to scores.
+
+For each question, recall@k = |gold ∩ first k ranked tables| / |gold|, using distinct
+gold table identities. Report the macro mean over all questions at k=3,5,8,10.
+Separately report final gold coverage after expansion from the configured top-k
+(default 5), mean bridge count, mean final table count, and disconnected-question
+count. Expanded coverage is not called recall@k. No question is excluded for poor
+retrieval or disconnected output.
+
+The explicit evaluation command loads the named cached Transformers tokenizer.
+Counts use encode(add_special_tokens=False, truncation=False) for both full and
+pruned text. Removed tokens = full - pruned; reduction percent = 100*(full-pruned)/full.
+Reject zero full counts and negative counts; negative reduction is preserved if
+pruning ever enlarges a context. Report mean/median/min/max reduction and mean full
+and pruned counts, plus all per-question counts. These are tokenizer-specific schema
+context measurements, not exact Ollama or future generation-model prompt usage.
+
+JSON reports include benchmark hash/version, committed code revision, schema hash,
+provider/model/revision/dimension, package versions, tokenizer identity/revision,
+configuration, refresh counts, aggregate scores, and every per-question ranking,
+selected tables/columns/context, components, and metric. Clean Git state is required
+before evaluation so the recorded revision actually identifies the code. Content-
+addressed filenames preserve history. Fake embeddings and injected counts are used
+only for deterministic algorithm tests, never claimed as semantic quality.

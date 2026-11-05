@@ -1,0 +1,395 @@
+{
+  "version": "synthetic-schema-retrieval-v1",
+  "construction": "36 manually reviewed questions and gold sets from Step 1 relationships; no gold SQL, no algorithm-derived labels. Each domain has six questions. These are required tables for the stated names/grouping/relationships, not every plausible alternative query.",
+  "items": [
+    {
+      "id": "customers-01-01",
+      "domain": "customers",
+      "category": "single",
+      "question": "How many customers are in each status?",
+      "gold_tables": [
+        "business.customers"
+      ]
+    },
+    {
+      "id": "customers-01-02",
+      "domain": "customers",
+      "category": "direct",
+      "question": "List customer names and their segment names.",
+      "gold_tables": [
+        "business.customers",
+        "business.customer_segments"
+      ]
+    },
+    {
+      "id": "customers-01-03",
+      "domain": "customers",
+      "category": "multi",
+      "question": "Count customers by the region of their sales territory.",
+      "gold_tables": [
+        "business.customers",
+        "business.territories",
+        "business.regions"
+      ]
+    },
+    {
+      "id": "customers-01-04",
+      "domain": "customers",
+      "category": "cross",
+      "question": "Which employees own customer accounts in each segment?",
+      "gold_tables": [
+        "business.customers",
+        "business.employees",
+        "business.customer_segments"
+      ]
+    },
+    {
+      "id": "customers-01-05",
+      "domain": "customers",
+      "category": "bridge",
+      "question": "Show customer contact names alongside the names of their account owners.",
+      "gold_tables": [
+        "business.customer_contacts",
+        "business.customers",
+        "business.employees"
+      ]
+    },
+    {
+      "id": "customers-01-06",
+      "domain": "customers",
+      "category": "ambiguous",
+      "question": "Which customer names have account contracts ending during 2026?",
+      "gold_tables": [
+        "business.account_contracts",
+        "business.customers"
+      ]
+    },
+    {
+      "id": "sales-02-01",
+      "domain": "sales",
+      "category": "single",
+      "question": "Count sales orders by order status and date.",
+      "gold_tables": [
+        "business.orders"
+      ]
+    },
+    {
+      "id": "sales-02-02",
+      "domain": "sales",
+      "category": "direct",
+      "question": "What is the quantity times price total for each sales order, alongside its order status?",
+      "gold_tables": [
+        "business.orders",
+        "business.order_items"
+      ]
+    },
+    {
+      "id": "sales-02-03",
+      "domain": "sales",
+      "category": "multi",
+      "question": "Which product names have the highest quantities on sales orders?",
+      "gold_tables": [
+        "business.order_items",
+        "business.products"
+      ]
+    },
+    {
+      "id": "sales-02-04",
+      "domain": "sales",
+      "category": "cross",
+      "question": "Show ordered product quantities by customer segment.",
+      "gold_tables": [
+        "business.order_items",
+        "business.orders",
+        "business.customers",
+        "business.customer_segments"
+      ]
+    },
+    {
+      "id": "sales-02-05",
+      "domain": "sales",
+      "category": "bridge",
+      "question": "Which campaigns are associated with quoted opportunities?",
+      "gold_tables": [
+        "business.campaigns",
+        "business.leads",
+        "business.opportunities",
+        "business.quotes"
+      ]
+    },
+    {
+      "id": "sales-02-06",
+      "domain": "sales",
+      "category": "ambiguous",
+      "question": "Compare quantities on sales order items with quantities on purchase order items by product.",
+      "gold_tables": [
+        "business.products",
+        "business.order_items",
+        "business.purchase_order_items"
+      ]
+    },
+    {
+      "id": "products-03-01",
+      "domain": "products",
+      "category": "single",
+      "question": "List products with their listed prices.",
+      "gold_tables": [
+        "business.products"
+      ]
+    },
+    {
+      "id": "products-03-02",
+      "domain": "products",
+      "category": "direct",
+      "question": "Show each product name and its category name.",
+      "gold_tables": [
+        "business.products",
+        "business.product_categories"
+      ]
+    },
+    {
+      "id": "products-03-03",
+      "domain": "products",
+      "category": "multi",
+      "question": "What stock quantity is held for each product in each warehouse?",
+      "gold_tables": [
+        "business.inventory",
+        "business.products",
+        "business.warehouse_bins",
+        "business.warehouses"
+      ]
+    },
+    {
+      "id": "products-03-04",
+      "domain": "products",
+      "category": "cross",
+      "question": "Which employees buy purchase orders from each supplier?",
+      "gold_tables": [
+        "business.purchase_orders",
+        "business.employees",
+        "business.suppliers"
+      ]
+    },
+    {
+      "id": "products-03-05",
+      "domain": "products",
+      "category": "bridge",
+      "question": "Show inventory quantities by the country of the warehouse site.",
+      "gold_tables": [
+        "business.inventory",
+        "business.warehouse_bins",
+        "business.warehouses",
+        "business.sites",
+        "business.countries"
+      ]
+    },
+    {
+      "id": "products-03-06",
+      "domain": "products",
+      "category": "ambiguous",
+      "question": "Compare supplier quoted prices for the same product.",
+      "gold_tables": [
+        "business.product_suppliers",
+        "business.products",
+        "business.suppliers"
+      ]
+    },
+    {
+      "id": "hr-04-01",
+      "domain": "hr",
+      "category": "single",
+      "question": "List employees and their salaries.",
+      "gold_tables": [
+        "business.employees"
+      ]
+    },
+    {
+      "id": "hr-04-02",
+      "domain": "hr",
+      "category": "direct",
+      "question": "Show employee names and their job titles.",
+      "gold_tables": [
+        "business.employees",
+        "business.job_titles"
+      ]
+    },
+    {
+      "id": "hr-04-03",
+      "domain": "hr",
+      "category": "multi",
+      "question": "What is the average employee salary in each department?",
+      "gold_tables": [
+        "business.employees",
+        "business.job_titles",
+        "business.departments"
+      ]
+    },
+    {
+      "id": "hr-04-04",
+      "domain": "hr",
+      "category": "cross",
+      "question": "Which employee names have the most assigned support tickets?",
+      "gold_tables": [
+        "business.employees",
+        "business.tickets"
+      ]
+    },
+    {
+      "id": "hr-04-05",
+      "domain": "hr",
+      "category": "bridge",
+      "question": "List employee names with the country of their department site.",
+      "gold_tables": [
+        "business.employees",
+        "business.job_titles",
+        "business.departments",
+        "business.sites",
+        "business.countries"
+      ]
+    },
+    {
+      "id": "hr-04-06",
+      "domain": "hr",
+      "category": "ambiguous",
+      "question": "Compare recorded employee skill ratings with the skills covered by their training courses.",
+      "gold_tables": [
+        "business.employee_skills",
+        "business.skills",
+        "business.training_enrollments",
+        "business.training_courses"
+      ]
+    },
+    {
+      "id": "finance-05-01",
+      "domain": "finance",
+      "category": "single",
+      "question": "Sum invoice amounts by paid, partial, and unpaid status.",
+      "gold_tables": [
+        "business.invoices"
+      ]
+    },
+    {
+      "id": "finance-05-02",
+      "domain": "finance",
+      "category": "direct",
+      "question": "How much has been paid against each invoice, including invoices with no payments?",
+      "gold_tables": [
+        "business.invoices",
+        "business.payments"
+      ]
+    },
+    {
+      "id": "finance-05-03",
+      "domain": "finance",
+      "category": "multi",
+      "question": "Show invoiced amounts for each customer.",
+      "gold_tables": [
+        "business.invoices",
+        "business.orders",
+        "business.customers"
+      ]
+    },
+    {
+      "id": "finance-05-04",
+      "domain": "finance",
+      "category": "cross",
+      "question": "Sum expense item amounts by employee and ledger account.",
+      "gold_tables": [
+        "business.expense_items",
+        "business.expense_reports",
+        "business.employees",
+        "business.ledger_accounts"
+      ]
+    },
+    {
+      "id": "finance-05-05",
+      "domain": "finance",
+      "category": "bridge",
+      "question": "Show payments received by the region of the ordering customer.",
+      "gold_tables": [
+        "business.payments",
+        "business.invoices",
+        "business.orders",
+        "business.customers",
+        "business.territories",
+        "business.regions"
+      ]
+    },
+    {
+      "id": "finance-05-06",
+      "domain": "finance",
+      "category": "ambiguous",
+      "question": "Compare credit note amounts and payment amounts for each invoice, including its invoice status.",
+      "gold_tables": [
+        "business.credit_notes",
+        "business.payments",
+        "business.invoices"
+      ]
+    },
+    {
+      "id": "support-06-01",
+      "domain": "support",
+      "category": "single",
+      "question": "Count support tickets by priority and status.",
+      "gold_tables": [
+        "business.tickets"
+      ]
+    },
+    {
+      "id": "support-06-02",
+      "domain": "support",
+      "category": "direct",
+      "question": "Show customer names with their support ticket priorities.",
+      "gold_tables": [
+        "business.tickets",
+        "business.customers"
+      ]
+    },
+    {
+      "id": "support-06-03",
+      "domain": "support",
+      "category": "multi",
+      "question": "How many tickets in each status have each tag name?",
+      "gold_tables": [
+        "business.tickets",
+        "business.ticket_tag_links",
+        "business.ticket_tags"
+      ]
+    },
+    {
+      "id": "support-06-04",
+      "domain": "support",
+      "category": "cross",
+      "question": "Show service visit dates and assigned employee names for each subscribed customer.",
+      "gold_tables": [
+        "business.service_visits",
+        "business.employees",
+        "business.subscriptions",
+        "business.customers"
+      ]
+    },
+    {
+      "id": "support-06-05",
+      "domain": "support",
+      "category": "bridge",
+      "question": "Show satisfaction ratings grouped by the department responsible for the ticket queue.",
+      "gold_tables": [
+        "business.satisfaction_surveys",
+        "business.tickets",
+        "business.support_queues",
+        "business.departments"
+      ]
+    },
+    {
+      "id": "support-06-06",
+      "domain": "support",
+      "category": "ambiguous",
+      "question": "Compare service plan prices across subscriptions, showing customer names.",
+      "gold_tables": [
+        "business.service_plans",
+        "business.subscriptions",
+        "business.customers"
+      ]
+    }
+  ]
+}

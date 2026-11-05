@@ -2,9 +2,9 @@
 
 A local-first project for answering business questions over relational data.
 The planned engine combines schema pruning, LLM SQL generation, deterministic AST
-validation, and controlled PostgreSQL execution. Steps 0–2 implement configuration, JSON logging, safe errors, a database-backed
+validation, and controlled PostgreSQL execution. Steps 0–3 implement configuration, JSON logging, safe errors, a database-backed
 health API, a synthetic enterprise schema, separate database roles, and an offline
-schema catalog with incremental refresh.
+schema catalog with incremental refresh, and bounded schema pruning.
 
 No measured accuracy, latency, pruning, or safety results exist yet. No generated
 SQL is accepted or executed, and no LLM or embedding model is invoked.
@@ -140,7 +140,7 @@ uv run pytest --cov=src/text2sql --cov-report=term-missing
 
 Integration tests intentionally rebuild the local synthetic fixture and verify
 rollback; run them only against the dedicated project database. Permission tests
-send raw SQL directly to PostgreSQL with read-only mode disabled. No AST gate, pruning, SQL generation, safe query executor, evaluation set, or UI exists.
+send raw SQL directly to PostgreSQL with read-only mode disabled. No AST gate, SQL generation, safe query executor, end-to-end SQL evaluation set, or UI exists.
 
 ## Step 2 catalog (offline by default)
 
@@ -170,7 +170,8 @@ provider invents undocumented business semantics or calls a network LLM.
 `EMBEDDING_PROVIDER=fake` and `EMBEDDING_DIMENSION=16` are defaults. Hash-based fake
 vectors are repeatable test data, **not semantic embeddings**. Ordinary tests and
 catalog acceptance need no Ollama, Gemini, Hugging Face access, or model download.
-No semantic retrieval accuracy, recall, or prompt-token-reduction metrics exist.
+Fake-vector runs do not establish semantic retrieval quality. Step 3 provides a
+separate opt-in real-model retrieval benchmark.
 
 An optional sentence-transformers adapter exists. To use a model you already have
 locally, set `EMBEDDING_PROVIDER=sentence-transformers`, `EMBEDDING_MODEL` to its
@@ -198,4 +199,84 @@ uv run pytest --cov=src/text2sql --cov-report=term-missing --cov-fail-under=85
 
 Integration tests reset the disposable local fixture, and DDL probes roll back.
 Run `make catalog-refresh` afterward to populate a catalog cleared by reset tests.
-Step 3 natural-language retrieval and pruning remain unimplemented.
+Step 3 retrieval and pruning are described below; the Step 4 AST gate remains unimplemented.
+
+## Step 3 schema pruning
+
+The application role embeds a question once, ranks **table-only** catalog vectors
+with PostgreSQL cosine distance, connects selected concepts through bounded FK
+paths, and ranks columns only inside the final table set. Output includes scores,
+semantic/bridge reasons, retained keys, selected FK edges, disconnected components,
+and compact schema text. This is schema context, not a SQL-generation prompt.
+No SQL generation or end-to-end SQL accuracy has been measured.
+
+Defaults: top 5 tables, at most 3 FK hops per connection, at most 12 final tables,
+2 optional semantic columns per table, and at most 8 columns total per table.
+Bridge tables retain keys only unless explicitly configured otherwise. Required
+PK and selected join columns always survive; an impossible mandatory-column budget
+fails explicitly. Unconnected tables remain visible as separate components, with
+no invented relationship or cartesian-join recommendation. The query role never
+gets catalog access.
+
+Run deterministic tests with no model files or network model services:
+
+```sh
+uv run pytest tests/unit/test_pruning_algorithms.py tests/unit/test_pruning_evaluation.py -q
+uv run pytest tests/integration/test_pruning_pg.py -q
+uv run pytest tests/security -q
+uv run pytest --cov=src/text2sql --cov-report=term-missing --cov-fail-under=85
+```
+
+### Explicit local semantic evaluation
+
+The fixed, manually reviewed benchmark is `eval/benchmarks/retrieval-v1.json`: 36
+questions spanning six synthetic-schema domains, with table labels and no gold SQL.
+It is not a public benchmark or the later end-to-end SQL evaluation set. Labels are
+written independently of retrieval output and are not adjusted to improve scores.
+
+Select a free model and verify its license. In ignored `.env`, set `EMBEDDING_MODEL`
+and `EMBEDDING_REVISION` to a pinned model ID/revision. Set `EVALUATION_TOKENIZER`
+and `EVALUATION_TOKENIZER_REVISION` to a matching locally cached tokenizer. Keep
+`EMBEDDING_PROVIDER=fake` for the default catalog workflow. Model acquisition is a
+separate, explicit setup action; neither tests nor `pruning-eval` downloads files.
+The following one-time command can cache a reviewed model into this repository:
+
+```sh
+export HF_HOME="$PWD/.cache/huggingface"
+uv run python - <<'PYMODEL'
+from huggingface_hub import snapshot_download
+from text2sql.catalog.embeddings import CatalogSettings
+s = CatalogSettings()
+assert s.embedding_model and s.embedding_revision
+snapshot_download(s.embedding_model, revision=s.embedding_revision,
+    allow_patterns=["*.json", "*.txt", "1_Pooling/*.json", "model.safetensors"])
+PYMODEL
+```
+
+Commit implementation and benchmark changes before recording results. Then set
+`EMBEDDING_DIMENSION` to the model's actual output dimension and run explicitly:
+
+```sh
+export HF_HOME="$PWD/.cache/huggingface"
+export XDG_CACHE_HOME="$PWD/.cache"
+export MPLCONFIGDIR="$PWD/.cache/matplotlib"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+# Set this in your shell to the configured model's output dimension:
+# export EMBEDDING_DIMENSION=<dimension>
+EMBEDDING_PROVIDER=sentence-transformers make catalog-refresh
+EMBEDDING_PROVIDER=sentence-transformers make pruning-eval
+```
+
+Provider-only refresh reuses unchanged descriptions and re-embeds them transactionally.
+Evaluation checks exact catalog/question provenance and uses the same question vector
+for all rankings. Results record recall@3/5/8/10, coverage after expansion from top-5,
+bridge counts, token counts/reduction distributions, and every question's result.
+Token counts use the named Transformers tokenizer without truncation or special
+tokens; they are **schema-context counts under that tokenizer**, not exact counts
+for a future SQL-generation model. There is no pass threshold for semantic recall.
+
+Result names contain benchmark version, code revision, and a content hash; historical
+files are not overwritten. Committed JSON contains no credentials or absolute model
+paths. Model IDs or repository-relative model directories are supported for recorded
+runs. Commit generated result files before another recorded run. To restore default
+fake catalog vectors, run `EMBEDDING_PROVIDER=fake EMBEDDING_DIMENSION=16 make catalog-refresh`.

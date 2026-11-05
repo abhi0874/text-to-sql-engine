@@ -173,7 +173,11 @@ def test_invalid_vectors(value: object, count: int, dim: int) -> None:
 @pytest.mark.parametrize(
     "overrides",
     [
-        {"embedding_provider": "sentence-transformers"},
+        {
+            "embedding_provider": "sentence-transformers",
+            "embedding_model": None,
+            "embedding_revision": None,
+        },
         {"embedding_dimension": 0},
         {"catalog_schemas": ("catalog",)},
         {"catalog_schemas": ()},

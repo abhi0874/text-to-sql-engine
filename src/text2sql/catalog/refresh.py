@@ -1,5 +1,6 @@
 """Atomic fingerprint-driven catalog refresh with no retrieval feature."""
 
+import json
 from typing import Any
 
 import psycopg
@@ -42,18 +43,31 @@ def refresh_connection(
     provenance = canonical(
         {"embedding": embedder.provenance, "description": describer.revision}
     )
-    stored = {
-        r[0]: digest(r[1] + r[2])
+    previous = {
+        r[0]: r[1:]
         for r in conn.execute(
-            "SELECT identity, fingerprint, provenance FROM catalog.entries"
+            "SELECT identity, fingerprint, provenance, description FROM catalog.entries"
         )
     }
+    stored = {key: digest(row[0] + row[1]) for key, row in previous.items()}
     desired = {
         key: digest(obj.fingerprint + provenance) for key, obj in current.items()
     }
     plan = diff(stored, desired)
     changed = sorted(plan.added + plan.changed)
-    descriptions = [describer.describe(current[key]) for key in changed]
+    descriptions = []
+    description_count = 0
+    for key in changed:
+        old = previous.get(key)
+        if (
+            old is None
+            or old[0] != current[key].fingerprint
+            or (json.loads(old[1])["description"] != describer.revision)
+        ):
+            descriptions.append(describer.describe(current[key]))
+            description_count += 1
+        else:
+            descriptions.append(old[2])
     vectors = (
         validate_vectors(embedder.embed(descriptions), len(changed), embedder.dimension)
         if changed
@@ -97,7 +111,7 @@ def refresh_connection(
         changed=len(plan.changed),
         removed=len(plan.removed),
         unchanged=len(plan.unchanged),
-        descriptions=len(changed),
+        descriptions=description_count,
         embeddings=len(changed),
         total=len(current),
     )

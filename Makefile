@@ -42,3 +42,7 @@ db-reset: db-up
 .PHONY: catalog-refresh
 catalog-refresh:
 	uv run python -m text2sql.catalog.refresh
+
+.PHONY: pruning-eval
+pruning-eval:
+	uv run python -m text2sql.pruning.evaluation

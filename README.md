@@ -280,3 +280,39 @@ files are not overwritten. Committed JSON contains no credentials or absolute mo
 paths. Model IDs or repository-relative model directories are supported for recorded
 runs. Commit generated result files before another recorded run. To restore default
 fake catalog vectors, run `EMBEDDING_PROVIDER=fake EMBEDDING_DIMENSION=16 make catalog-refresh`.
+
+### Recorded semantic retrieval result
+
+The committed [Step 3 result JSON](eval/results/synthetic-schema-retrieval-v1-834db47b55cf-44b95333a6ce.json)
+records all 36 questions of the custom synthetic-schema benchmark under code revision
+`834db47b55cf526e0424b09954db0230d4cd829d`. It uses
+`sentence-transformers/all-MiniLM-L6-v2`, pinned to
+`1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, with 384 dimensions and
+sentence-transformers 5.7.0. The official model metadata identifies an
+[Apache-2.0 license](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
+The model was cached explicitly; the measured run used local files only.
+
+| Measurement | Recorded result |
+|---|---:|
+| Macro table recall@3 | 62.50% |
+| Macro table recall@5 | 70.93% |
+| Macro table recall@8 | 76.44% |
+| Macro table recall@10 | 80.69% |
+| Gold-table coverage after expanding top-5 | 82.82% |
+| Mean bridge / final table count | 0.69 / 5.69 |
+| Disconnected questions | 2 of 36 |
+| Mean / median schema-context token reduction | 93.30% / 93.42% |
+| Minimum / maximum reduction | 91.08% / 94.57% |
+| Mean full / pruned context tokens | 6,111 / 409.25 |
+
+Token counts use that model's pinned tokenizer with Transformers 5.22.1, without
+truncation or special tokens. They do not measure a future SQL-generation model's
+prompt usage. These retrieval results are incomplete: for example, the question
+about ordered quantities by customer segment retrieved several item tables but
+missed customers and segments in the initial top-5. FK expansion cannot reliably
+recover concepts that retrieval omitted. No labels were changed after measurement,
+and no SQL-generation accuracy or public leaderboard result is claimed.
+
+The local database is left with these real catalog embeddings. The documented fake
+refresh command remains available for deterministic tests. Docker must be running
+and its installed CLI/Compose plugin available on your shell's PATH.

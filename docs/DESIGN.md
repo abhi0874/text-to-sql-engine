@@ -332,3 +332,32 @@ selected tables/columns/context, components, and metric. Clean Git state is requ
 before evaluation so the recorded revision actually identifies the code. Content-
 addressed filenames preserve history. Fake embeddings and injected counts are used
 only for deterministic algorithm tests, never claimed as semantic quality.
+
+## Step 3 acceptance observations and limits
+
+The first recorded semantic run is
+`eval/results/synthetic-schema-retrieval-v1-834db47b55cf-44b95333a6ce.json`.
+It preserves the full 36-question benchmark without filtering or relabeling.
+The official Apache-2.0 sentence-transformers model was acquired once into an
+ignored repository cache; runtime evaluation used offline/local-only loading.
+Its exact model/revision, package versions, tokenizer, and configuration are in
+the artifact. No default test acquires or loads this model.
+
+Initial macro recall@5 was 0.7092592593; expanded coverage was 0.8282407407.
+Two questions retained disconnected components. Raw per-question failures show
+that finance and order vocabulary often retrieves multiple related transaction
+or item tables while missing the requested customer, employee, or region entities.
+Likely contributors are the compact general-purpose embedding model and similarity
+ranking against verbose structural descriptions without task-specific training or
+lexical reranking. These are interpretations of the recorded failures, not proven
+causal measurements. Shortest FK paths optimize connectivity, not question-specific
+join semantics, and cannot infer a missing requested concept reliably.
+
+Token reduction is measured with the embedding model's tokenizer, not an SQL model.
+The full context is 6,111 tokens. Transformers warns that this exceeds the model's
+512-token input limit; the full context is only tokenized for counting, never fed
+through that model, and truncation is disabled. Sentence embedding uses the model's
+own sequence-length policy separately. The benchmark has no gold columns, so no
+semantic column-recall score is claimed. No latency or SQL accuracy was measured.
+Three representative questions were pruned twice with the same cached model on the
+acceptance CPU and produced identical results; this is not a cross-hardware claim.

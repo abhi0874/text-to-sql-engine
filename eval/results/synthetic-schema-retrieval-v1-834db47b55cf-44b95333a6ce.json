@@ -1,0 +1,5728 @@
+{
+  "benchmark_version": "synthetic-schema-retrieval-v1",
+  "benchmark_fingerprint": "dcd378f8dd8d18c8c3b20b28d3d69d3bbecaaedf0221e767530d068921fdcacf",
+  "benchmark_items": 36,
+  "code_git_revision": "834db47b55cf526e0424b09954db0230d4cd829d",
+  "catalog_schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+  "embedding_provider": "sentence-transformers",
+  "embedding_provenance": "{\"device\":\"cpu\",\"dimension\":384,\"model\":\"sentence-transformers/all-MiniLM-L6-v2\",\"normalization\":true,\"package\":\"5.7.0\",\"provider\":\"sentence-transformers\",\"revision\":\"1110a243fdf4706b3f48f1d95db1a4f5529b4d41\"}",
+  "packages": {
+    "sentence-transformers": "5.7.0",
+    "transformers": "5.22.1",
+    "torch": "2.15.0",
+    "pgvector": "0.5.1",
+    "psycopg": "3.3.8"
+  },
+  "tokenizer_identifier": "sentence-transformers/all-MiniLM-L6-v2",
+  "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "tokenizer_definition": "Transformers encode; add_special_tokens=False; truncation=False; schema context only",
+  "pruning_configuration": {
+    "table_top_k": 5,
+    "max_join_hops": 3,
+    "max_expanded_tables": 12,
+    "column_candidates_per_table": 2,
+    "bridge_column_candidates": 0,
+    "max_columns_per_table": 8
+  },
+  "recall_k": [
+    3,
+    5,
+    8,
+    10
+  ],
+  "catalog_refresh": {
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "added": 0,
+    "changed": 0,
+    "removed": 0,
+    "unchanged": 322,
+    "descriptions": 0,
+    "embeddings": 0,
+    "total": 322
+  },
+  "aggregate": {
+    "recall_at_k": {
+      "3": 0.625,
+      "5": 0.7092592592592593,
+      "8": 0.7643518518518518,
+      "10": 0.8069444444444445
+    },
+    "expanded_gold_coverage": 0.8282407407407407,
+    "average_bridges": 0.6944444444444444,
+    "average_final_tables": 5.694444444444445,
+    "disconnected_questions": 2,
+    "mean_token_reduction_percent": 93.30306005563737,
+    "median_token_reduction_percent": 93.42169857633775,
+    "min_token_reduction_percent": 91.08165603010964,
+    "max_token_reduction_percent": 94.56717394861725,
+    "mean_full_tokens": 6111.0,
+    "mean_pruned_tokens": 409.25
+  },
+  "per_question": [
+    {
+      "id": "customers-01-01",
+      "question": "How many customers are in each status?",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "tickets"
+          },
+          "distance": 0.6003462314399336,
+          "similarity": 0.3996537685600664
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.6108808881569432,
+          "similarity": 0.3891191118430568
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.6262585966278769,
+          "similarity": 0.37374140337212314
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.6349974274635315,
+          "similarity": 0.3650025725364685
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.6530798168825989,
+          "similarity": 0.34692018311740114
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.6665180723049531,
+          "similarity": 0.3334819276950469
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_segments"
+          },
+          "distance": 0.6762393616509246,
+          "similarity": 0.3237606383490754
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.6943887952334402,
+          "similarity": 0.3056112047665598
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.6966283619403839,
+          "similarity": 0.3033716380596161
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_addresses"
+          },
+          "distance": 0.699571967124939,
+          "similarity": 0.30042803287506104
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.customers",
+        "business.orders",
+        "business.satisfaction_surveys",
+        "business.subscriptions",
+        "business.tickets"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"orders\"]",
+          "[\"business\",\"satisfaction_surveys\"]",
+          "[\"business\",\"subscriptions\"]",
+          "[\"business\",\"tickets\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.customers": [
+          "id",
+          "segment_id",
+          "status"
+        ],
+        "business.orders": [
+          "id",
+          "customer_id",
+          "channel_id",
+          "status"
+        ],
+        "business.satisfaction_surveys": [
+          "id",
+          "ticket_id",
+          "rating",
+          "event_date"
+        ],
+        "business.subscriptions": [
+          "id",
+          "customer_id",
+          "plan_id",
+          "start_date"
+        ],
+        "business.tickets": [
+          "id",
+          "customer_id",
+          "queue_id",
+          "status"
+        ]
+      },
+      "context": "\"business\".\"customers\"(\"id\" integer NOT NULL, \"segment_id\" integer NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"orders\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"channel_id\" integer NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"satisfaction_surveys\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"rating\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"subscriptions\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"plan_id\" integer NOT NULL, \"start_date\" date NOT NULL) PK(\"id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"queue_id\" integer NOT NULL, \"status\" text NOT NULL) PK(\"id\")\nFK \"business\".\"orders\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"subscriptions\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"tickets\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"satisfaction_surveys\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 350,
+        "removed_tokens": 5761,
+        "reduction_percent": 94.27262313860253
+      }
+    },
+    {
+      "id": "customers-01-02",
+      "question": "List customer names and their segment names.",
+      "gold_tables": [
+        "business.customers",
+        "business.customer_segments"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_segments"
+          },
+          "distance": 0.4793549931241553,
+          "similarity": 0.5206450068758447
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_contacts"
+          },
+          "distance": 0.534229600269269,
+          "similarity": 0.465770399730731
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.5363819301128354,
+          "similarity": 0.4636180698871646
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_addresses"
+          },
+          "distance": 0.5697549837973717,
+          "similarity": 0.43024501620262834
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.597540748559102,
+          "similarity": 0.402459251440898
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "account_contracts"
+          },
+          "distance": 0.5991716921823201,
+          "similarity": 0.40082830781767986
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "leads"
+          },
+          "distance": 0.6277549114519463,
+          "similarity": 0.3722450885480537
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.6474713893251777,
+          "similarity": 0.35252861067482233
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_plans"
+          },
+          "distance": 0.6646081310977779,
+          "similarity": 0.33539186890222206
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.6673420567904671,
+          "similarity": 0.3326579432095329
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.customer_addresses",
+        "business.customer_contacts",
+        "business.customer_segments",
+        "business.customers",
+        "business.subscriptions"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"customer_addresses\"]",
+          "[\"business\",\"customer_contacts\"]",
+          "[\"business\",\"customer_segments\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"subscriptions\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.customer_addresses": [
+          "id",
+          "customer_id",
+          "country_id",
+          "name"
+        ],
+        "business.customer_contacts": [
+          "id",
+          "customer_id",
+          "name"
+        ],
+        "business.customer_segments": [
+          "id",
+          "name"
+        ],
+        "business.customers": [
+          "id",
+          "segment_id",
+          "name",
+          "status"
+        ],
+        "business.subscriptions": [
+          "id",
+          "customer_id",
+          "plan_id",
+          "start_date"
+        ]
+      },
+      "context": "\"business\".\"customer_addresses\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"country_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customer_contacts\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customer_segments\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL, \"segment_id\" integer NOT NULL, \"name\" text NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"subscriptions\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"plan_id\" integer NOT NULL, \"start_date\" date NOT NULL) PK(\"id\")\nFK \"business\".\"customer_addresses\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customer_contacts\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"subscriptions\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customers\"(\"segment_id\") -> \"business\".\"customer_segments\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 338,
+        "removed_tokens": 5773,
+        "reduction_percent": 94.46899034527901
+      }
+    },
+    {
+      "id": "customers-01-03",
+      "question": "Count customers by the region of their sales territory.",
+      "gold_tables": [
+        "business.customers",
+        "business.territories",
+        "business.regions"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.5973425267542907,
+          "similarity": 0.40265747324570933
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_addresses"
+          },
+          "distance": 0.6404425501823425,
+          "similarity": 0.35955744981765747
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "territories"
+          },
+          "distance": 0.6666756570339203,
+          "similarity": 0.3333243429660797
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_segments"
+          },
+          "distance": 0.6701955100952239,
+          "similarity": 0.32980448990477607
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "countries"
+          },
+          "distance": 0.6725674764771767,
+          "similarity": 0.32743252352282326
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.677494087517964,
+          "similarity": 0.322505912482036
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "suppliers"
+          },
+          "distance": 0.6899135112762451,
+          "similarity": 0.3100864887237549
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.6911386137522088,
+          "similarity": 0.30886138624779125
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.6934718076305499,
+          "similarity": 0.30652819236945006
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "regions"
+          },
+          "distance": 0.6946416563222797,
+          "similarity": 0.3053583436777203
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "8": 0.6666666666666666,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 0.6666666666666666,
+      "final_tables": [
+        "business.countries",
+        "business.customer_addresses",
+        "business.customer_segments",
+        "business.customers",
+        "business.territories"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"countries\"]",
+          "[\"business\",\"customer_addresses\"]",
+          "[\"business\",\"customer_segments\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"territories\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.countries": [
+          "id",
+          "region_id",
+          "name"
+        ],
+        "business.customer_addresses": [
+          "id",
+          "customer_id",
+          "country_id",
+          "name"
+        ],
+        "business.customer_segments": [
+          "id",
+          "name"
+        ],
+        "business.customers": [
+          "id",
+          "territory_id",
+          "segment_id",
+          "name",
+          "status"
+        ],
+        "business.territories": [
+          "id",
+          "region_id",
+          "name"
+        ]
+      },
+      "context": "\"business\".\"countries\"(\"id\" integer NOT NULL, \"region_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customer_addresses\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"country_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customer_segments\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL, \"territory_id\" integer NOT NULL, \"segment_id\" integer NOT NULL, \"name\" text NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"territories\"(\"id\" integer NOT NULL, \"region_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\nFK \"business\".\"customer_addresses\"(\"country_id\") -> \"business\".\"countries\"(\"id\")\nFK \"business\".\"customer_addresses\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customers\"(\"segment_id\") -> \"business\".\"customer_segments\"(\"id\")\nFK \"business\".\"customers\"(\"territory_id\") -> \"business\".\"territories\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 332,
+        "removed_tokens": 5779,
+        "reduction_percent": 94.56717394861725
+      }
+    },
+    {
+      "id": "customers-01-04",
+      "question": "Which employees own customer accounts in each segment?",
+      "gold_tables": [
+        "business.customers",
+        "business.employees",
+        "business.customer_segments"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "account_contracts"
+          },
+          "distance": 0.5792236328125,
+          "similarity": 0.4207763671875
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.5956865904144393,
+          "similarity": 0.4043134095855607
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_segments"
+          },
+          "distance": 0.6093562724994501,
+          "similarity": 0.3906437275005499
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.620874330893236,
+          "similarity": 0.37912566910676404
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.6315177522280486,
+          "similarity": 0.3684822477719514
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.6554626226425171,
+          "similarity": 0.3445373773574829
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.6672188639640808,
+          "similarity": 0.3327811360359192
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_addresses"
+          },
+          "distance": 0.6712342500686646,
+          "similarity": 0.32876574993133545
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.6736108453737659,
+          "similarity": 0.3263891546262341
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_contacts"
+          },
+          "distance": 0.6801038467760245,
+          "similarity": 0.31989615322397547
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "8": 0.6666666666666666,
+        "10": 0.6666666666666666
+      },
+      "expanded_gold_coverage": 0.6666666666666666,
+      "final_tables": [
+        "business.account_contracts",
+        "business.customer_segments",
+        "business.customers",
+        "business.service_visits",
+        "business.subscriptions"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"account_contracts\"]",
+          "[\"business\",\"customer_segments\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"service_visits\"]",
+          "[\"business\",\"subscriptions\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.account_contracts": [
+          "id",
+          "customer_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.customer_segments": [
+          "id",
+          "name"
+        ],
+        "business.customers": [
+          "id",
+          "segment_id",
+          "owner_id",
+          "name"
+        ],
+        "business.service_visits": [
+          "id",
+          "subscription_id",
+          "employee_id",
+          "event_date"
+        ],
+        "business.subscriptions": [
+          "id",
+          "customer_id",
+          "plan_id",
+          "start_date"
+        ]
+      },
+      "context": "\"business\".\"account_contracts\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"customer_segments\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL, \"segment_id\" integer NOT NULL, \"owner_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"service_visits\"(\"id\" integer NOT NULL, \"subscription_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"subscriptions\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"plan_id\" integer NOT NULL, \"start_date\" date NOT NULL) PK(\"id\")\nFK \"business\".\"account_contracts\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"subscriptions\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customers\"(\"segment_id\") -> \"business\".\"customer_segments\"(\"id\")\nFK \"business\".\"service_visits\"(\"subscription_id\") -> \"business\".\"subscriptions\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 354,
+        "removed_tokens": 5757,
+        "reduction_percent": 94.2071674030437
+      }
+    },
+    {
+      "id": "customers-01-05",
+      "question": "Show customer contact names alongside the names of their account owners.",
+      "gold_tables": [
+        "business.customer_contacts",
+        "business.customers",
+        "business.employees"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_contacts"
+          },
+          "distance": 0.6511633215947935,
+          "similarity": 0.3488366784052065
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_addresses"
+          },
+          "distance": 0.6980981826782227,
+          "similarity": 0.30190181732177734
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "account_contracts"
+          },
+          "distance": 0.7299782037734985,
+          "similarity": 0.27002179622650146
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.7520350517055419,
+          "similarity": 0.24796494829445814
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "supplier_contacts"
+          },
+          "distance": 0.7576687114736053,
+          "similarity": 0.24233128852639474
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "brands"
+          },
+          "distance": 0.7592013323783076,
+          "similarity": 0.24079866762169244
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_segments"
+          },
+          "distance": 0.7723224691248675,
+          "similarity": 0.22767753087513254
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.7854567425898605,
+          "similarity": 0.21454325741013947
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.8127709850345854,
+          "similarity": 0.18722901496541455
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "job_titles"
+          },
+          "distance": 0.8133810683034564,
+          "similarity": 0.18661893169654364
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.3333333333333333,
+        "5": 0.6666666666666666,
+        "8": 0.6666666666666666,
+        "10": 0.6666666666666666
+      },
+      "expanded_gold_coverage": 0.6666666666666666,
+      "final_tables": [
+        "business.account_contracts",
+        "business.countries",
+        "business.customer_addresses",
+        "business.customer_contacts",
+        "business.customers",
+        "business.supplier_contacts",
+        "business.suppliers"
+      ],
+      "bridge_tables": [
+        "business.countries",
+        "business.suppliers"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"account_contracts\"]",
+          "[\"business\",\"countries\"]",
+          "[\"business\",\"customer_addresses\"]",
+          "[\"business\",\"customer_contacts\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"supplier_contacts\"]",
+          "[\"business\",\"suppliers\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.account_contracts": [
+          "id",
+          "customer_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.countries": [
+          "id"
+        ],
+        "business.customer_addresses": [
+          "id",
+          "customer_id",
+          "country_id",
+          "name"
+        ],
+        "business.customer_contacts": [
+          "id",
+          "customer_id",
+          "name"
+        ],
+        "business.customers": [
+          "id",
+          "owner_id",
+          "name"
+        ],
+        "business.supplier_contacts": [
+          "id",
+          "supplier_id",
+          "name"
+        ],
+        "business.suppliers": [
+          "id",
+          "country_id"
+        ]
+      },
+      "context": "\"business\".\"account_contracts\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"countries\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"customer_addresses\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"country_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customer_contacts\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL, \"owner_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"supplier_contacts\"(\"id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"suppliers\"(\"id\" integer NOT NULL, \"country_id\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"customer_addresses\"(\"country_id\") -> \"business\".\"countries\"(\"id\")\nFK \"business\".\"suppliers\"(\"country_id\") -> \"business\".\"countries\"(\"id\")\nFK \"business\".\"account_contracts\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customer_addresses\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customer_contacts\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"supplier_contacts\"(\"supplier_id\") -> \"business\".\"suppliers\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 455,
+        "removed_tokens": 5656,
+        "reduction_percent": 92.55441008018327
+      }
+    },
+    {
+      "id": "customers-01-06",
+      "question": "Which customer names have account contracts ending during 2026?",
+      "gold_tables": [
+        "business.account_contracts",
+        "business.customers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "account_contracts"
+          },
+          "distance": 0.5529765157117528,
+          "similarity": 0.44702348428824723
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.6579726353932669,
+          "similarity": 0.3420273646067331
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_segments"
+          },
+          "distance": 0.6997884303394416,
+          "similarity": 0.3002115696605584
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ledger_accounts"
+          },
+          "distance": 0.7154699605143118,
+          "similarity": 0.2845300394856882
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_addresses"
+          },
+          "distance": 0.7209139036587529,
+          "similarity": 0.27908609634124715
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_contacts"
+          },
+          "distance": 0.7259250475302248,
+          "similarity": 0.2740749524697752
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.7318207803092986,
+          "similarity": 0.26817921969070135
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payment_methods"
+          },
+          "distance": 0.7348598399841877,
+          "similarity": 0.2651401600158123
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.7382898500639463,
+          "similarity": 0.2617101499360537
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_plans"
+          },
+          "distance": 0.7426147767764596,
+          "similarity": 0.2573852232235404
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.5,
+        "5": 0.5,
+        "8": 0.5,
+        "10": 0.5
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.account_contracts",
+        "business.customer_addresses",
+        "business.customer_segments",
+        "business.customers",
+        "business.ledger_accounts",
+        "business.subscriptions"
+      ],
+      "bridge_tables": [
+        "business.customers"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"account_contracts\"]",
+          "[\"business\",\"customer_addresses\"]",
+          "[\"business\",\"customer_segments\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"subscriptions\"]"
+        ],
+        [
+          "[\"business\",\"ledger_accounts\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.account_contracts": [
+          "id",
+          "customer_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.customer_addresses": [
+          "id",
+          "customer_id",
+          "country_id",
+          "name"
+        ],
+        "business.customer_segments": [
+          "id",
+          "name"
+        ],
+        "business.customers": [
+          "id",
+          "segment_id"
+        ],
+        "business.ledger_accounts": [
+          "id",
+          "name"
+        ],
+        "business.subscriptions": [
+          "id",
+          "customer_id",
+          "plan_id",
+          "end_date"
+        ]
+      },
+      "context": "\"business\".\"account_contracts\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"customer_addresses\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"country_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customer_segments\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL, \"segment_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"ledger_accounts\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"subscriptions\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"plan_id\" integer NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\nFK \"business\".\"account_contracts\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customer_addresses\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"subscriptions\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"customers\"(\"segment_id\") -> \"business\".\"customer_segments\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 366,
+        "removed_tokens": 5745,
+        "reduction_percent": 94.01080019636721
+      }
+    },
+    {
+      "id": "sales-02-01",
+      "question": "Count sales orders by order status and date.",
+      "gold_tables": [
+        "business.orders"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "returns"
+          },
+          "distance": 0.6243405789922951,
+          "similarity": 0.3756594210077049
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.6274136526934109,
+          "similarity": 0.3725863473065891
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.6487910868178477,
+          "similarity": 0.3512089131821523
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.6577149441582006,
+          "similarity": 0.34228505584179936
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.6648806929588318,
+          "similarity": 0.3351193070411682
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.6652555069175055,
+          "similarity": 0.33474449308249454
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipments"
+          },
+          "distance": 0.6675797700881958,
+          "similarity": 0.3324202299118042
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.692007452249527,
+          "similarity": 0.307992547750473
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipment_events"
+          },
+          "distance": 0.6946657067935795,
+          "similarity": 0.30533429320642047
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.697254609898007,
+          "similarity": 0.302745390101993
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.employees",
+        "business.goods_receipts",
+        "business.invoices",
+        "business.orders",
+        "business.purchase_orders",
+        "business.returns"
+      ],
+      "bridge_tables": [
+        "business.employees"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"goods_receipts\"]",
+          "[\"business\",\"invoices\"]",
+          "[\"business\",\"orders\"]",
+          "[\"business\",\"purchase_orders\"]",
+          "[\"business\",\"returns\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.employees": [
+          "id"
+        ],
+        "business.goods_receipts": [
+          "id",
+          "purchase_order_id",
+          "warehouse_id",
+          "event_date"
+        ],
+        "business.invoices": [
+          "id",
+          "order_id",
+          "amount",
+          "status"
+        ],
+        "business.orders": [
+          "id",
+          "employee_id",
+          "event_date",
+          "status"
+        ],
+        "business.purchase_orders": [
+          "id",
+          "buyer_id",
+          "event_date",
+          "status"
+        ],
+        "business.returns": [
+          "id",
+          "order_id",
+          "event_date",
+          "status"
+        ]
+      },
+      "context": "\"business\".\"employees\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"goods_receipts\"(\"id\" integer NOT NULL, \"purchase_order_id\" integer NOT NULL, \"warehouse_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"invoices\"(\"id\" integer NOT NULL, \"order_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"orders\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"purchase_orders\"(\"id\" integer NOT NULL, \"buyer_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"returns\"(\"id\" integer NOT NULL, \"order_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\nFK \"business\".\"purchase_orders\"(\"buyer_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"orders\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"invoices\"(\"order_id\") -> \"business\".\"orders\"(\"id\")\nFK \"business\".\"returns\"(\"order_id\") -> \"business\".\"orders\"(\"id\")\nFK \"business\".\"goods_receipts\"(\"purchase_order_id\") -> \"business\".\"purchase_orders\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 426,
+        "removed_tokens": 5685,
+        "reduction_percent": 93.02896416298478
+      }
+    },
+    {
+      "id": "sales-02-02",
+      "question": "What is the quantity times price total for each sales order, alongside its order status?",
+      "gold_tables": [
+        "business.orders",
+        "business.order_items"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.6008458375426621,
+          "similarity": 0.3991541624573379
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.6049137115478516,
+          "similarity": 0.39508628845214844
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.6819034408388465,
+          "similarity": 0.31809655916115354
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.6925195822096347,
+          "similarity": 0.3074804177903653
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.7085659677644982,
+          "similarity": 0.2914340322355018
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.7142660490115846,
+          "similarity": 0.28573395098841536
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.7151942294604485,
+          "similarity": 0.2848057705395515
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.7196227479205872,
+          "similarity": 0.2803772520794128
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipments"
+          },
+          "distance": 0.7322807908058167,
+          "similarity": 0.26771920919418335
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "returns"
+          },
+          "distance": 0.7376122191414554,
+          "similarity": 0.26238778085854464
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.5,
+        "5": 0.5,
+        "8": 0.5,
+        "10": 0.5
+      },
+      "expanded_gold_coverage": 0.5,
+      "final_tables": [
+        "business.invoice_lines",
+        "business.invoices",
+        "business.order_items",
+        "business.products",
+        "business.purchase_order_items",
+        "business.purchase_orders"
+      ],
+      "bridge_tables": [
+        "business.products"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"invoices\"]",
+          "[\"business\",\"order_items\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"purchase_order_items\"]",
+          "[\"business\",\"purchase_orders\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.invoice_lines": [
+          "id",
+          "invoice_id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.invoices": [
+          "id",
+          "amount",
+          "status"
+        ],
+        "business.order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.products": [
+          "id"
+        ],
+        "business.purchase_order_items": [
+          "id",
+          "purchase_order_id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.purchase_orders": [
+          "id",
+          "event_date",
+          "status"
+        ]
+      },
+      "context": "\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoices\"(\"id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"products\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"purchase_order_items\"(\"id\" integer NOT NULL, \"purchase_order_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"purchase_orders\"(\"id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\nFK \"business\".\"invoice_lines\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoice_lines\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"purchase_order_id\") -> \"business\".\"purchase_orders\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 462,
+        "removed_tokens": 5649,
+        "reduction_percent": 92.43986254295532
+      }
+    },
+    {
+      "id": "sales-02-03",
+      "question": "Which product names have the highest quantities on sales orders?",
+      "gold_tables": [
+        "business.order_items",
+        "business.products"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.48810228776321984,
+          "similarity": 0.5118977122367802
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.5075728288206066,
+          "similarity": 0.4924271711793934
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.5857812361978011,
+          "similarity": 0.4142187638021989
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.5894339276034919,
+          "similarity": 0.4105660723965081
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.5997913062821262,
+          "similarity": 0.4002086937178738
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "return_items"
+          },
+          "distance": 0.6026468391453904,
+          "similarity": 0.3973531608546096
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.6203527533377247,
+          "similarity": 0.37964724666227534
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.6220703575527242,
+          "similarity": 0.3779296424472758
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "products"
+          },
+          "distance": 0.6290857561077309,
+          "similarity": 0.3709142438922691
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.6318796339250259,
+          "similarity": 0.3681203660749741
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.5,
+        "5": 0.5,
+        "8": 0.5,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.invoice_lines",
+        "business.order_items",
+        "business.product_suppliers",
+        "business.products",
+        "business.purchase_order_items",
+        "business.quote_items"
+      ],
+      "bridge_tables": [
+        "business.products"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"order_items\"]",
+          "[\"business\",\"product_suppliers\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"purchase_order_items\"]",
+          "[\"business\",\"quote_items\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.invoice_lines": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.product_suppliers": [
+          "id",
+          "product_id",
+          "supplier_id",
+          "price"
+        ],
+        "business.products": [
+          "id"
+        ],
+        "business.purchase_order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.quote_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ]
+      },
+      "context": "\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"product_suppliers\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"product_id\",\"supplier_id\")\n\"business\".\"products\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"purchase_order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"quote_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\nFK \"business\".\"invoice_lines\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"product_suppliers\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"quote_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 460,
+        "removed_tokens": 5651,
+        "reduction_percent": 92.47259041073474
+      }
+    },
+    {
+      "id": "sales-02-04",
+      "question": "Show ordered product quantities by customer segment.",
+      "gold_tables": [
+        "business.order_items",
+        "business.orders",
+        "business.customers",
+        "business.customer_segments"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.5536858705469438,
+          "similarity": 0.44631412945305615
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.5582723915576935,
+          "similarity": 0.4417276084423065
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.6200714933829603,
+          "similarity": 0.3799285066170397
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.6281490769208551,
+          "similarity": 0.3718509230791449
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.6506937652412786,
+          "similarity": 0.34930623475872136
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.6549451854857686,
+          "similarity": 0.34505481451423137
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "return_items"
+          },
+          "distance": 0.6632094188678934,
+          "similarity": 0.3367905811321066
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.6729173557211539,
+          "similarity": 0.32708264427884615
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "products"
+          },
+          "distance": 0.6741460652177234,
+          "similarity": 0.32585393478227664
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.6776752856164807,
+          "similarity": 0.3223247143835193
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.25,
+        "5": 0.25,
+        "8": 0.25,
+        "10": 0.25
+      },
+      "expanded_gold_coverage": 0.25,
+      "final_tables": [
+        "business.invoice_lines",
+        "business.order_items",
+        "business.product_suppliers",
+        "business.products",
+        "business.purchase_order_items",
+        "business.receipt_items"
+      ],
+      "bridge_tables": [
+        "business.products"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"order_items\"]",
+          "[\"business\",\"product_suppliers\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"purchase_order_items\"]",
+          "[\"business\",\"receipt_items\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.invoice_lines": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.product_suppliers": [
+          "id",
+          "product_id",
+          "supplier_id",
+          "price"
+        ],
+        "business.products": [
+          "id"
+        ],
+        "business.purchase_order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.receipt_items": [
+          "id",
+          "receipt_id",
+          "product_id",
+          "quantity"
+        ]
+      },
+      "context": "\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"product_suppliers\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"product_id\",\"supplier_id\")\n\"business\".\"products\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"purchase_order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"receipt_items\"(\"id\" integer NOT NULL, \"receipt_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"invoice_lines\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"product_suppliers\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"receipt_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 456,
+        "removed_tokens": 5655,
+        "reduction_percent": 92.53804614629357
+      }
+    },
+    {
+      "id": "sales-02-05",
+      "question": "Which campaigns are associated with quoted opportunities?",
+      "gold_tables": [
+        "business.campaigns",
+        "business.leads",
+        "business.opportunities",
+        "business.quotes"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quotes"
+          },
+          "distance": 0.6653841237609337,
+          "similarity": 0.3346158762390663
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "campaigns"
+          },
+          "distance": 0.6978305758338819,
+          "similarity": 0.30216942416611814
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "leads"
+          },
+          "distance": 0.7069874159112672,
+          "similarity": 0.29301258408873276
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.7944446302122319,
+          "similarity": 0.20555536978776812
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.8401761949062336,
+          "similarity": 0.15982380509376637
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_plans"
+          },
+          "distance": 0.855762275366512,
+          "similarity": 0.14423772463348805
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "sales_channels"
+          },
+          "distance": 0.8613192604399609,
+          "similarity": 0.13868073956003912
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "opportunities"
+          },
+          "distance": 0.8632698452586209,
+          "similarity": 0.13673015474137906
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_categories"
+          },
+          "distance": 0.865345680949864,
+          "similarity": 0.13465431905013603
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "products"
+          },
+          "distance": 0.8684007015703852,
+          "similarity": 0.13159929842961482
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.75,
+        "5": 0.75,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.campaigns",
+        "business.customers",
+        "business.leads",
+        "business.opportunities",
+        "business.quote_items",
+        "business.quotes",
+        "business.satisfaction_surveys",
+        "business.tickets"
+      ],
+      "bridge_tables": [
+        "business.customers",
+        "business.opportunities",
+        "business.tickets"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"campaigns\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"leads\"]",
+          "[\"business\",\"opportunities\"]",
+          "[\"business\",\"quote_items\"]",
+          "[\"business\",\"quotes\"]",
+          "[\"business\",\"satisfaction_surveys\"]",
+          "[\"business\",\"tickets\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.campaigns": [
+          "id",
+          "name",
+          "budget"
+        ],
+        "business.customers": [
+          "id"
+        ],
+        "business.leads": [
+          "id",
+          "customer_id",
+          "campaign_id",
+          "event_date",
+          "status"
+        ],
+        "business.opportunities": [
+          "id",
+          "lead_id"
+        ],
+        "business.quote_items": [
+          "id",
+          "quote_id",
+          "product_id",
+          "price"
+        ],
+        "business.quotes": [
+          "id",
+          "opportunity_id",
+          "event_date"
+        ],
+        "business.satisfaction_surveys": [
+          "id",
+          "ticket_id",
+          "rating",
+          "event_date"
+        ],
+        "business.tickets": [
+          "id",
+          "customer_id"
+        ]
+      },
+      "context": "\"business\".\"campaigns\"(\"id\" integer NOT NULL, \"name\" text NOT NULL, \"budget\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"leads\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"campaign_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"opportunities\"(\"id\" integer NOT NULL, \"lead_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"quote_items\"(\"id\" integer NOT NULL, \"quote_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"quotes\"(\"id\" integer NOT NULL, \"opportunity_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"satisfaction_surveys\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"rating\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"leads\"(\"campaign_id\") -> \"business\".\"campaigns\"(\"id\")\nFK \"business\".\"leads\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"tickets\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"opportunities\"(\"lead_id\") -> \"business\".\"leads\"(\"id\")\nFK \"business\".\"quotes\"(\"opportunity_id\") -> \"business\".\"opportunities\"(\"id\")\nFK \"business\".\"quote_items\"(\"quote_id\") -> \"business\".\"quotes\"(\"id\")\nFK \"business\".\"satisfaction_surveys\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 533,
+        "removed_tokens": 5578,
+        "reduction_percent": 91.27802323678613
+      }
+    },
+    {
+      "id": "sales-02-06",
+      "question": "Compare quantities on sales order items with quantities on purchase order items by product.",
+      "gold_tables": [
+        "business.products",
+        "business.order_items",
+        "business.purchase_order_items"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.5097371030167218,
+          "similarity": 0.4902628969832782
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.514818220447407,
+          "similarity": 0.485181779552593
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.595307601337265,
+          "similarity": 0.404692398662735
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.6098233032437201,
+          "similarity": 0.39017669675627986
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.6205871557489449,
+          "similarity": 0.37941284425105515
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "return_items"
+          },
+          "distance": 0.6241425351841678,
+          "similarity": 0.37585746481583215
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.6282817568443111,
+          "similarity": 0.3717182431556889
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.6310609422849486,
+          "similarity": 0.3689390577150514
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.6313757661505157,
+          "similarity": 0.3686242338494843
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.6638982100608098,
+          "similarity": 0.33610178993919015
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "8": 0.6666666666666666,
+        "10": 0.6666666666666666
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.order_items",
+        "business.product_suppliers",
+        "business.products",
+        "business.purchase_order_items",
+        "business.quote_items",
+        "business.receipt_items"
+      ],
+      "bridge_tables": [
+        "business.products"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"order_items\"]",
+          "[\"business\",\"product_suppliers\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"purchase_order_items\"]",
+          "[\"business\",\"quote_items\"]",
+          "[\"business\",\"receipt_items\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.product_suppliers": [
+          "id",
+          "product_id",
+          "supplier_id",
+          "price"
+        ],
+        "business.products": [
+          "id"
+        ],
+        "business.purchase_order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.quote_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.receipt_items": [
+          "id",
+          "receipt_id",
+          "product_id",
+          "quantity"
+        ]
+      },
+      "context": "\"business\".\"order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"product_suppliers\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"product_id\",\"supplier_id\")\n\"business\".\"products\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"purchase_order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"quote_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"receipt_items\"(\"id\" integer NOT NULL, \"receipt_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"product_suppliers\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"quote_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"receipt_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 452,
+        "removed_tokens": 5659,
+        "reduction_percent": 92.6035018818524
+      }
+    },
+    {
+      "id": "products-03-01",
+      "question": "List products with their listed prices.",
+      "gold_tables": [
+        "business.products"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "products"
+          },
+          "distance": 0.5657173316815665,
+          "similarity": 0.43428266831843354
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.576159830322275,
+          "similarity": 0.423840169677725
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.5953912976150924,
+          "similarity": 0.40460870238490765
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.5998975038528442,
+          "similarity": 0.40010249614715576
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "return_items"
+          },
+          "distance": 0.6194637275381386,
+          "similarity": 0.3805362724618614
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.6212281214458863,
+          "similarity": 0.37877187855411365
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.6213781761301644,
+          "similarity": 0.37862182386983556
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.6539216247843722,
+          "similarity": 0.3460783752156278
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_categories"
+          },
+          "distance": 0.6738998682618276,
+          "similarity": 0.3261001317381724
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.67610130594953,
+          "similarity": 0.32389869405047
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.order_items",
+        "business.product_suppliers",
+        "business.products",
+        "business.quote_items",
+        "business.return_items"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"order_items\"]",
+          "[\"business\",\"product_suppliers\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"quote_items\"]",
+          "[\"business\",\"return_items\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.product_suppliers": [
+          "id",
+          "product_id",
+          "supplier_id",
+          "price"
+        ],
+        "business.products": [
+          "id",
+          "name",
+          "price"
+        ],
+        "business.quote_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.return_items": [
+          "id",
+          "return_id",
+          "product_id",
+          "quantity"
+        ]
+      },
+      "context": "\"business\".\"order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"product_suppliers\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"product_id\",\"supplier_id\")\n\"business\".\"products\"(\"id\" integer NOT NULL, \"name\" text NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"quote_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"return_items\"(\"id\" integer NOT NULL, \"return_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"product_suppliers\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"quote_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"return_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 384,
+        "removed_tokens": 5727,
+        "reduction_percent": 93.71624938635247
+      }
+    },
+    {
+      "id": "products-03-02",
+      "question": "Show each product name and its category name.",
+      "gold_tables": [
+        "business.products",
+        "business.product_categories"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "products"
+          },
+          "distance": 0.5999778389957114,
+          "similarity": 0.40002216100428856
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_categories"
+          },
+          "distance": 0.617119626150173,
+          "similarity": 0.382880373849827
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.7486799658918404,
+          "similarity": 0.2513200341081596
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "return_items"
+          },
+          "distance": 0.7525801059508179,
+          "similarity": 0.24741989404918208
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.7573409970199463,
+          "similarity": 0.24265900298005372
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "brands"
+          },
+          "distance": 0.7640161356916343,
+          "similarity": 0.2359838643083657
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.7782025635242462,
+          "similarity": 0.22179743647575378
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.778723193483162,
+          "similarity": 0.221276806516838
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.7895295447391539,
+          "similarity": 0.21047045526084607
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.7923971687318578,
+          "similarity": 0.20760283126814216
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.inventory",
+        "business.product_categories",
+        "business.products",
+        "business.receipt_items",
+        "business.return_items"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"inventory\"]",
+          "[\"business\",\"product_categories\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"receipt_items\"]",
+          "[\"business\",\"return_items\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.inventory": [
+          "id",
+          "product_id",
+          "bin_id",
+          "quantity"
+        ],
+        "business.product_categories": [
+          "id",
+          "name"
+        ],
+        "business.products": [
+          "id",
+          "category_id",
+          "name",
+          "price"
+        ],
+        "business.receipt_items": [
+          "id",
+          "receipt_id",
+          "product_id",
+          "quantity"
+        ],
+        "business.return_items": [
+          "id",
+          "return_id",
+          "product_id",
+          "quantity"
+        ]
+      },
+      "context": "\"business\".\"inventory\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"bin_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\n\"business\".\"product_categories\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"products\"(\"id\" integer NOT NULL, \"category_id\" integer NOT NULL, \"name\" text NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"receipt_items\"(\"id\" integer NOT NULL, \"receipt_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\n\"business\".\"return_items\"(\"id\" integer NOT NULL, \"return_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"products\"(\"category_id\") -> \"business\".\"product_categories\"(\"id\")\nFK \"business\".\"inventory\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"receipt_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"return_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 349,
+        "removed_tokens": 5762,
+        "reduction_percent": 94.28898707249223
+      }
+    },
+    {
+      "id": "products-03-03",
+      "question": "What stock quantity is held for each product in each warehouse?",
+      "gold_tables": [
+        "business.inventory",
+        "business.products",
+        "business.warehouse_bins",
+        "business.warehouses"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.4700745660022151,
+          "similarity": 0.5299254339977849
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "stock_movements"
+          },
+          "distance": 0.5317809860836864,
+          "similarity": 0.4682190139163136
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipments"
+          },
+          "distance": 0.5613663494586945,
+          "similarity": 0.43863365054130554
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "warehouse_bins"
+          },
+          "distance": 0.5662696063518524,
+          "similarity": 0.4337303936481476
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.5882765598132269,
+          "similarity": 0.4117234401867731
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.5903794169425964,
+          "similarity": 0.40962058305740356
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.6059019439337292,
+          "similarity": 0.3940980560662708
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.6129430763159343,
+          "similarity": 0.38705692368406575
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "return_items"
+          },
+          "distance": 0.613356278734648,
+          "similarity": 0.38664372126535196
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.613739334718028,
+          "similarity": 0.386260665281972
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.25,
+        "5": 0.5,
+        "8": 0.5,
+        "10": 0.5
+      },
+      "expanded_gold_coverage": 0.75,
+      "final_tables": [
+        "business.employees",
+        "business.inventory",
+        "business.orders",
+        "business.product_suppliers",
+        "business.products",
+        "business.shipments",
+        "business.stock_movements",
+        "business.warehouse_bins"
+      ],
+      "bridge_tables": [
+        "business.employees",
+        "business.orders",
+        "business.products"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"inventory\"]",
+          "[\"business\",\"orders\"]",
+          "[\"business\",\"product_suppliers\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"shipments\"]",
+          "[\"business\",\"stock_movements\"]",
+          "[\"business\",\"warehouse_bins\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.employees": [
+          "id"
+        ],
+        "business.inventory": [
+          "id",
+          "product_id",
+          "bin_id",
+          "quantity"
+        ],
+        "business.orders": [
+          "id",
+          "employee_id"
+        ],
+        "business.product_suppliers": [
+          "id",
+          "product_id",
+          "supplier_id",
+          "price"
+        ],
+        "business.products": [
+          "id"
+        ],
+        "business.shipments": [
+          "id",
+          "order_id",
+          "warehouse_id",
+          "carrier_id"
+        ],
+        "business.stock_movements": [
+          "id",
+          "inventory_id",
+          "employee_id",
+          "quantity",
+          "event_date"
+        ],
+        "business.warehouse_bins": [
+          "id",
+          "warehouse_id",
+          "name"
+        ]
+      },
+      "context": "\"business\".\"employees\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"inventory\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"bin_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\n\"business\".\"orders\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"product_suppliers\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"product_id\",\"supplier_id\")\n\"business\".\"products\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"shipments\"(\"id\" integer NOT NULL, \"order_id\" integer NOT NULL, \"warehouse_id\" integer NOT NULL, \"carrier_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"stock_movements\"(\"id\" integer NOT NULL, \"inventory_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"warehouse_bins\"(\"id\" integer NOT NULL, \"warehouse_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\nFK \"business\".\"inventory\"(\"bin_id\") -> \"business\".\"warehouse_bins\"(\"id\")\nFK \"business\".\"orders\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"stock_movements\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"stock_movements\"(\"inventory_id\") -> \"business\".\"inventory\"(\"id\")\nFK \"business\".\"shipments\"(\"order_id\") -> \"business\".\"orders\"(\"id\")\nFK \"business\".\"inventory\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"product_suppliers\"(\"product_id\") -> \"business\".\"products\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 545,
+        "removed_tokens": 5566,
+        "reduction_percent": 91.08165603010964
+      }
+    },
+    {
+      "id": "products-03-04",
+      "question": "Which employees buy purchase orders from each supplier?",
+      "gold_tables": [
+        "business.purchase_orders",
+        "business.employees",
+        "business.suppliers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.47755131259254646,
+          "similarity": 0.5224486874074535
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.5254930838648618,
+          "similarity": 0.4745069161351382
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.5756286933643397,
+          "similarity": 0.42437130663566025
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.5856300490343482,
+          "similarity": 0.41436995096565177
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.5943632125854492,
+          "similarity": 0.4056367874145508
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "supplier_contacts"
+          },
+          "distance": 0.5943741975538192,
+          "similarity": 0.40562580244618085
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.6064973473548889,
+          "similarity": 0.3935026526451111
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "brands"
+          },
+          "distance": 0.6272482796163386,
+          "similarity": 0.37275172038366144
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipments"
+          },
+          "distance": 0.6447819769382477,
+          "similarity": 0.3552180230617523
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.6581247558445005,
+          "similarity": 0.3418752441554995
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "8": 0.3333333333333333,
+        "10": 0.3333333333333333
+      },
+      "expanded_gold_coverage": 0.3333333333333333,
+      "final_tables": [
+        "business.goods_receipts",
+        "business.order_items",
+        "business.product_suppliers",
+        "business.products",
+        "business.purchase_order_items",
+        "business.purchase_orders"
+      ],
+      "bridge_tables": [
+        "business.products"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"goods_receipts\"]",
+          "[\"business\",\"order_items\"]",
+          "[\"business\",\"product_suppliers\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"purchase_order_items\"]",
+          "[\"business\",\"purchase_orders\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.goods_receipts": [
+          "id",
+          "purchase_order_id",
+          "warehouse_id",
+          "event_date"
+        ],
+        "business.order_items": [
+          "id",
+          "order_id",
+          "product_id",
+          "price"
+        ],
+        "business.product_suppliers": [
+          "id",
+          "product_id",
+          "supplier_id",
+          "price"
+        ],
+        "business.products": [
+          "id"
+        ],
+        "business.purchase_order_items": [
+          "id",
+          "purchase_order_id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.purchase_orders": [
+          "id",
+          "supplier_id",
+          "buyer_id"
+        ]
+      },
+      "context": "\"business\".\"goods_receipts\"(\"id\" integer NOT NULL, \"purchase_order_id\" integer NOT NULL, \"warehouse_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"order_items\"(\"id\" integer NOT NULL, \"order_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"product_suppliers\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"product_id\",\"supplier_id\")\n\"business\".\"products\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"purchase_order_items\"(\"id\" integer NOT NULL, \"purchase_order_id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"purchase_orders\"(\"id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"buyer_id\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"product_suppliers\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"goods_receipts\"(\"purchase_order_id\") -> \"business\".\"purchase_orders\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"purchase_order_id\") -> \"business\".\"purchase_orders\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 468,
+        "removed_tokens": 5643,
+        "reduction_percent": 92.34167893961708
+      }
+    },
+    {
+      "id": "products-03-05",
+      "question": "Show inventory quantities by the country of the warehouse site.",
+      "gold_tables": [
+        "business.inventory",
+        "business.warehouse_bins",
+        "business.warehouses",
+        "business.sites",
+        "business.countries"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.45943257454439457,
+          "similarity": 0.5405674254556054
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "warehouse_bins"
+          },
+          "distance": 0.4983277916908264,
+          "similarity": 0.5016722083091736
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipments"
+          },
+          "distance": 0.5142509937286377,
+          "similarity": 0.4857490062713623
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "suppliers"
+          },
+          "distance": 0.5308003425598145,
+          "similarity": 0.46919965744018555
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.5362070755711671,
+          "similarity": 0.4637929244288329
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "stock_movements"
+          },
+          "distance": 0.5449807915102955,
+          "similarity": 0.45501920848970445
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "warehouses"
+          },
+          "distance": 0.5677384951426362,
+          "similarity": 0.4322615048573638
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "countries"
+          },
+          "distance": 0.5801800739657827,
+          "similarity": 0.41981992603421725
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.5872500188797694,
+          "similarity": 0.41274998112023065
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "sites"
+          },
+          "distance": 0.5925905053263594,
+          "similarity": 0.4074094946736406
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.4,
+        "5": 0.4,
+        "8": 0.8,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 0.6,
+      "final_tables": [
+        "business.brands",
+        "business.goods_receipts",
+        "business.inventory",
+        "business.products",
+        "business.shipments",
+        "business.suppliers",
+        "business.warehouse_bins",
+        "business.warehouses"
+      ],
+      "bridge_tables": [
+        "business.brands",
+        "business.products",
+        "business.warehouses"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"brands\"]",
+          "[\"business\",\"goods_receipts\"]",
+          "[\"business\",\"inventory\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"shipments\"]",
+          "[\"business\",\"suppliers\"]",
+          "[\"business\",\"warehouse_bins\"]",
+          "[\"business\",\"warehouses\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.brands": [
+          "id",
+          "supplier_id"
+        ],
+        "business.goods_receipts": [
+          "id",
+          "purchase_order_id",
+          "warehouse_id",
+          "event_date"
+        ],
+        "business.inventory": [
+          "id",
+          "product_id",
+          "bin_id",
+          "quantity"
+        ],
+        "business.products": [
+          "id",
+          "brand_id"
+        ],
+        "business.shipments": [
+          "id",
+          "order_id",
+          "warehouse_id",
+          "carrier_id"
+        ],
+        "business.suppliers": [
+          "id",
+          "country_id",
+          "name"
+        ],
+        "business.warehouse_bins": [
+          "id",
+          "warehouse_id",
+          "name"
+        ],
+        "business.warehouses": [
+          "id"
+        ]
+      },
+      "context": "\"business\".\"brands\"(\"id\" integer NOT NULL, \"supplier_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"goods_receipts\"(\"id\" integer NOT NULL, \"purchase_order_id\" integer NOT NULL, \"warehouse_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"inventory\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"bin_id\" integer NOT NULL, \"quantity\" integer NOT NULL) PK(\"id\")\n\"business\".\"products\"(\"id\" integer NOT NULL, \"brand_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"shipments\"(\"id\" integer NOT NULL, \"order_id\" integer NOT NULL, \"warehouse_id\" integer NOT NULL, \"carrier_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"suppliers\"(\"id\" integer NOT NULL, \"country_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"warehouse_bins\"(\"id\" integer NOT NULL, \"warehouse_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"warehouses\"(\"id\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"inventory\"(\"bin_id\") -> \"business\".\"warehouse_bins\"(\"id\")\nFK \"business\".\"products\"(\"brand_id\") -> \"business\".\"brands\"(\"id\")\nFK \"business\".\"inventory\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"brands\"(\"supplier_id\") -> \"business\".\"suppliers\"(\"id\")\nFK \"business\".\"goods_receipts\"(\"warehouse_id\") -> \"business\".\"warehouses\"(\"id\")\nFK \"business\".\"shipments\"(\"warehouse_id\") -> \"business\".\"warehouses\"(\"id\")\nFK \"business\".\"warehouse_bins\"(\"warehouse_id\") -> \"business\".\"warehouses\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 523,
+        "removed_tokens": 5588,
+        "reduction_percent": 91.4416625756832
+      }
+    },
+    {
+      "id": "products-03-06",
+      "question": "Compare supplier quoted prices for the same product.",
+      "gold_tables": [
+        "business.product_suppliers",
+        "business.products",
+        "business.suppliers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "product_suppliers"
+          },
+          "distance": 0.5697562271792475,
+          "similarity": 0.43024377282075255
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "quote_items"
+          },
+          "distance": 0.5929483009073189,
+          "similarity": 0.40705169909268113
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "order_items"
+          },
+          "distance": 0.646710884963166,
+          "similarity": 0.353289115036834
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.6641860608721857,
+          "similarity": 0.3358139391278143
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.6769461613393728,
+          "similarity": 0.3230538386606272
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "brands"
+          },
+          "distance": 0.6813782725253804,
+          "similarity": 0.3186217274746196
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "products"
+          },
+          "distance": 0.7019639725771016,
+          "similarity": 0.29803602742289836
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "inventory"
+          },
+          "distance": 0.7106322567524446,
+          "similarity": 0.28936774324755543
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "return_items"
+          },
+          "distance": 0.7238612237307491,
+          "similarity": 0.2761387762692509
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "supplier_contacts"
+          },
+          "distance": 0.7326212466399717,
+          "similarity": 0.26737875336002825
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "8": 0.6666666666666666,
+        "10": 0.6666666666666666
+      },
+      "expanded_gold_coverage": 0.6666666666666666,
+      "final_tables": [
+        "business.invoice_lines",
+        "business.order_items",
+        "business.product_suppliers",
+        "business.products",
+        "business.purchase_order_items",
+        "business.quote_items"
+      ],
+      "bridge_tables": [
+        "business.products"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"order_items\"]",
+          "[\"business\",\"product_suppliers\"]",
+          "[\"business\",\"products\"]",
+          "[\"business\",\"purchase_order_items\"]",
+          "[\"business\",\"quote_items\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.invoice_lines": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.product_suppliers": [
+          "id",
+          "product_id",
+          "supplier_id",
+          "price"
+        ],
+        "business.products": [
+          "id"
+        ],
+        "business.purchase_order_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ],
+        "business.quote_items": [
+          "id",
+          "product_id",
+          "quantity",
+          "price"
+        ]
+      },
+      "context": "\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"product_suppliers\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"product_id\",\"supplier_id\")\n\"business\".\"products\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"purchase_order_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"quote_items\"(\"id\" integer NOT NULL, \"product_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\nFK \"business\".\"invoice_lines\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"product_suppliers\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")\nFK \"business\".\"quote_items\"(\"product_id\") -> \"business\".\"products\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 460,
+        "removed_tokens": 5651,
+        "reduction_percent": 92.47259041073474
+      }
+    },
+    {
+      "id": "hr-04-01",
+      "question": "List employees and their salaries.",
+      "gold_tables": [
+        "business.employees"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employees"
+          },
+          "distance": 0.4933664798736572,
+          "similarity": 0.5066335201263428
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_skills"
+          },
+          "distance": 0.5634573958243484,
+          "similarity": 0.4365426041756516
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.5647469681802995,
+          "similarity": 0.43525303181970054
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_reports"
+          },
+          "distance": 0.5900304859858454,
+          "similarity": 0.4099695140141546
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "job_titles"
+          },
+          "distance": 0.5923212656591785,
+          "similarity": 0.40767873434082147
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "opportunities"
+          },
+          "distance": 0.5954109316574387,
+          "similarity": 0.40458906834256125
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.6282978057861328,
+          "similarity": 0.3717021942138672
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "journal_entries"
+          },
+          "distance": 0.633871040709552,
+          "similarity": 0.366128959290448
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "leave_requests"
+          },
+          "distance": 0.6515841484069824,
+          "similarity": 0.3484158515930176
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "warehouses"
+          },
+          "distance": 0.6619528935011728,
+          "similarity": 0.3380471064988272
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.employee_contracts",
+        "business.employee_skills",
+        "business.employees",
+        "business.expense_reports",
+        "business.job_titles"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"employee_contracts\"]",
+          "[\"business\",\"employee_skills\"]",
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"expense_reports\"]",
+          "[\"business\",\"job_titles\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.employee_contracts": [
+          "id",
+          "employee_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.employee_skills": [
+          "id",
+          "employee_id",
+          "skill_id",
+          "rating"
+        ],
+        "business.employees": [
+          "id",
+          "job_title_id",
+          "name",
+          "salary"
+        ],
+        "business.expense_reports": [
+          "id",
+          "employee_id",
+          "event_date",
+          "status"
+        ],
+        "business.job_titles": [
+          "id",
+          "department_id",
+          "name"
+        ]
+      },
+      "context": "\"business\".\"employee_contracts\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"employee_skills\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"skill_id\" integer NOT NULL, \"rating\" integer NOT NULL) PK(\"employee_id\",\"skill_id\")\n\"business\".\"employees\"(\"id\" integer NOT NULL, \"job_title_id\" integer NOT NULL, \"name\" text NOT NULL, \"salary\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"expense_reports\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"job_titles\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\nFK \"business\".\"employee_contracts\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"employee_skills\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"expense_reports\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"employees\"(\"job_title_id\") -> \"business\".\"job_titles\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 376,
+        "removed_tokens": 5735,
+        "reduction_percent": 93.84716085747013
+      }
+    },
+    {
+      "id": "hr-04-02",
+      "question": "Show employee names and their job titles.",
+      "gold_tables": [
+        "business.employees",
+        "business.job_titles"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employees"
+          },
+          "distance": 0.51225745677948,
+          "similarity": 0.48774254322052
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "job_titles"
+          },
+          "distance": 0.5306903683316235,
+          "similarity": 0.46930963166837647
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_skills"
+          },
+          "distance": 0.6071197624731198,
+          "similarity": 0.39288023752688017
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.6192300773584724,
+          "similarity": 0.38076992264152765
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_reports"
+          },
+          "distance": 0.6402891492671274,
+          "similarity": 0.35971085073287257
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "journal_entries"
+          },
+          "distance": 0.6511740892425717,
+          "similarity": 0.3488259107574283
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "training_enrollments"
+          },
+          "distance": 0.6682015061378479,
+          "similarity": 0.3317984938621521
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "opportunities"
+          },
+          "distance": 0.6721755060940354,
+          "similarity": 0.3278244939059646
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "leave_requests"
+          },
+          "distance": 0.6816233396530151,
+          "similarity": 0.31837666034698486
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "training_courses"
+          },
+          "distance": 0.6972517614510437,
+          "similarity": 0.30274823854895627
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.employee_contracts",
+        "business.employee_skills",
+        "business.employees",
+        "business.expense_reports",
+        "business.job_titles"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"employee_contracts\"]",
+          "[\"business\",\"employee_skills\"]",
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"expense_reports\"]",
+          "[\"business\",\"job_titles\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.employee_contracts": [
+          "id",
+          "employee_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.employee_skills": [
+          "id",
+          "employee_id",
+          "skill_id",
+          "rating"
+        ],
+        "business.employees": [
+          "id",
+          "job_title_id",
+          "name",
+          "salary"
+        ],
+        "business.expense_reports": [
+          "id",
+          "employee_id",
+          "event_date",
+          "status"
+        ],
+        "business.job_titles": [
+          "id",
+          "department_id",
+          "name"
+        ]
+      },
+      "context": "\"business\".\"employee_contracts\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"employee_skills\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"skill_id\" integer NOT NULL, \"rating\" integer NOT NULL) PK(\"employee_id\",\"skill_id\")\n\"business\".\"employees\"(\"id\" integer NOT NULL, \"job_title_id\" integer NOT NULL, \"name\" text NOT NULL, \"salary\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"expense_reports\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"job_titles\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\nFK \"business\".\"employee_contracts\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"employee_skills\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"expense_reports\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"employees\"(\"job_title_id\") -> \"business\".\"job_titles\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 376,
+        "removed_tokens": 5735,
+        "reduction_percent": 93.84716085747013
+      }
+    },
+    {
+      "id": "hr-04-03",
+      "question": "What is the average employee salary in each department?",
+      "gold_tables": [
+        "business.employees",
+        "business.job_titles",
+        "business.departments"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.6981969655634777,
+          "similarity": 0.30180303443652234
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employees"
+          },
+          "distance": 0.6984145225039404,
+          "similarity": 0.3015854774960596
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "job_titles"
+          },
+          "distance": 0.7091326935650057,
+          "similarity": 0.29086730643499425
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_skills"
+          },
+          "distance": 0.7497712672029415,
+          "similarity": 0.2502287327970585
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.7568874802060432,
+          "similarity": 0.24311251979395676
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.7634148126694891,
+          "similarity": 0.23658518733051093
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "opportunities"
+          },
+          "distance": 0.7688165273398406,
+          "similarity": 0.23118347266015937
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "departments"
+          },
+          "distance": 0.794962421059607,
+          "similarity": 0.20503757894039298
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "territories"
+          },
+          "distance": 0.800229918943052,
+          "similarity": 0.19977008105694805
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "warehouses"
+          },
+          "distance": 0.8168882160982696,
+          "similarity": 0.18311178390173044
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.budgets",
+        "business.departments",
+        "business.employee_skills",
+        "business.employees",
+        "business.job_titles",
+        "business.support_queues"
+      ],
+      "bridge_tables": [
+        "business.departments"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"budgets\"]",
+          "[\"business\",\"departments\"]",
+          "[\"business\",\"employee_skills\"]",
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"job_titles\"]",
+          "[\"business\",\"support_queues\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.budgets": [
+          "id",
+          "department_id",
+          "account_id",
+          "amount"
+        ],
+        "business.departments": [
+          "id"
+        ],
+        "business.employee_skills": [
+          "id",
+          "employee_id",
+          "skill_id",
+          "rating"
+        ],
+        "business.employees": [
+          "id",
+          "job_title_id",
+          "name",
+          "salary"
+        ],
+        "business.job_titles": [
+          "id",
+          "department_id",
+          "name"
+        ],
+        "business.support_queues": [
+          "id",
+          "department_id",
+          "name"
+        ]
+      },
+      "context": "\"business\".\"budgets\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"account_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"departments\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"employee_skills\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"skill_id\" integer NOT NULL, \"rating\" integer NOT NULL) PK(\"employee_id\",\"skill_id\")\n\"business\".\"employees\"(\"id\" integer NOT NULL, \"job_title_id\" integer NOT NULL, \"name\" text NOT NULL, \"salary\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"job_titles\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"support_queues\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\nFK \"business\".\"budgets\"(\"department_id\") -> \"business\".\"departments\"(\"id\")\nFK \"business\".\"job_titles\"(\"department_id\") -> \"business\".\"departments\"(\"id\")\nFK \"business\".\"support_queues\"(\"department_id\") -> \"business\".\"departments\"(\"id\")\nFK \"business\".\"employee_skills\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"employees\"(\"job_title_id\") -> \"business\".\"job_titles\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 422,
+        "removed_tokens": 5689,
+        "reduction_percent": 93.0944198985436
+      }
+    },
+    {
+      "id": "hr-04-04",
+      "question": "Which employee names have the most assigned support tickets?",
+      "gold_tables": [
+        "business.employees",
+        "business.tickets"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "tickets"
+          },
+          "distance": 0.5709435301456725,
+          "similarity": 0.42905646985432755
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_messages"
+          },
+          "distance": 0.6025278568267822,
+          "similarity": 0.3974721431732178
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.6760283200707031,
+          "similarity": 0.3239716799292969
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.6766488552093506,
+          "similarity": 0.3233511447906494
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "training_enrollments"
+          },
+          "distance": 0.6895227134227753,
+          "similarity": 0.31047728657722473
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employees"
+          },
+          "distance": 0.6903484463691711,
+          "similarity": 0.30965155363082886
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tags"
+          },
+          "distance": 0.6905764249138957,
+          "similarity": 0.3094235750861043
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tag_links"
+          },
+          "distance": 0.6913215816020966,
+          "similarity": 0.30867841839790344
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.6926891024523433,
+          "similarity": 0.3073108975476567
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.6930296123027802,
+          "similarity": 0.30697038769721985
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.5,
+        "5": 0.5,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.employees",
+        "business.service_visits",
+        "business.support_queues",
+        "business.ticket_messages",
+        "business.tickets",
+        "business.training_enrollments"
+      ],
+      "bridge_tables": [
+        "business.employees"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"service_visits\"]",
+          "[\"business\",\"support_queues\"]",
+          "[\"business\",\"ticket_messages\"]",
+          "[\"business\",\"tickets\"]",
+          "[\"business\",\"training_enrollments\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.employees": [
+          "id"
+        ],
+        "business.service_visits": [
+          "id",
+          "subscription_id",
+          "employee_id",
+          "event_date"
+        ],
+        "business.support_queues": [
+          "id",
+          "department_id",
+          "name"
+        ],
+        "business.ticket_messages": [
+          "id",
+          "ticket_id",
+          "employee_id",
+          "event_date",
+          "name"
+        ],
+        "business.tickets": [
+          "id",
+          "queue_id",
+          "assignee_id",
+          "priority"
+        ],
+        "business.training_enrollments": [
+          "id",
+          "employee_id",
+          "course_id",
+          "event_date"
+        ]
+      },
+      "context": "\"business\".\"employees\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"service_visits\"(\"id\" integer NOT NULL, \"subscription_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"support_queues\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"ticket_messages\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"queue_id\" integer NOT NULL, \"assignee_id\" integer NOT NULL, \"priority\" text NOT NULL) PK(\"id\")\n\"business\".\"training_enrollments\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"course_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\nFK \"business\".\"service_visits\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"ticket_messages\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"training_enrollments\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"tickets\"(\"queue_id\") -> \"business\".\"support_queues\"(\"id\")\nFK \"business\".\"ticket_messages\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 429,
+        "removed_tokens": 5682,
+        "reduction_percent": 92.97987236131566
+      }
+    },
+    {
+      "id": "hr-04-05",
+      "question": "List employee names with the country of their department site.",
+      "gold_tables": [
+        "business.employees",
+        "business.job_titles",
+        "business.departments",
+        "business.sites",
+        "business.countries"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "job_titles"
+          },
+          "distance": 0.48266703097020847,
+          "similarity": 0.5173329690297915
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "departments"
+          },
+          "distance": 0.5475219814492445,
+          "similarity": 0.45247801855075553
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employees"
+          },
+          "distance": 0.5613129734992981,
+          "similarity": 0.4386870265007019
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "territories"
+          },
+          "distance": 0.5718094706535339,
+          "similarity": 0.42819052934646606
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "sites"
+          },
+          "distance": 0.5756442799780195,
+          "similarity": 0.4243557200219805
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.5905814360879111,
+          "similarity": 0.40941856391208886
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.5925067067146301,
+          "similarity": 0.4074932932853699
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_addresses"
+          },
+          "distance": 0.6065646409988403,
+          "similarity": 0.39343535900115967
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "warehouses"
+          },
+          "distance": 0.6094053555243756,
+          "similarity": 0.3905946444756244
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "suppliers"
+          },
+          "distance": 0.6131236553192139,
+          "similarity": 0.38687634468078613
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.6,
+        "5": 0.8,
+        "8": 0.8,
+        "10": 0.8
+      },
+      "expanded_gold_coverage": 0.8,
+      "final_tables": [
+        "business.departments",
+        "business.employees",
+        "business.job_titles",
+        "business.sites",
+        "business.territories"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"departments\"]",
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"job_titles\"]",
+          "[\"business\",\"sites\"]",
+          "[\"business\",\"territories\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.departments": [
+          "id",
+          "site_id",
+          "name"
+        ],
+        "business.employees": [
+          "id",
+          "job_title_id",
+          "name",
+          "salary"
+        ],
+        "business.job_titles": [
+          "id",
+          "department_id",
+          "name"
+        ],
+        "business.sites": [
+          "id",
+          "country_id",
+          "name"
+        ],
+        "business.territories": [
+          "id",
+          "region_id",
+          "manager_id",
+          "name"
+        ]
+      },
+      "context": "\"business\".\"departments\"(\"id\" integer NOT NULL, \"site_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"employees\"(\"id\" integer NOT NULL, \"job_title_id\" integer NOT NULL, \"name\" text NOT NULL, \"salary\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"job_titles\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"sites\"(\"id\" integer NOT NULL, \"country_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"territories\"(\"id\" integer NOT NULL, \"region_id\" integer NOT NULL, \"manager_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\nFK \"business\".\"job_titles\"(\"department_id\") -> \"business\".\"departments\"(\"id\")\nFK \"business\".\"employees\"(\"job_title_id\") -> \"business\".\"job_titles\"(\"id\")\nFK \"business\".\"territories\"(\"manager_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"departments\"(\"site_id\") -> \"business\".\"sites\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 338,
+        "removed_tokens": 5773,
+        "reduction_percent": 94.46899034527901
+      }
+    },
+    {
+      "id": "hr-04-06",
+      "question": "Compare recorded employee skill ratings with the skills covered by their training courses.",
+      "gold_tables": [
+        "business.employee_skills",
+        "business.skills",
+        "business.training_enrollments",
+        "business.training_courses"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_skills"
+          },
+          "distance": 0.5302415770148283,
+          "similarity": 0.4697584229851717
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "training_courses"
+          },
+          "distance": 0.5552807351444766,
+          "similarity": 0.4447192648555234
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "training_enrollments"
+          },
+          "distance": 0.6481913924217224,
+          "similarity": 0.3518086075782776
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "skills"
+          },
+          "distance": 0.6492745876312256,
+          "similarity": 0.3507254123687744
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employees"
+          },
+          "distance": 0.723383367061615,
+          "similarity": 0.276616632938385
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "job_titles"
+          },
+          "distance": 0.756686776079322,
+          "similarity": 0.243313223920678
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.7637703402316148,
+          "similarity": 0.23622965976838517
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_reports"
+          },
+          "distance": 0.7903979545594477,
+          "similarity": 0.20960204544055228
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "journal_entries"
+          },
+          "distance": 0.7942659977515933,
+          "similarity": 0.20573400224840666
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.7962247011795458,
+          "similarity": 0.2037752988204542
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.75,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.employee_skills",
+        "business.employees",
+        "business.skills",
+        "business.training_courses",
+        "business.training_enrollments"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"employee_skills\"]",
+          "[\"business\",\"employees\"]",
+          "[\"business\",\"skills\"]",
+          "[\"business\",\"training_courses\"]",
+          "[\"business\",\"training_enrollments\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.employee_skills": [
+          "id",
+          "employee_id",
+          "skill_id",
+          "rating"
+        ],
+        "business.employees": [
+          "id",
+          "job_title_id",
+          "salary"
+        ],
+        "business.skills": [
+          "id",
+          "name"
+        ],
+        "business.training_courses": [
+          "id",
+          "skill_id",
+          "name"
+        ],
+        "business.training_enrollments": [
+          "id",
+          "employee_id",
+          "course_id",
+          "event_date"
+        ]
+      },
+      "context": "\"business\".\"employee_skills\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"skill_id\" integer NOT NULL, \"rating\" integer NOT NULL) PK(\"employee_id\",\"skill_id\")\n\"business\".\"employees\"(\"id\" integer NOT NULL, \"job_title_id\" integer NOT NULL, \"salary\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"skills\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"training_courses\"(\"id\" integer NOT NULL, \"skill_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"training_enrollments\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"course_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\nFK \"business\".\"training_enrollments\"(\"course_id\") -> \"business\".\"training_courses\"(\"id\")\nFK \"business\".\"employee_skills\"(\"employee_id\") -> \"business\".\"employees\"(\"id\")\nFK \"business\".\"employee_skills\"(\"skill_id\") -> \"business\".\"skills\"(\"id\")\nFK \"business\".\"training_courses\"(\"skill_id\") -> \"business\".\"skills\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 351,
+        "removed_tokens": 5760,
+        "reduction_percent": 94.25625920471282
+      }
+    },
+    {
+      "id": "finance-05-01",
+      "question": "Sum invoice amounts by paid, partial, and unpaid status.",
+      "gold_tables": [
+        "business.invoices"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.5240912862934459,
+          "similarity": 0.4759087137065541
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payments"
+          },
+          "distance": 0.5603763926141376,
+          "similarity": 0.43962360738586237
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "credit_notes"
+          },
+          "distance": 0.5703842427983019,
+          "similarity": 0.4296157572016981
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_terms"
+          },
+          "distance": 0.5933895176598816,
+          "similarity": 0.40661048234011843
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.5969589472723305,
+          "similarity": 0.40304105272766955
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.6772577070372612,
+          "similarity": 0.3227422929627388
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_items"
+          },
+          "distance": 0.6884925458284441,
+          "similarity": 0.3115074541715559
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "opportunities"
+          },
+          "distance": 0.7030503717317812,
+          "similarity": 0.2969496282682188
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payment_methods"
+          },
+          "distance": 0.7053992660462636,
+          "similarity": 0.2946007339537364
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.7349750478573118,
+          "similarity": 0.2650249521426882
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.credit_notes",
+        "business.invoice_lines",
+        "business.invoice_terms",
+        "business.invoices",
+        "business.payments"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"credit_notes\"]",
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"invoice_terms\"]",
+          "[\"business\",\"invoices\"]",
+          "[\"business\",\"payments\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.credit_notes": [
+          "id",
+          "invoice_id",
+          "event_date",
+          "amount"
+        ],
+        "business.invoice_lines": [
+          "id",
+          "invoice_id",
+          "quantity",
+          "price"
+        ],
+        "business.invoice_terms": [
+          "id",
+          "name",
+          "days"
+        ],
+        "business.invoices": [
+          "id",
+          "terms_id",
+          "amount",
+          "status"
+        ],
+        "business.payments": [
+          "id",
+          "invoice_id",
+          "method_id",
+          "amount"
+        ]
+      },
+      "context": "\"business\".\"credit_notes\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_terms\"(\"id\" integer NOT NULL, \"name\" text NOT NULL, \"days\" integer NOT NULL) PK(\"id\")\n\"business\".\"invoices\"(\"id\" integer NOT NULL, \"terms_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"payments\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"method_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\nFK \"business\".\"credit_notes\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoice_lines\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"payments\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoices\"(\"terms_id\") -> \"business\".\"invoice_terms\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 402,
+        "removed_tokens": 5709,
+        "reduction_percent": 93.42169857633775
+      }
+    },
+    {
+      "id": "finance-05-02",
+      "question": "How much has been paid against each invoice, including invoices with no payments?",
+      "gold_tables": [
+        "business.invoices",
+        "business.payments"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payments"
+          },
+          "distance": 0.6346328992089127,
+          "similarity": 0.36536710079108725
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.6392559971199043,
+          "similarity": 0.36074400288009567
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "credit_notes"
+          },
+          "distance": 0.6560181603388404,
+          "similarity": 0.3439818396611596
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.6671952902325463,
+          "similarity": 0.3328047097674537
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_terms"
+          },
+          "distance": 0.7003219842143096,
+          "similarity": 0.2996780157856904
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_items"
+          },
+          "distance": 0.7689260657561896,
+          "similarity": 0.2310739342438104
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.7756293683493874,
+          "similarity": 0.22437063165061255
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payment_methods"
+          },
+          "distance": 0.7880377128079264,
+          "similarity": 0.21196228719207355
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.8257767869633218,
+          "similarity": 0.1742232130366782
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.8405872963458785,
+          "similarity": 0.15941270365412152
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.credit_notes",
+        "business.invoice_lines",
+        "business.invoice_terms",
+        "business.invoices",
+        "business.payments"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"credit_notes\"]",
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"invoice_terms\"]",
+          "[\"business\",\"invoices\"]",
+          "[\"business\",\"payments\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.credit_notes": [
+          "id",
+          "invoice_id",
+          "event_date",
+          "amount"
+        ],
+        "business.invoice_lines": [
+          "id",
+          "invoice_id",
+          "quantity",
+          "price"
+        ],
+        "business.invoice_terms": [
+          "id",
+          "name",
+          "days"
+        ],
+        "business.invoices": [
+          "id",
+          "terms_id",
+          "amount",
+          "status"
+        ],
+        "business.payments": [
+          "id",
+          "invoice_id",
+          "event_date",
+          "amount"
+        ]
+      },
+      "context": "\"business\".\"credit_notes\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_terms\"(\"id\" integer NOT NULL, \"name\" text NOT NULL, \"days\" integer NOT NULL) PK(\"id\")\n\"business\".\"invoices\"(\"id\" integer NOT NULL, \"terms_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"payments\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\nFK \"business\".\"credit_notes\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoice_lines\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"payments\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoices\"(\"terms_id\") -> \"business\".\"invoice_terms\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 402,
+        "removed_tokens": 5709,
+        "reduction_percent": 93.42169857633775
+      }
+    },
+    {
+      "id": "finance-05-03",
+      "question": "Show invoiced amounts for each customer.",
+      "gold_tables": [
+        "business.invoices",
+        "business.orders",
+        "business.customers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.5591662122310013,
+          "similarity": 0.44083378776899873
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.5910701534580818,
+          "similarity": 0.4089298465419182
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "credit_notes"
+          },
+          "distance": 0.6018256898341918,
+          "similarity": 0.3981743101658082
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payments"
+          },
+          "distance": 0.6133186980105971,
+          "similarity": 0.38668130198940287
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_terms"
+          },
+          "distance": 0.6516078647117938,
+          "similarity": 0.34839213528820623
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.6695249272525484,
+          "similarity": 0.3304750727474516
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.7043741277979378,
+          "similarity": 0.29562587220206216
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.7092347491699735,
+          "similarity": 0.29076525083002647
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "account_contracts"
+          },
+          "distance": 0.7183114029989934,
+          "similarity": 0.28168859700100657
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.7189264371570498,
+          "similarity": 0.28107356284295015
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "8": 0.3333333333333333,
+        "10": 0.3333333333333333
+      },
+      "expanded_gold_coverage": 0.3333333333333333,
+      "final_tables": [
+        "business.credit_notes",
+        "business.invoice_lines",
+        "business.invoice_terms",
+        "business.invoices",
+        "business.payments"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"credit_notes\"]",
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"invoice_terms\"]",
+          "[\"business\",\"invoices\"]",
+          "[\"business\",\"payments\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.credit_notes": [
+          "id",
+          "invoice_id",
+          "event_date",
+          "amount"
+        ],
+        "business.invoice_lines": [
+          "id",
+          "invoice_id",
+          "quantity",
+          "price"
+        ],
+        "business.invoice_terms": [
+          "id",
+          "name",
+          "days"
+        ],
+        "business.invoices": [
+          "id",
+          "terms_id",
+          "amount",
+          "status"
+        ],
+        "business.payments": [
+          "id",
+          "invoice_id",
+          "method_id",
+          "amount"
+        ]
+      },
+      "context": "\"business\".\"credit_notes\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_terms\"(\"id\" integer NOT NULL, \"name\" text NOT NULL, \"days\" integer NOT NULL) PK(\"id\")\n\"business\".\"invoices\"(\"id\" integer NOT NULL, \"terms_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"payments\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"method_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\nFK \"business\".\"credit_notes\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoice_lines\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"payments\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoices\"(\"terms_id\") -> \"business\".\"invoice_terms\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 402,
+        "removed_tokens": 5709,
+        "reduction_percent": 93.42169857633775
+      }
+    },
+    {
+      "id": "finance-05-04",
+      "question": "Sum expense item amounts by employee and ledger account.",
+      "gold_tables": [
+        "business.expense_items",
+        "business.expense_reports",
+        "business.employees",
+        "business.ledger_accounts"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_items"
+          },
+          "distance": 0.41078872552052437,
+          "similarity": 0.5892112744794756
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.49296382111526516,
+          "similarity": 0.5070361788847348
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "journal_lines"
+          },
+          "distance": 0.5308727287205781,
+          "similarity": 0.4691272712794219
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ledger_accounts"
+          },
+          "distance": 0.5613933132418021,
+          "similarity": 0.4386066867581979
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_reports"
+          },
+          "distance": 0.5767394212794994,
+          "similarity": 0.4232605787205006
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payments"
+          },
+          "distance": 0.6337968329312298,
+          "similarity": 0.3662031670687702
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "credit_notes"
+          },
+          "distance": 0.6339868961596071,
+          "similarity": 0.3660131038403929
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.6426310880247788,
+          "similarity": 0.35736891197522125
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.6480018529888648,
+          "similarity": 0.3519981470111352
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.6570305841510438,
+          "similarity": 0.34296941584895624
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.25,
+        "5": 0.75,
+        "8": 0.75,
+        "10": 0.75
+      },
+      "expanded_gold_coverage": 0.75,
+      "final_tables": [
+        "business.budgets",
+        "business.expense_items",
+        "business.expense_reports",
+        "business.journal_lines",
+        "business.ledger_accounts"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"budgets\"]",
+          "[\"business\",\"expense_items\"]",
+          "[\"business\",\"expense_reports\"]",
+          "[\"business\",\"journal_lines\"]",
+          "[\"business\",\"ledger_accounts\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.budgets": [
+          "id",
+          "department_id",
+          "account_id",
+          "amount"
+        ],
+        "business.expense_items": [
+          "id",
+          "report_id",
+          "account_id",
+          "amount"
+        ],
+        "business.expense_reports": [
+          "id",
+          "employee_id",
+          "status"
+        ],
+        "business.journal_lines": [
+          "id",
+          "entry_id",
+          "account_id",
+          "amount"
+        ],
+        "business.ledger_accounts": [
+          "id",
+          "name"
+        ]
+      },
+      "context": "\"business\".\"budgets\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"account_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"expense_items\"(\"id\" integer NOT NULL, \"report_id\" integer NOT NULL, \"account_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"expense_reports\"(\"id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"journal_lines\"(\"id\" integer NOT NULL, \"entry_id\" integer NOT NULL, \"account_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"ledger_accounts\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\nFK \"business\".\"budgets\"(\"account_id\") -> \"business\".\"ledger_accounts\"(\"id\")\nFK \"business\".\"expense_items\"(\"account_id\") -> \"business\".\"ledger_accounts\"(\"id\")\nFK \"business\".\"journal_lines\"(\"account_id\") -> \"business\".\"ledger_accounts\"(\"id\")\nFK \"business\".\"expense_items\"(\"report_id\") -> \"business\".\"expense_reports\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 364,
+        "removed_tokens": 5747,
+        "reduction_percent": 94.04352806414663
+      }
+    },
+    {
+      "id": "finance-05-05",
+      "question": "Show payments received by the region of the ordering customer.",
+      "gold_tables": [
+        "business.payments",
+        "business.invoices",
+        "business.orders",
+        "business.customers",
+        "business.territories",
+        "business.regions"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payments"
+          },
+          "distance": 0.6129384636878967,
+          "similarity": 0.38706153631210327
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_orders"
+          },
+          "distance": 0.685292709750371,
+          "similarity": 0.31470729024962896
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "purchase_order_items"
+          },
+          "distance": 0.685953457000645,
+          "similarity": 0.31404654299935497
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.6902858984129527,
+          "similarity": 0.30971410158704726
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "credit_notes"
+          },
+          "distance": 0.7031582947780713,
+          "similarity": 0.29684170522192865
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "goods_receipts"
+          },
+          "distance": 0.7066242150516233,
+          "similarity": 0.2933757849483767
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.7121770210371621,
+          "similarity": 0.2878229789628379
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "countries"
+          },
+          "distance": 0.7166528870670261,
+          "similarity": 0.2833471129329739
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.718303892814647,
+          "similarity": 0.281696107185353
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.7201144266060331,
+          "similarity": 0.2798855733939669
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.16666666666666666,
+        "5": 0.3333333333333333,
+        "8": 0.5,
+        "10": 0.5
+      },
+      "expanded_gold_coverage": 0.3333333333333333,
+      "final_tables": [
+        "business.credit_notes",
+        "business.invoices",
+        "business.payments",
+        "business.purchase_order_items",
+        "business.purchase_orders"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"credit_notes\"]",
+          "[\"business\",\"invoices\"]",
+          "[\"business\",\"payments\"]"
+        ],
+        [
+          "[\"business\",\"purchase_order_items\"]",
+          "[\"business\",\"purchase_orders\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.credit_notes": [
+          "id",
+          "invoice_id",
+          "event_date",
+          "amount"
+        ],
+        "business.invoices": [
+          "id",
+          "order_id",
+          "amount"
+        ],
+        "business.payments": [
+          "id",
+          "invoice_id",
+          "method_id",
+          "amount"
+        ],
+        "business.purchase_order_items": [
+          "id",
+          "purchase_order_id",
+          "quantity",
+          "price"
+        ],
+        "business.purchase_orders": [
+          "id",
+          "supplier_id",
+          "buyer_id"
+        ]
+      },
+      "context": "\"business\".\"credit_notes\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoices\"(\"id\" integer NOT NULL, \"order_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"payments\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"method_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"purchase_order_items\"(\"id\" integer NOT NULL, \"purchase_order_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"purchase_orders\"(\"id\" integer NOT NULL, \"supplier_id\" integer NOT NULL, \"buyer_id\" integer NOT NULL) PK(\"id\")\nFK \"business\".\"credit_notes\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"payments\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"purchase_order_items\"(\"purchase_order_id\") -> \"business\".\"purchase_orders\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 362,
+        "removed_tokens": 5749,
+        "reduction_percent": 94.07625593192604
+      }
+    },
+    {
+      "id": "finance-05-06",
+      "question": "Compare credit note amounts and payment amounts for each invoice, including its invoice status.",
+      "gold_tables": [
+        "business.credit_notes",
+        "business.payments",
+        "business.invoices"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "credit_notes"
+          },
+          "distance": 0.528661323011394,
+          "similarity": 0.471338676988606
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payments"
+          },
+          "distance": 0.6149770502739265,
+          "similarity": 0.38502294972607354
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.6234847345812814,
+          "similarity": 0.3765152654187186
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_terms"
+          },
+          "distance": 0.6429142675178368,
+          "similarity": 0.35708573248216324
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.6482089266714759,
+          "similarity": 0.3517910733285241
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "payment_methods"
+          },
+          "distance": 0.7288049080611736,
+          "similarity": 0.2711950919388264
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "budgets"
+          },
+          "distance": 0.764086135151569,
+          "similarity": 0.23591386484843102
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "expense_items"
+          },
+          "distance": 0.7713807889407629,
+          "similarity": 0.2286192110592371
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "journal_lines"
+          },
+          "distance": 0.8061423061447641,
+          "similarity": 0.19385769385523588
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "receipt_items"
+          },
+          "distance": 0.8187422765425773,
+          "similarity": 0.18125772345742275
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.credit_notes",
+        "business.invoice_lines",
+        "business.invoice_terms",
+        "business.invoices",
+        "business.payments"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"credit_notes\"]",
+          "[\"business\",\"invoice_lines\"]",
+          "[\"business\",\"invoice_terms\"]",
+          "[\"business\",\"invoices\"]",
+          "[\"business\",\"payments\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.credit_notes": [
+          "id",
+          "invoice_id",
+          "event_date",
+          "amount"
+        ],
+        "business.invoice_lines": [
+          "id",
+          "invoice_id",
+          "quantity",
+          "price"
+        ],
+        "business.invoice_terms": [
+          "id",
+          "name",
+          "days"
+        ],
+        "business.invoices": [
+          "id",
+          "terms_id",
+          "amount",
+          "status"
+        ],
+        "business.payments": [
+          "id",
+          "invoice_id",
+          "method_id",
+          "amount"
+        ]
+      },
+      "context": "\"business\".\"credit_notes\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_lines\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"quantity\" integer NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"invoice_terms\"(\"id\" integer NOT NULL, \"name\" text NOT NULL, \"days\" integer NOT NULL) PK(\"id\")\n\"business\".\"invoices\"(\"id\" integer NOT NULL, \"terms_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL, \"status\" text NOT NULL) PK(\"id\")\n\"business\".\"payments\"(\"id\" integer NOT NULL, \"invoice_id\" integer NOT NULL, \"method_id\" integer NOT NULL, \"amount\" numeric(12,2) NOT NULL) PK(\"id\")\nFK \"business\".\"credit_notes\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoice_lines\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"payments\"(\"invoice_id\") -> \"business\".\"invoices\"(\"id\")\nFK \"business\".\"invoices\"(\"terms_id\") -> \"business\".\"invoice_terms\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 402,
+        "removed_tokens": 5709,
+        "reduction_percent": 93.42169857633775
+      }
+    },
+    {
+      "id": "support-06-01",
+      "question": "Count support tickets by priority and status.",
+      "gold_tables": [
+        "business.tickets"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "tickets"
+          },
+          "distance": 0.5680598616600006,
+          "similarity": 0.43194013833999945
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.5824221470859225,
+          "similarity": 0.41757785291407745
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_messages"
+          },
+          "distance": 0.6473555950734368,
+          "similarity": 0.35264440492656324
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tag_links"
+          },
+          "distance": 0.6698319119114817,
+          "similarity": 0.3301680880885183
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.6985598324870959,
+          "similarity": 0.30144016751290414
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipment_events"
+          },
+          "distance": 0.7041980502487344,
+          "similarity": 0.2958019497512656
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.7094074064846346,
+          "similarity": 0.29059259351536537
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tags"
+          },
+          "distance": 0.716831062748825,
+          "similarity": 0.283168937251175
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.7432234440312676,
+          "similarity": 0.2567765559687324
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.743718222158057,
+          "similarity": 0.25628177784194295
+        }
+      ],
+      "recall_at_k": {
+        "3": 1.0,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.satisfaction_surveys",
+        "business.support_queues",
+        "business.ticket_messages",
+        "business.ticket_tag_links",
+        "business.tickets"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"satisfaction_surveys\"]",
+          "[\"business\",\"support_queues\"]",
+          "[\"business\",\"ticket_messages\"]",
+          "[\"business\",\"ticket_tag_links\"]",
+          "[\"business\",\"tickets\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.satisfaction_surveys": [
+          "id",
+          "ticket_id",
+          "rating",
+          "event_date"
+        ],
+        "business.support_queues": [
+          "id",
+          "department_id",
+          "name"
+        ],
+        "business.ticket_messages": [
+          "id",
+          "ticket_id",
+          "event_date",
+          "name"
+        ],
+        "business.ticket_tag_links": [
+          "id",
+          "ticket_id",
+          "tag_id"
+        ],
+        "business.tickets": [
+          "id",
+          "queue_id",
+          "status",
+          "priority"
+        ]
+      },
+      "context": "\"business\".\"satisfaction_surveys\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"rating\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"support_queues\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"ticket_messages\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"ticket_tag_links\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"tag_id\" integer NOT NULL) PK(\"ticket_id\",\"tag_id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"queue_id\" integer NOT NULL, \"status\" text NOT NULL, \"priority\" text NOT NULL) PK(\"id\")\nFK \"business\".\"tickets\"(\"queue_id\") -> \"business\".\"support_queues\"(\"id\")\nFK \"business\".\"satisfaction_surveys\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")\nFK \"business\".\"ticket_messages\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")\nFK \"business\".\"ticket_tag_links\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 363,
+        "removed_tokens": 5748,
+        "reduction_percent": 94.05989199803633
+      }
+    },
+    {
+      "id": "support-06-02",
+      "question": "Show customer names with their support ticket priorities.",
+      "gold_tables": [
+        "business.tickets",
+        "business.customers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "tickets"
+          },
+          "distance": 0.5627118274316993,
+          "similarity": 0.43728817256830066
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_messages"
+          },
+          "distance": 0.6462109895818829,
+          "similarity": 0.35378901041811706
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.6584128345005009,
+          "similarity": 0.3415871654994991
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.6683371663093544,
+          "similarity": 0.33166283369064564
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.6801393007983022,
+          "similarity": 0.3198606992016978
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.6961314859311882,
+          "similarity": 0.30386851406881177
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_contacts"
+          },
+          "distance": 0.7060986686768522,
+          "similarity": 0.2939013313231478
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tag_links"
+          },
+          "distance": 0.7095511132746266,
+          "similarity": 0.2904488867253734
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.7118852057662233,
+          "similarity": 0.2881147942337767
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.7147680819034556,
+          "similarity": 0.28523191809654436
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.5,
+        "5": 0.5,
+        "8": 0.5,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.customers",
+        "business.satisfaction_surveys",
+        "business.subscriptions",
+        "business.support_queues",
+        "business.ticket_messages",
+        "business.tickets"
+      ],
+      "bridge_tables": [
+        "business.customers"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"satisfaction_surveys\"]",
+          "[\"business\",\"subscriptions\"]",
+          "[\"business\",\"support_queues\"]",
+          "[\"business\",\"ticket_messages\"]",
+          "[\"business\",\"tickets\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.customers": [
+          "id"
+        ],
+        "business.satisfaction_surveys": [
+          "id",
+          "ticket_id",
+          "rating",
+          "event_date"
+        ],
+        "business.subscriptions": [
+          "id",
+          "customer_id",
+          "plan_id",
+          "start_date"
+        ],
+        "business.support_queues": [
+          "id",
+          "department_id",
+          "name"
+        ],
+        "business.ticket_messages": [
+          "id",
+          "ticket_id",
+          "employee_id",
+          "name"
+        ],
+        "business.tickets": [
+          "id",
+          "customer_id",
+          "queue_id",
+          "status",
+          "priority"
+        ]
+      },
+      "context": "\"business\".\"customers\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"satisfaction_surveys\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"rating\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"subscriptions\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"plan_id\" integer NOT NULL, \"start_date\" date NOT NULL) PK(\"id\")\n\"business\".\"support_queues\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"ticket_messages\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"queue_id\" integer NOT NULL, \"status\" text NOT NULL, \"priority\" text NOT NULL) PK(\"id\")\nFK \"business\".\"subscriptions\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"tickets\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"tickets\"(\"queue_id\") -> \"business\".\"support_queues\"(\"id\")\nFK \"business\".\"satisfaction_surveys\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")\nFK \"business\".\"ticket_messages\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 418,
+        "removed_tokens": 5693,
+        "reduction_percent": 93.15987563410243
+      }
+    },
+    {
+      "id": "support-06-03",
+      "question": "How many tickets in each status have each tag name?",
+      "gold_tables": [
+        "business.tickets",
+        "business.ticket_tag_links",
+        "business.ticket_tags"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tag_links"
+          },
+          "distance": 0.4734460711479187,
+          "similarity": 0.5265539288520813
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tags"
+          },
+          "distance": 0.5249647058536022,
+          "similarity": 0.4750352941463978
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.607607102847522,
+          "similarity": 0.39239289715247805
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_messages"
+          },
+          "distance": 0.6426256895065308,
+          "similarity": 0.35737431049346924
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "tickets"
+          },
+          "distance": 0.6504318326454256,
+          "similarity": 0.3495681673545744
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipment_events"
+          },
+          "distance": 0.6845812577508359,
+          "similarity": 0.3154187422491641
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipments"
+          },
+          "distance": 0.7389232516288757,
+          "similarity": 0.26107674837112427
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.7451538747365606,
+          "similarity": 0.2548461252634394
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.7685180604457855,
+          "similarity": 0.23148193955421448
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customers"
+          },
+          "distance": 0.7752059862140405,
+          "similarity": 0.22479401378595953
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "8": 1.0,
+        "10": 1.0
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.satisfaction_surveys",
+        "business.ticket_messages",
+        "business.ticket_tag_links",
+        "business.ticket_tags",
+        "business.tickets"
+      ],
+      "bridge_tables": [],
+      "disconnected_components": [
+        [
+          "[\"business\",\"satisfaction_surveys\"]",
+          "[\"business\",\"ticket_messages\"]",
+          "[\"business\",\"ticket_tag_links\"]",
+          "[\"business\",\"ticket_tags\"]",
+          "[\"business\",\"tickets\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.satisfaction_surveys": [
+          "id",
+          "ticket_id",
+          "rating",
+          "event_date"
+        ],
+        "business.ticket_messages": [
+          "id",
+          "ticket_id",
+          "event_date",
+          "name"
+        ],
+        "business.ticket_tag_links": [
+          "id",
+          "ticket_id",
+          "tag_id"
+        ],
+        "business.ticket_tags": [
+          "id",
+          "name"
+        ],
+        "business.tickets": [
+          "id",
+          "status",
+          "priority"
+        ]
+      },
+      "context": "\"business\".\"satisfaction_surveys\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"rating\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"ticket_messages\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"ticket_tag_links\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"tag_id\" integer NOT NULL) PK(\"ticket_id\",\"tag_id\")\n\"business\".\"ticket_tags\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"status\" text NOT NULL, \"priority\" text NOT NULL) PK(\"id\")\nFK \"business\".\"ticket_tag_links\"(\"tag_id\") -> \"business\".\"ticket_tags\"(\"id\")\nFK \"business\".\"satisfaction_surveys\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")\nFK \"business\".\"ticket_messages\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")\nFK \"business\".\"ticket_tag_links\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 347,
+        "removed_tokens": 5764,
+        "reduction_percent": 94.32171494027165
+      }
+    },
+    {
+      "id": "support-06-04",
+      "question": "Show service visit dates and assigned employee names for each subscribed customer.",
+      "gold_tables": [
+        "business.service_visits",
+        "business.employees",
+        "business.subscriptions",
+        "business.customers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.5353602682685212,
+          "similarity": 0.46463973173147877
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.6012417730708663,
+          "similarity": 0.39875822692913365
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "tickets"
+          },
+          "distance": 0.6744375214986459,
+          "similarity": 0.3255624785013541
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "account_contracts"
+          },
+          "distance": 0.6784373905137289,
+          "similarity": 0.32156260948627113
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.7021967229608607,
+          "similarity": 0.29780327703913934
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "journal_entries"
+          },
+          "distance": 0.7130480325732168,
+          "similarity": 0.2869519674267832
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_messages"
+          },
+          "distance": 0.7172324100455729,
+          "similarity": 0.2827675899544271
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "employee_contracts"
+          },
+          "distance": 0.7316708012412068,
+          "similarity": 0.26832919875879324
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "leads"
+          },
+          "distance": 0.7322293104715383,
+          "similarity": 0.2677706895284617
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_contacts"
+          },
+          "distance": 0.7383213071057064,
+          "similarity": 0.2616786928942936
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.5,
+        "5": 0.5,
+        "8": 0.5,
+        "10": 0.5
+      },
+      "expanded_gold_coverage": 0.75,
+      "final_tables": [
+        "business.account_contracts",
+        "business.customers",
+        "business.orders",
+        "business.service_visits",
+        "business.subscriptions",
+        "business.tickets"
+      ],
+      "bridge_tables": [
+        "business.customers"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"account_contracts\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"orders\"]",
+          "[\"business\",\"service_visits\"]",
+          "[\"business\",\"subscriptions\"]",
+          "[\"business\",\"tickets\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.account_contracts": [
+          "id",
+          "customer_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.customers": [
+          "id"
+        ],
+        "business.orders": [
+          "id",
+          "customer_id",
+          "employee_id",
+          "event_date"
+        ],
+        "business.service_visits": [
+          "id",
+          "subscription_id",
+          "employee_id",
+          "event_date"
+        ],
+        "business.subscriptions": [
+          "id",
+          "customer_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.tickets": [
+          "id",
+          "customer_id",
+          "event_date",
+          "status"
+        ]
+      },
+      "context": "\"business\".\"account_contracts\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL) PK(\"id\")\n\"business\".\"orders\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"service_visits\"(\"id\" integer NOT NULL, \"subscription_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"subscriptions\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"event_date\" date NOT NULL, \"status\" text NOT NULL) PK(\"id\")\nFK \"business\".\"account_contracts\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"orders\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"subscriptions\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"tickets\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"service_visits\"(\"subscription_id\") -> \"business\".\"subscriptions\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 421,
+        "removed_tokens": 5690,
+        "reduction_percent": 93.11078383243331
+      }
+    },
+    {
+      "id": "support-06-05",
+      "question": "Show satisfaction ratings grouped by the department responsible for the ticket queue.",
+      "gold_tables": [
+        "business.satisfaction_surveys",
+        "business.tickets",
+        "business.support_queues",
+        "business.departments"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.496203750145658,
+          "similarity": 0.503796249854342
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "tickets"
+          },
+          "distance": 0.5633939764860875,
+          "similarity": 0.43660602351391253
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "support_queues"
+          },
+          "distance": 0.6059486269950867,
+          "similarity": 0.39405137300491333
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_messages"
+          },
+          "distance": 0.6716633141040802,
+          "similarity": 0.3283366858959198
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tags"
+          },
+          "distance": 0.7155855213280176,
+          "similarity": 0.28441447867198244
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "ticket_tag_links"
+          },
+          "distance": 0.7223045527935028,
+          "similarity": 0.2776954472064972
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "orders"
+          },
+          "distance": 0.7412654757499695,
+          "similarity": 0.2587345242500305
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoices"
+          },
+          "distance": 0.7524238970966444,
+          "similarity": 0.24757610290335563
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipments"
+          },
+          "distance": 0.7536428868770599,
+          "similarity": 0.24635711312294006
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "shipment_events"
+          },
+          "distance": 0.7556936138041462,
+          "similarity": 0.24430638619585376
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.75,
+        "5": 0.75,
+        "8": 0.75,
+        "10": 0.75
+      },
+      "expanded_gold_coverage": 0.75,
+      "final_tables": [
+        "business.satisfaction_surveys",
+        "business.support_queues",
+        "business.ticket_messages",
+        "business.ticket_tag_links",
+        "business.ticket_tags",
+        "business.tickets"
+      ],
+      "bridge_tables": [
+        "business.ticket_tag_links"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"satisfaction_surveys\"]",
+          "[\"business\",\"support_queues\"]",
+          "[\"business\",\"ticket_messages\"]",
+          "[\"business\",\"ticket_tag_links\"]",
+          "[\"business\",\"ticket_tags\"]",
+          "[\"business\",\"tickets\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.satisfaction_surveys": [
+          "id",
+          "ticket_id",
+          "rating",
+          "event_date"
+        ],
+        "business.support_queues": [
+          "id",
+          "department_id",
+          "name"
+        ],
+        "business.ticket_messages": [
+          "id",
+          "ticket_id",
+          "employee_id",
+          "name"
+        ],
+        "business.ticket_tag_links": [
+          "ticket_id",
+          "tag_id"
+        ],
+        "business.ticket_tags": [
+          "id",
+          "name"
+        ],
+        "business.tickets": [
+          "id",
+          "queue_id",
+          "status",
+          "priority"
+        ]
+      },
+      "context": "\"business\".\"satisfaction_surveys\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"rating\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"support_queues\"(\"id\" integer NOT NULL, \"department_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"ticket_messages\"(\"id\" integer NOT NULL, \"ticket_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"ticket_tag_links\"(\"ticket_id\" integer NOT NULL, \"tag_id\" integer NOT NULL) PK(\"ticket_id\",\"tag_id\")\n\"business\".\"ticket_tags\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"tickets\"(\"id\" integer NOT NULL, \"queue_id\" integer NOT NULL, \"status\" text NOT NULL, \"priority\" text NOT NULL) PK(\"id\")\nFK \"business\".\"tickets\"(\"queue_id\") -> \"business\".\"support_queues\"(\"id\")\nFK \"business\".\"ticket_tag_links\"(\"tag_id\") -> \"business\".\"ticket_tags\"(\"id\")\nFK \"business\".\"satisfaction_surveys\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")\nFK \"business\".\"ticket_messages\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")\nFK \"business\".\"ticket_tag_links\"(\"ticket_id\") -> \"business\".\"tickets\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 422,
+        "removed_tokens": 5689,
+        "reduction_percent": 93.0944198985436
+      }
+    },
+    {
+      "id": "support-06-06",
+      "question": "Compare service plan prices across subscriptions, showing customer names.",
+      "gold_tables": [
+        "business.service_plans",
+        "business.subscriptions",
+        "business.customers"
+      ],
+      "ranking": [
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "subscriptions"
+          },
+          "distance": 0.5701625859543549,
+          "similarity": 0.4298374140456451
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_visits"
+          },
+          "distance": 0.6691702700650346,
+          "similarity": 0.3308297299349654
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "service_plans"
+          },
+          "distance": 0.669479807050239,
+          "similarity": 0.330520192949761
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "account_contracts"
+          },
+          "distance": 0.7435727715492249,
+          "similarity": 0.25642722845077515
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_segments"
+          },
+          "distance": 0.7587516384944807,
+          "similarity": 0.24124836150551932
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "leads"
+          },
+          "distance": 0.7683613736414087,
+          "similarity": 0.23163862635859134
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "satisfaction_surveys"
+          },
+          "distance": 0.770597265398339,
+          "similarity": 0.22940273460166105
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "campaigns"
+          },
+          "distance": 0.7875646948814392,
+          "similarity": 0.2124353051185608
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "invoice_lines"
+          },
+          "distance": 0.7902495539039636,
+          "similarity": 0.20975044609603644
+        },
+        {
+          "table": {
+            "schema_name": "business",
+            "name": "customer_contacts"
+          },
+          "distance": 0.7918938944466225,
+          "similarity": 0.2081061055533775
+        }
+      ],
+      "recall_at_k": {
+        "3": 0.6666666666666666,
+        "5": 0.6666666666666666,
+        "8": 0.6666666666666666,
+        "10": 0.6666666666666666
+      },
+      "expanded_gold_coverage": 1.0,
+      "final_tables": [
+        "business.account_contracts",
+        "business.customer_segments",
+        "business.customers",
+        "business.service_plans",
+        "business.service_visits",
+        "business.subscriptions"
+      ],
+      "bridge_tables": [
+        "business.customers"
+      ],
+      "disconnected_components": [
+        [
+          "[\"business\",\"account_contracts\"]",
+          "[\"business\",\"customer_segments\"]",
+          "[\"business\",\"customers\"]",
+          "[\"business\",\"service_plans\"]",
+          "[\"business\",\"service_visits\"]",
+          "[\"business\",\"subscriptions\"]"
+        ]
+      ],
+      "selected_columns": {
+        "business.account_contracts": [
+          "id",
+          "customer_id",
+          "start_date",
+          "end_date"
+        ],
+        "business.customer_segments": [
+          "id",
+          "name"
+        ],
+        "business.customers": [
+          "id",
+          "segment_id"
+        ],
+        "business.service_plans": [
+          "id",
+          "name",
+          "price"
+        ],
+        "business.service_visits": [
+          "id",
+          "subscription_id",
+          "employee_id",
+          "event_date"
+        ],
+        "business.subscriptions": [
+          "id",
+          "customer_id",
+          "plan_id",
+          "start_date",
+          "end_date"
+        ]
+      },
+      "context": "\"business\".\"account_contracts\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\n\"business\".\"customer_segments\"(\"id\" integer NOT NULL, \"name\" text NOT NULL) PK(\"id\")\n\"business\".\"customers\"(\"id\" integer NOT NULL, \"segment_id\" integer NOT NULL) PK(\"id\")\n\"business\".\"service_plans\"(\"id\" integer NOT NULL, \"name\" text NOT NULL, \"price\" numeric(12,2) NOT NULL) PK(\"id\")\n\"business\".\"service_visits\"(\"id\" integer NOT NULL, \"subscription_id\" integer NOT NULL, \"employee_id\" integer NOT NULL, \"event_date\" date NOT NULL) PK(\"id\")\n\"business\".\"subscriptions\"(\"id\" integer NOT NULL, \"customer_id\" integer NOT NULL, \"plan_id\" integer NOT NULL, \"start_date\" date NOT NULL, \"end_date\" date NOT NULL) PK(\"id\")\nFK \"business\".\"account_contracts\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"subscriptions\"(\"customer_id\") -> \"business\".\"customers\"(\"id\")\nFK \"business\".\"subscriptions\"(\"plan_id\") -> \"business\".\"service_plans\"(\"id\")\nFK \"business\".\"customers\"(\"segment_id\") -> \"business\".\"customer_segments\"(\"id\")\nFK \"business\".\"service_visits\"(\"subscription_id\") -> \"business\".\"subscriptions\"(\"id\")",
+      "tokens": {
+        "full_tokens": 6111,
+        "pruned_tokens": 423,
+        "removed_tokens": 5688,
+        "reduction_percent": 93.0780559646539
+      }
+    }
+  ]
+}

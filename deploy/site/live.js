@@ -33,6 +33,7 @@ function chooseMode(live) {
     widget = window.turnstile.render("#challenge", {
       sitekey: liveConfig.turnstile_site_key,
       action: "query",
+      size: document.getElementById("challenge").clientWidth < 300 ? "compact" : "normal",
       callback: (token) => {
         challenge = token;
         submitLive.disabled = false;

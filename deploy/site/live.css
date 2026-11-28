@@ -33,6 +33,10 @@
   font-size: 13px;
   margin: 6px 0;
 }
+#challenge {
+  min-width: 0;
+  overflow-x: auto;
+}
 #submit-live {
   justify-self: start;
   background: var(--amber);

@@ -133,7 +133,7 @@ async function verifyLiveFixture(browser) {
   if (!process.env.UI_LIVE_FIXTURE) return;
   const fixture = new URL(process.env.UI_LIVE_FIXTURE);
   assert.equal(fixture.hostname, "127.0.0.1");
-  const page = await browser.newPage();
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 } });
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
   let attempts = 0,
@@ -152,7 +152,20 @@ async function verifyLiveFixture(browser) {
     if (url.href === "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit") {
       return route.fulfill({
         contentType: "application/javascript",
-        body: 'let ok;window.turnstile={render:(node,opts)=>{ok=opts.callback;ok("mock-token");return 1},reset:()=>ok("mock-token")};',
+        body: `let ok;
+          window.turnstile = {
+            render: (selector, options) => {
+              const box = document.createElement("div");
+              box.dataset.size = options.size;
+              box.style.width = options.size === "compact" ? "150px" : "300px";
+              box.style.height = "65px";
+              document.querySelector(selector).append(box);
+              ok = options.callback;
+              ok("mock-token");
+              return 1;
+            },
+            reset: () => ok("mock-token"),
+          };`,
       });
     }
     assert.equal(url.href, "https://ui-fixture.onrender.com/v1/query");
@@ -192,6 +205,8 @@ async function verifyLiveFixture(browser) {
     turnstile_site_key: "public-fixture",
   });
   await page.locator("#open-live").click();
+  await page.locator('#challenge [data-size="compact"]').waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.locator("#live-access").fill(code);
   await page.locator("#live-question").fill(question);
   await page.locator("#live-consent").check();

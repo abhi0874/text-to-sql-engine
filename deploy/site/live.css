@@ -1,12 +1,63 @@
-.live-section { margin: 1.5rem 0; }
-#live-panel { margin-top: 1rem; padding: 1.25rem; border: 1px solid #737781; border-radius: .5rem; }
-#live-panel p { max-width: 85ch; line-height: 1.6; }
-#live-form { display: grid; gap: .8rem; max-width: 55rem; }
-#live-question, #live-access { width: 100%; box-sizing: border-box; padding: .8rem; color: inherit; background: transparent; border: 1px solid #737781; border-radius: .3rem; font: inherit; resize: vertical; }
-.live-consent { display: flex; align-items: flex-start; gap: .6rem; line-height: 1.5; }
-.live-consent input { flex-shrink: 0; margin-top: .3rem; }
-#live-result { overflow: auto; max-height: 30rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-#live-panel [hidden] { display: none; }
-#open-live, #submit-live { color: #f0f1f3; background: #282d33; border: 1px solid #737781; border-radius: .3rem; padding: .7rem 1rem; font: inherit; cursor: pointer; }
-#submit-live:disabled { opacity: .5; cursor: not-allowed; }
-#open-live:focus-visible, #submit-live:focus-visible, #live-question:focus-visible, #live-access:focus-visible { outline: 2px solid #dfca87; outline-offset: 3px; }
+#live-panel p {
+  max-width: 80ch;
+  margin: 9px 0;
+}
+#live-panel details {
+  margin: 16px 0;
+}
+#live-form {
+  display: grid;
+  gap: 8px;
+  max-width: 760px;
+  margin: 18px 0;
+}
+#live-form label {
+  font-weight: 600;
+}
+#live-form input:not([type="checkbox"]),
+#live-form textarea {
+  color: var(--ink);
+  background: var(--subtle);
+  border: 1px solid var(--rule);
+  padding: 11px;
+  border-radius: 7px;
+  font: inherit;
+  width: 100%;
+  resize: vertical;
+}
+#live-form .live-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 13px;
+  margin: 6px 0;
+}
+#submit-live {
+  justify-self: start;
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #251c0d;
+  font-weight: 650;
+}
+#live-form[aria-busy="true"] #submit-live::after {
+  content: "";
+  display: inline-block;
+  margin-left: 8px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+#live-output {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  margin-top: 15px;
+}

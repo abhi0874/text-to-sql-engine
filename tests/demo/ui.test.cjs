@@ -2,7 +2,9 @@ const fs = require("node:fs"), vm = require("node:vm"), assert = require("node:a
 const html = fs.readFileSync("web/index.html", "utf8");
 class Node {
   constructor(tag="div") {this.tag=tag;this.children=[];this.dataset={};this.textContent="";}
-  set innerHTML(_) {throw Error("Unsafe HTML assignment");}
+  get textContent() { return this.children.map(child=>child.textContent).join("") || this.valueText || ""; }
+    set textContent(value) { this.valueText=value; this.children=[]; }
+    set innerHTML(_) {throw Error("Unsafe HTML assignment");}
   append(...nodes){this.children.push(...nodes);}
   replaceChildren(...nodes){this.children=nodes;}
   setAttribute(k,v){this[k]=v;}
@@ -18,6 +20,7 @@ const context=vm.createContext({
  URL,location:{href:"http://127.0.0.1:8000/demo"},history:{replaceState(){}},
  fetch:async url=>{requested.push(url);assert(url.startsWith("/v1/demo/sessions"));return {ok:true,json:async()=>url==="/v1/demo/sessions"?{sessions:recordings,bundle_sha256:index.bundle_sha256}:recordings.find(r=>url.endsWith("/"+r.session_id))};}
 });
+vm.runInContext(fs.readFileSync("web/local-recordings.js","utf8"),context);
 vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
 (async()=>{
  await new Promise(setImmediate);

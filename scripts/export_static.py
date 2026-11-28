@@ -33,6 +33,10 @@ def export(destination: Path, backend: str = "", site_key: str = "") -> None:
         "recordings.js",
         "config.js",
         "live.js",
+        "theme.js",
+        "workspace.js",
+        "schema.js",
+        "static-recordings.js",
         "_headers",
     }
     if any(
@@ -63,22 +67,11 @@ def export(destination: Path, backend: str = "", site_key: str = "") -> None:
         + js({"api_base": backend, "turnstile_site_key": site_key})
         + ";\n"
     )
-    app = (ROOT / "web/app.js").read_text()
-    start = app.index("async function readJSON(url)")
-    end = app.index("\nfunction render(record)", start)
-    app = (
-        app[:start]
-        + """async function readJSON(url) {
-  const bundle = window.TEXT2SQL_RECORDINGS;
-  if (url === "/v1/demo/sessions") return bundle;
-  const id = decodeURIComponent(url.split("/").pop());
-  if (!Object.hasOwn(bundle.records, id)) throw new Error("Unknown recording");
-  return bundle.records[id];
-}
-"""
-        + app[end:]
+    for name in ("app.js", "theme.js", "workspace.js", "schema.js"):
+        (destination / name).write_bytes((ROOT / "web" / name).read_bytes())
+    (destination / "static-recordings.js").write_bytes(
+        (ROOT / "deploy/site/static-recordings.js").read_bytes()
     )
-    (destination / "app.js").write_text(app)
     (destination / "style.css").write_text(
         (ROOT / "web/style.css").read_text()
         + "\n"
@@ -92,20 +85,20 @@ def export(destination: Path, backend: str = "", site_key: str = "") -> None:
         .replace('href="/demo"', 'href="./"')
     )
     html = html.replace(
-        '<script src="./app.js"',
-        (
-            '<script src="./recordings.js" defer></script><script sr'
-            'c="./config.js" defer></script><script src="./live.js" '
-            'defer></script><script src="./app.js"'
-        ),
-    )
-    html = html.replace(
-        "Replay is also available through the read-only /v1/demo/sessions API.",
-        "This static website has no backend API.",
-    )
-    html = html.replace(
-        '<section class="workspace"',
-        (ROOT / "deploy/site/live.html").read_text() + '<section class="workspace"',
+        '<script src="./local-recordings.js" defer></script>',
+        '<script src="./recordings.js" defer></script>\n'
+        '<script src="./static-recordings.js" defer></script>\n'
+        '<script src="./config.js" defer></script>\n'
+        '<script src="./live.js" defer></script>',
+    ).replace("<!-- live-composer -->", (ROOT / "deploy/site/live.html").read_text())
+    mode_start = html.index("<!-- mode-start -->")
+    mode_end = html.index("<!-- mode-end -->") + len("<!-- mode-end -->")
+    html = (
+        html[:mode_start]
+        + '<button id="choose-recorded" aria-pressed="true">Recorded playback</button>'
+        + '<button id="open-live" aria-controls="live-panel" aria-expanded="false">'
+        + "Restricted Live AI</button>"
+        + html[mode_end:]
     )
     (destination / "index.html").write_text(html)
     frames = "https://challenges.cloudflare.com" if backend else "'none'"

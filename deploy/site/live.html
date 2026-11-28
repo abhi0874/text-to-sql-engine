@@ -1,20 +1,73 @@
-<section class="live-section" aria-label="Optional live AI">
-  <button id="open-live" type="button" aria-controls="live-panel" aria-expanded="false">Live AI — separate from recordings</button>
-  <div id="live-panel" hidden>
-    <h2>Live AI / full-schema context</h2>
-    <p>Private beta for invited adults using the service for professional or developer work in eligible countries. Unpaid live access excludes the EEA, Switzerland and the UK.</p>
-    <p>Gemini uses the full schema in cloud mode. Semantic pruning runs locally. The benchmark figures below come from the historical Qwen evaluation.</p>
-    <p>Free services may sleep or run out of quota. Five outbound attempts per day are shared globally; retries consume allowance. Up to two submissions per observed address per UTC day; visitors may share that allowance. No paid fallback.</p>
-    <form id="live-form">
-      <label for="live-access">Private access code from the project owner</label>
-      <input id="live-access" type="password" autocomplete="off" spellcheck="false" minlength="32" required>
-      <label for="live-question">Business question</label>
-      <textarea id="live-question" maxlength="4000" rows="3" required></textarea>
-      <label class="live-consent"><input id="live-consent" type="checkbox" required><span>I understand that my question and synthetic schema are sent to Google; unpaid-service data may be reviewed by people and used to improve its products. I will not submit personal or confidential information.</span></label>
-      <div id="challenge"></div>
-      <button id="submit-live" disabled>Ask Live AI</button>
-    </form>
-    <p id="live-status" role="status" aria-live="polite"></p>
-    <pre id="live-result" aria-label="Live query result"></pre>
+<section class="card" id="live-panel" hidden>
+  <h2>Ask Gemini</h2>
+  <p>Submit a synthetic business question using full schema context.</p>
+  <details open>
+    <summary>Eligibility and shared limits</summary>
+    <p>
+      Private beta for invited adults using the service for professional or developer work in eligible
+      countries. Unpaid live access excludes the EEA, Switzerland and the UK.
+    </p>
+    <p>
+      Gemini uses the full schema in cloud mode. Semantic pruning runs locally. The benchmark figures in
+      Evaluation come from the historical Qwen evaluation.
+    </p>
+    <p>
+      Free services may sleep or run out of quota. Five outbound attempts per day are shared globally; retries
+      consume allowance. Up to two submissions per observed address per UTC day; visitors may share that
+      allowance. No paid fallback.
+    </p>
+  </details>
+  <p id="live-status" role="status" aria-live="polite"></p>
+  <form id="live-form">
+    <label for="live-access">Private access code from the project owner</label>
+    <input id="live-access" type="password" autocomplete="off" spellcheck="false" minlength="32" required />
+    <label for="live-question">Business question</label>
+    <textarea id="live-question" maxlength="4000" rows="3" required></textarea>
+    <label class="live-consent">
+      <input id="live-consent" type="checkbox" required />
+      <span>
+        I understand that my question and synthetic schema are sent to Google; unpaid-service data may be
+        reviewed by people and used to improve its products. I will not submit personal or confidential
+        information.
+      </span>
+    </label>
+    <div id="challenge"></div>
+    <button id="submit-live" disabled>Ask Live AI</button>
+  </form>
+  <div id="live-output" hidden>
+    <h2>Query result</h2>
+    <p id="live-summary"></p>
+    <div id="live-rows" class="table-scroll" tabindex="0" role="region" aria-label="Live result rows"></div>
+    <div class="sql-grid">
+      <section class="sql-panel">
+        <div class="code-head">
+          <h3>Candidate SQL</h3>
+          <button class="copy" data-copy="live-candidate" aria-label="Copy live candidate SQL">Copy</button>
+        </div>
+        <div class="sql-scroll" tabindex="0">
+          <pre><code id="live-candidate"></code></pre>
+        </div>
+      </section>
+      <section class="sql-panel">
+        <div class="code-head">
+          <h3>Validated SQL</h3>
+          <button class="copy" data-copy="live-safe" aria-label="Copy live validated SQL">Copy</button>
+        </div>
+        <div class="sql-scroll" tabindex="0">
+          <pre><code id="live-safe"></code></pre>
+        </div>
+      </section>
+    </div>
+    <p id="live-validation"></p>
+    <details>
+      <summary>Schema context and execution details</summary>
+      <p>Full business schema · restricted Gemini profile</p>
+      <div class="table-tags" id="live-tables"></div>
+      <p id="live-metadata"></p>
+    </details>
+    <details>
+      <summary>Response JSON</summary>
+      <pre id="live-result" aria-label="Live query result"></pre>
+    </details>
   </div>
 </section>

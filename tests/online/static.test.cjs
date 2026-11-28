@@ -3,6 +3,8 @@ test("static recordings survive unavailable backend; live responses remain text"
   const html = fs.readFileSync("dist/pages/index.html", "utf8"), nodes = new Map();
   class Node {
     constructor(tag="div") { this.tag=tag; this.children=[]; this.dataset={}; this.textContent=""; this.hidden=false; }
+    get textContent() { return this.children.map(child=>child.textContent).join("") || this.valueText || ""; }
+    set textContent(value) { this.valueText=value; this.children=[]; }
     set innerHTML(_) { throw Error("Unsafe HTML assignment"); }
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children=children; }
@@ -19,7 +21,7 @@ test("static recordings survive unavailable backend; live responses remain text"
   const context=vm.createContext({window:win, document:{head,getElementById:id=>nodes.get(id)||null,createElement:tag=>new Node(tag)},
     URL,location:{href:"http://localhost/"},history:{replaceState(){}},AbortController,setTimeout,clearTimeout,
     fetch:async (url,options)=>{requests.push({url,options});if(reply instanceof Error)throw reply;return reply;}});
-  for (const name of ["recordings.js","config.js","live.js","app.js"]) vm.runInContext(fs.readFileSync("dist/pages/"+name,"utf8"),context);
+  for (const name of ["recordings.js","static-recordings.js","config.js","live.js","app.js"]) vm.runInContext(fs.readFileSync("dist/pages/"+name,"utf8"),context);
   await new Promise(setImmediate);
   assert.equal(nodes.get("sessions").children.length,3);
   for (const [id,record] of Object.entries(win.TEXT2SQL_RECORDINGS.records)) {

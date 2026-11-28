@@ -146,7 +146,19 @@ def router() -> APIRouter:
 
     @routes.get("/demo/assets/{name}", include_in_schema=False)
     def asset(name: str) -> FileResponse:
-        allowed = {"style.css": "text/css", "app.js": "text/javascript"}
+        allowed = {
+            "style.css": "text/css",
+            **dict.fromkeys(
+                (
+                    "app.js",
+                    "workspace.js",
+                    "schema.js",
+                    "theme.js",
+                    "local-recordings.js",
+                ),
+                "text/javascript",
+            ),
+        }
         if name not in allowed:
             raise HTTPException(404, "Unknown asset")
         return FileResponse(ROOT / "web" / name, media_type=allowed[name])

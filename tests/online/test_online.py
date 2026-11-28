@@ -607,3 +607,43 @@ def test_neon_verification_rejects_fake_catalog(database: SetupSettings) -> None
         with pytest.raises(ValueError, match="Approved embedding provenance"):
             inspect(conn)
         conn.rollback()
+
+
+def test_redesign_schema_projection_and_assets(
+    database: SetupSettings, tmp_path: Path
+) -> None:
+    from text2sql.catalog.introspection import introspect
+
+    export(tmp_path)
+    public_schema = json.loads(
+        (tmp_path / "schema.js").read_text().split(" = ", 1)[1].rstrip(";\n")
+    )
+    with psycopg.connect(database.database_url.get_secret_value()) as conn:
+        snapshot = introspect(conn)
+    assert len(snapshot.tables) == len(public_schema) == 67
+    for table in snapshot.tables:
+        primary = table.primary_key.columns if table.primary_key else ()
+        targets = {
+            source: f"{fk.target_table}.{target}"
+            for fk in table.foreign_keys
+            for source, target in zip(fk.columns, fk.target_columns, strict=True)
+        }
+        assert public_schema[table.name] == [
+            {
+                "name": column.name,
+                "type": column.type,
+                **({"primary": True} if column.name in primary else {}),
+                **(
+                    {"references": targets[column.name]}
+                    if column.name in targets
+                    else {}
+                ),
+            }
+            for column in table.columns
+        ]
+    for name in ("schema.js", "workspace.js", "theme.js", "app.js"):
+        assert (tmp_path / name).read_bytes() == (Path("web") / name).read_bytes()
+    for path in tmp_path.glob("*.js"):
+        assert "innerHTML" not in path.read_text()
+    headers = (tmp_path / "_headers").read_text()
+    assert "unsafe-inline" not in headers and "unsafe-eval" not in headers

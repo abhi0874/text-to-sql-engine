@@ -16,6 +16,16 @@ model-performance guarantee. [Evaluation and provenance](docs/EVALUATION.md).
 [Open the Text-to-SQL recorded demo](https://text-to-sql-demo.pages.dev/).
 Hosted on Cloudflare Pages Free, the website opens in recorded mode. All three recordings work independently of the backend. Invited eligible adults can use the separate full-schema Gemini beta for synthetic business questions. The owner distributes access privately. A production smoke query returned the verified count of 120 customers with one Gemini attempt, zero retries and a 3.71-second audited pipeline duration. The original local engine retains semantic pruning. Historical accuracy and latency belong to Qwen. [Deployment status and rollback](docs/FREE_ONLINE_DEPLOYMENT.md).
 
+[![Text-to-SQL dashboard with execution accuracy, schema context and recorded sessions](docs/media/ui-r1/overview-light.png)](https://text-to-sql-demo.pages.dev/)
+
+**Overview** summarizes verified metrics. **Query Workbench** shows recorded results
+and structured live responses with candidate SQL, validated SQL and validation details.
+**Schema Explorer** exposes the synthetic table and relationship catalog. **Security**
+documents the guardrails and recorded rejection. **Evaluation** compares historical
+accuracy and latency, and **Documentation** links to architecture, reproducibility
+and deployment evidence. The workspace supports light and dark themes on desktop
+and mobile. [Redesign and screenshots](docs/UI_REDESIGN.md)
+
 ## Try the offline demo
 
 Python 3.11+ (Docker/CI use 3.12.16), [uv](https://docs.astral.sh/uv/) and Git are
@@ -27,17 +37,13 @@ make sync
 make demo
 ```
 
-Open **http://127.0.0.1:8000/demo**. Choose a **pruned success**, **security block**
+Open **http://127.0.0.1:8000/demo**. Open **Query Workbench** and choose a **pruned success**, **security block**
 or **full-schema success**. Replay needs no database server, Ollama, API key,
 embedding weights or network access. Dependency installation needs package-registry
 access. Startup still validates the example database configuration; replay itself
 makes **zero LLM calls, executor calls and analytical SQL executions**.
 
-![Actual offline recorded demo](docs/media/offline-demo.gif)
-
-An 18.5-second GIF of the actual clean-export UI: a successful recording, stored
-rows, a security rejection and the measured tradeoffs. It is offline replay, not
-live generation. No browser or media utility is needed to run the demo.
+[Historical offline demo recording](docs/media/offline-demo.gif).
 The examples are curated illustrations, not an accuracy sample. Successful rows
 were safely recaptured and matched to the original live and gold result hashes.
 
@@ -193,7 +199,8 @@ and is **not part of the official accuracy results**. On the host, export
 `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, an explicitly selected `GEMINI_MODEL`, and
 optionally `GEMINI_MAX_REQUESTS`; then `make run`. Keep keys server-side, never in
 Git or request bodies. Gemini secrets are read from process environment only,
-not implicitly from `.env`. No live compatibility or benchmark is claimed.
+not implicitly from `.env`. The restricted Gemini cloud profile passed a single production
+smoke test. Gemini benchmark accuracy has not been measured.
 
 The cap defaults to **5** attempted requests and accepts **1–20**. Failures consume
 slots. The shared API provider instance enforces the cap across concurrent requests;
@@ -212,7 +219,7 @@ omitted because model-specific support is unverified. [Provider evidence](docs/S
 - **Recorded versus live demo:** replay is deterministic and needs no provider;
   curated examples do not demonstrate live model variability.
 
-This is a local portfolio service, not a public deployment. Authentication,
-row-level business authorization, a total-request deadline, result-byte limits,
-rate limits and durable provider budgets are not implemented. Audit endpoints
-expose questions/SQL. Read [limitations](docs/LIMITATIONS.md) before deployment.
+The ordinary local API is intended for trusted development and exposes audit/schema
+capabilities. The separately deployed online app requires private access and
+Turnstile, enforces persistent quotas and bounds response size. Neither profile
+establishes enterprise-scale operations or tenant-level business authorization.

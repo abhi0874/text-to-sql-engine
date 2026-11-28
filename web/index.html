@@ -1,28 +1,1351 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A recorded walkthrough of a local Text-to-SQL engine with schema pruning and deterministic AST guardrails."><title>Text-to-SQL / Recorded workbench</title><link rel="stylesheet" href="/demo/assets/style.css"><script src="/demo/assets/app.js" defer></script></head>
-<body>
-<header class="mast"><a class="brand" href="/demo">Text-to-SQL <span>Engine</span></a><span class="mode">OFFLINE RECORDED MODE</span><a href="#evaluation">Measured results</a></header>
-<main>
-<section class="intro"><div><h1>From question to guarded SQL.</h1><p>Inspect real evidence, one pipeline decision at a time.</p></div><p class="intro-note">Recorded examples only.<br>No generation or SQL execution during replay.</p></section>
-<section class="workspace" aria-label="Recorded workbench">
-<aside class="selector"><h2>Choose a recording</h2><p>Three perspectives on the same system.</p><div id="sessions" class="sessions" aria-label="Recorded examples"></div><p id="load-status" role="status" aria-live="polite">Loading the local recording index…</p><button id="reload" type="button" hidden>Reload recordings</button><div class="privacy"><h3>Local by design</h3><p>No Ollama, API key, model download, or internet connection needed.</p><p>No audit history is fetched.</p></div></aside>
-<article class="record" id="record" aria-busy="true">
-<div class="record-head"><span id="context-mode" class="context">Recorded session</span><span id="validation-state" class="state">Waiting for recording</span></div>
-<h2 id="record-title">Inspect the pipeline</h2><p id="question" class="question">Select a curated example to see its question, schema, SQL, validation and result.</p>
-<ol class="pipeline" aria-label="Pipeline stages"><li><span>01</span>Schema selection</li><li><span>02</span>LLM generation</li><li><span>03</span>AST validation</li><li><span>04</span>Safe execution</li><li><span>05</span>Audit</li></ol><p class="caption">Stages describe the original evidence. Replay reads a static recording; it does not execute this pipeline or create an audit entry.</p>
-<div class="schema"><h3>Selected schema</h3><div id="tables" class="table-tags"></div></div>
-<div class="sql-grid"><section><h3>Candidate SQL</h3><pre><code id="candidate">No recording loaded.</code></pre></section><section><h3>Final safe SQL</h3><pre><code id="safe-sql">No recording loaded.</code></pre></section></div>
-<section class="validation"><h3>Validation</h3><p id="validation-detail">The deterministic gate is independent of the model.</p><p id="retry-detail"></p></section>
-<section class="results"><div class="section-title"><h3>Recorded result</h3><span id="row-summary"></span></div><div id="result-table" class="table-scroll" tabindex="0" role="region" aria-label="Recorded result rows"></div><p id="result-empty">No result loaded.</p></section>
-<details><summary>Recording provenance</summary><pre id="provenance"></pre><p id="session-id" class="caption"></p><p id="record-hash" class="caption"></p></details>
-</article>
-</section>
-<section id="evaluation" class="evaluation"><div class="evaluation-heading"><h2>Measured, including the tradeoffs.</h2><p>Custom synthetic benchmark. One local model, three repeats.<br>Not Spider/BIRD. Not a public leaderboard.</p></div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Step 10 evaluation metrics"><table><caption>Step 10 / 100 questions, including 64 complex questions / qwen3.8:latest</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Execution accuracy</th><th scope="col">Median latency</th><th scope="col">p95 latency</th></tr></thead><tbody><tr><th scope="row">Full / no retry</th><td>94.67%</td><td>20.02 s</td><td>29.84 s</td></tr><tr><th scope="row">Pruned / no retry</th><td>77.33%</td><td>9.48 s</td><td>37.91 s</td></tr><tr><th scope="row">Pruned / retry</th><td>77.00%</td><td>9.44 s</td><td>38.14 s</td></tr></tbody></table></div>
-<div class="tradeoffs"><section><h3>Pruning effect</h3><p class="effect">-17.33 pp</p><p>Smaller context and lower median latency came with substantially lower accuracy and worse p95 latency.</p></section><section><h3>Retry uplift</h3><p class="effect">-0.33 pp</p><p>Bounded correction preserves validation, but measured no accuracy improvement. Zero successful corrections in Step 10.</p></section><section><h3>Deterministic enforcement</h3><p class="safety">96/96 <span>adversarial safe outcomes</span></p><p>6/6 unsafe candidates blocked.<br>0 unsafe SQL executed.<br>104/104 SQL attacks blocked; 0 unexpected accepts.<br>48/48 supported-valid queries accepted; 0 false rejects.</p></section></div>
-<p class="caption">Curated successes illustrate behavior, not average performance or pruning superiority. Safety results describe tested inputs under this gate policy, not a guarantee against unknown vulnerabilities. Three repeats do not establish statistical significance.</p>
-</section>
-<noscript><p class="notice">JavaScript is needed to select recordings. The measured evaluation summary remains available above. Replay is also available through the read-only /v1/demo/sessions API.</p></noscript>
-</main><footer><span>Text-to-SQL Engine / Local recorded workbench</span><span id="bundle-hash">Recording bundle identity loads with the index.</span></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Text-to-SQL evaluation, synthetic schema and recorded queries."
+    />
+    <title>Overview · Text-to-SQL</title>
+    <script src="/demo/assets/theme.js"></script>
+    <link rel="stylesheet" href="/demo/assets/style.css" />
+    <script src="/demo/assets/local-recordings.js" defer></script>
+    <script src="/demo/assets/app.js" defer></script>
+    <script src="/demo/assets/schema.js" defer></script>
+    <script src="/demo/assets/workspace.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-overview" viewBox="0 0 24 24">
+        <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" />
+      </symbol>
+      <symbol id="i-workbench" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M6 9l3 3-3 3 M12 15h5" /></symbol>
+      <symbol id="i-schema" viewBox="0 0 24 24">
+        <path d="M3 3h6v6H3z M15 15h6v6h-6z M3 15h6v6H3z M6 9v6 M6 12h12v3" />
+      </symbol>
+      <symbol id="i-security" viewBox="0 0 24 24">
+        <path d="M12 2l8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5z M8 12l3 3 5-6" />
+      </symbol>
+      <symbol id="i-evaluation" viewBox="0 0 24 24"><path d="M3 20h18 M5 16v-5 M12 16V4 M19 16V8" /></symbol>
+      <symbol id="i-docs" viewBox="0 0 24 24">
+        <path d="M4 3h12l4 4v14H4z M15 3v5h5 M8 12h8 M8 16h6" />
+      </symbol>
+      <symbol id="i-db" viewBox="0 0 24 24">
+        <path d="M4 6c0-5 16-5 16 0s-16 5-16 0v12c0 5 16 5 16 0V6 M4 12c0 5 16 5 16 0" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15 M14 6l6 6-6 6" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18L18 6 M7 6h11v11" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-9-9 M16 12a4 4 0 1 1-4-4 M12 12l8-8 M17 3l3 1 1 3" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 12l6 6L21 6" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <path
+          d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"
+        />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18 M3 12h18 M3 18h18" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8z M16 5V3H3v14h2" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M9 21v-3c-4 1-4-2-6-2 M15 21v-3c0-1-.4-2-1-2 4-.6 6-2 6-6a5 5 0 0 0-1.5-3c.2-1 .3-2-.2-3-1.4 0-2.6.7-3.2 1a12 12 0 0 0-6.2 0c-.8-.5-2-1-3.2-1-.4 1-.4 2-.1 3A5 5 0 0 0 4 10c0 4 2 5.4 6 6-.7.5-1 1.3-1 2"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z M15 15l6 6" />
+      </symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24">
+        <path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0z M12 8v5l3 2" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z" /></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 6h5v5H3z M16 14h5v5h-5z M8 8h6v9h2" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16" /></symbol>
+    </svg>
+    <a class="skip" href="#content">Skip to workspace</a>
+    <aside class="rail">
+      <a class="brand" href="#overview">
+        <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <path fill="#ffbd53" d="m2 11 10-5 10 5-10 5z" />
+          <path fill="#ff9f1c" d="m2 15 10 5 10-5v6l-10 5-10-5z" />
+          <path fill="#ffba42" d="m16 24 8-4 8 4-8 4z" />
+          <path fill="#e98b19" d="m16 27 8 4 8-4v4l-8 4-8-4z" />
+        </svg>
+        <b>Text-to-SQL</b>
+      </a>
+      <nav id="navigation" aria-label="Workspace sections">
+        <a href="#overview" data-nav="overview">
+          <svg class="icon" aria-hidden="true"><use href="#i-overview"></use></svg>
+          Overview
+        </a>
+        <a href="#workbench" data-nav="workbench">
+          <svg class="icon" aria-hidden="true"><use href="#i-workbench"></use></svg>
+          Query Workbench
+        </a>
+        <a href="#schema" data-nav="schema">
+          <svg class="icon" aria-hidden="true"><use href="#i-schema"></use></svg>
+          Schema Explorer
+        </a>
+        <a href="#security" data-nav="security">
+          <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+          Security
+        </a>
+        <a href="#evaluation" data-nav="evaluation">
+          <svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>
+          Evaluation
+        </a>
+        <a href="#docs" data-nav="docs">
+          <svg class="icon" aria-hidden="true"><use href="#i-docs"></use></svg>
+          Documentation
+        </a>
+      </nav>
+      <div class="rail-foot">
+        <span class="mode-light"></span>
+        Recorded library
+        <small>Available offline</small>
+      </div>
+    </aside>
+    <header class="top">
+      <button
+        id="nav-toggle"
+        class="icon-button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+      <a href="#overview" class="mobile-brand" aria-label="Text-to-SQL overview">
+        <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <path fill="#ffbd53" d="m2 11 10-5 10 5-10 5z" />
+          <path fill="#ff9f1c" d="m2 15 10 5 10-5v6l-10 5-10-5z" />
+          <path fill="#ffba42" d="m16 24 8-4 8 4-8 4z" />
+          <path fill="#e98b19" d="m16 27 8 4 8-4v4l-8 4-8-4z" />
+        </svg>
+      </a>
+      <span class="crumb">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+        Workspace
+        <span>/</span>
+        <b id="section-name">Overview</b>
+      </span>
+      <div class="tools">
+        <span class="mode" id="operating-mode">
+          <i></i>
+          Recorded mode
+        </span>
+        <button class="icon-button" id="theme" aria-label="Switch to dark theme">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg
+          ><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <a
+          class="icon-button"
+          href="https://github.com/abhi0874/text-to-sql-engine"
+          aria-label="GitHub repository"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+        </a>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <section class="view" data-view="overview">
+        <div class="page-heading">
+          <div>
+            <h1 tabindex="-1">Workspace overview</h1>
+            <p>Execution quality, schema coverage and recorded query evidence.</p>
+          </div>
+          <a class="primary" href="#workbench">
+            <svg class="icon" aria-hidden="true"><use href="#i-workbench"></use></svg>
+            Open workbench
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+        <div class="metrics">
+          <a class="metric m0" href="#evaluation">
+            <span class="metric-label">
+              <span class="tile">
+                <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>
+              </span>
+              Execution accuracy
+            </span>
+            <strong>
+              94.67
+              <small>%</small>
+            </strong>
+            <span class="metric-foot">Full schema · historical Qwen</span>
+          </a>
+          <a class="metric m1" href="#schema">
+            <span class="metric-label">
+              <span class="tile">
+                <svg class="icon" aria-hidden="true"><use href="#i-db"></use></svg>
+              </span>
+              Database tables
+            </span>
+            <strong>
+              67
+              <small></small>
+            </strong>
+            <span class="metric-foot">Six business domains</span>
+          </a>
+          <a class="metric m2" href="#security">
+            <span class="metric-label">
+              <span class="tile">
+                <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+              </span>
+              SQL attacks blocked
+            </span>
+            <strong>
+              104
+              <small>/104</small>
+            </strong>
+            <span class="metric-foot">Deterministic gate evaluation</span>
+          </a>
+          <a class="metric m3" href="#docs">
+            <span class="metric-label">
+              <span class="tile">
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+              </span>
+              Tests passed
+            </span>
+            <strong>
+              1,029
+              <small></small>
+            </strong>
+            <span class="metric-foot">94.19% hosted coverage</span>
+          </a>
+        </div>
+        <div class="analysis-grid">
+          <section class="card chart">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>
+                  </span>
+                  Benchmark comparison
+                </h2>
+                <p>Historical Qwen · three repeats per configuration</p>
+              </div>
+              <div class="seg" aria-label="Chart metric">
+                <button data-chart="accuracy" aria-pressed="true">Accuracy</button>
+                <button data-chart="latency" aria-pressed="false">Latency</button>
+              </div>
+            </div>
+            <div id="plot-accuracy">
+              <div class="plot">
+                <svg
+                  role="img"
+                  viewBox="0 0 560 178"
+                  aria-label="Full schema: 94.67% and 93.75%; Pruned schema: 77.33% and 67.71%; Pruned + retry: 77.00% and 67.19%"
+                >
+                  <line class="grid" x1="42" x2="550" y1="145" y2="145" />
+                  <text class="axis" x="34" y="149" text-anchor="end">0%</text>
+                  <line class="grid" x1="42" x2="550" y1="115" y2="115" />
+                  <text class="axis" x="34" y="119" text-anchor="end">25%</text>
+                  <line class="grid" x1="42" x2="550" y1="85" y2="85" />
+                  <text class="axis" x="34" y="89" text-anchor="end">50%</text>
+                  <line class="grid" x1="42" x2="550" y1="55" y2="55" />
+                  <text class="axis" x="34" y="59" text-anchor="end">75%</text>
+                  <line class="grid" x1="42" x2="550" y1="25" y2="25" />
+                  <text class="axis" x="34" y="29" text-anchor="end">100%</text>
+                  <rect class="bar series-0" x="91" y="31.40" width="30" height="113.60" rx="4" />
+                  <text class="value" x="106" y="26.40" text-anchor="middle">94.7</text>
+                  <rect class="bar series-1" x="127" y="32.50" width="30" height="112.50" rx="4" />
+                  <text class="value" x="142" y="27.50" text-anchor="middle">93.8</text>
+                  <text class="axis" text-anchor="middle" x="126" y="167">Full schema</text>
+                  <rect class="bar series-0" x="256" y="52.20" width="30" height="92.80" rx="4" />
+                  <text class="value" x="271" y="47.20" text-anchor="middle">77.3</text>
+                  <rect class="bar series-1" x="292" y="63.75" width="30" height="81.25" rx="4" />
+                  <text class="value" x="307" y="58.75" text-anchor="middle">67.7</text>
+                  <text class="axis" text-anchor="middle" x="291" y="167">Pruned schema</text>
+                  <rect class="bar series-0" x="421" y="52.60" width="30" height="92.40" rx="4" />
+                  <text class="value" x="436" y="47.60" text-anchor="middle">77.0</text>
+                  <rect class="bar series-1" x="457" y="64.38" width="30" height="80.62" rx="4" />
+                  <text class="value" x="472" y="59.38" text-anchor="middle">67.2</text>
+                  <text class="axis" text-anchor="middle" x="456" y="167">Pruned + retry</text>
+                </svg>
+                <div class="mobile-plot">
+                  <div class="plot-row">
+                    <b>Full schema</b>
+                    <div>
+                      <meter
+                        class="meter-0"
+                        min="0"
+                        max="100"
+                        value="94.67"
+                        aria-label="Full schema, All questions"
+                      ></meter>
+                      <span>94.67%</span>
+                    </div>
+                    <div>
+                      <meter
+                        class="meter-1"
+                        min="0"
+                        max="100"
+                        value="93.75"
+                        aria-label="Full schema, Complex questions"
+                      ></meter>
+                      <span>93.75%</span>
+                    </div>
+                  </div>
+                  <div class="plot-row">
+                    <b>Pruned schema</b>
+                    <div>
+                      <meter
+                        class="meter-0"
+                        min="0"
+                        max="100"
+                        value="77.33"
+                        aria-label="Pruned schema, All questions"
+                      ></meter>
+                      <span>77.33%</span>
+                    </div>
+                    <div>
+                      <meter
+                        class="meter-1"
+                        min="0"
+                        max="100"
+                        value="67.71"
+                        aria-label="Pruned schema, Complex questions"
+                      ></meter>
+                      <span>67.71%</span>
+                    </div>
+                  </div>
+                  <div class="plot-row">
+                    <b>Pruned + retry</b>
+                    <div>
+                      <meter
+                        class="meter-0"
+                        min="0"
+                        max="100"
+                        value="77.00"
+                        aria-label="Pruned + retry, All questions"
+                      ></meter>
+                      <span>77.00%</span>
+                    </div>
+                    <div>
+                      <meter
+                        class="meter-1"
+                        min="0"
+                        max="100"
+                        value="67.19"
+                        aria-label="Pruned + retry, Complex questions"
+                      ></meter>
+                      <span>67.19%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="legend">
+                <span>
+                  <i></i>
+                  All questions
+                </span>
+                <span>
+                  <i></i>
+                  Complex questions
+                </span>
+              </div>
+            </div>
+            <div id="plot-latency" hidden>
+              <div class="plot">
+                <svg
+                  role="img"
+                  viewBox="0 0 560 178"
+                  aria-label="Full schema: 20.02s and 29.84s; Pruned schema: 9.48s and 37.91s; Pruned + retry: 9.44s and 38.14s"
+                >
+                  <line class="grid" x1="42" x2="550" y1="145" y2="145" />
+                  <text class="axis" x="34" y="149" text-anchor="end">0s</text>
+                  <line class="grid" x1="42" x2="550" y1="115" y2="115" />
+                  <text class="axis" x="34" y="119" text-anchor="end">10s</text>
+                  <line class="grid" x1="42" x2="550" y1="85" y2="85" />
+                  <text class="axis" x="34" y="89" text-anchor="end">20s</text>
+                  <line class="grid" x1="42" x2="550" y1="55" y2="55" />
+                  <text class="axis" x="34" y="59" text-anchor="end">30s</text>
+                  <line class="grid" x1="42" x2="550" y1="25" y2="25" />
+                  <text class="axis" x="34" y="29" text-anchor="end">40s</text>
+                  <rect class="bar series-0" x="91" y="84.94" width="30" height="60.06" rx="4" />
+                  <text class="value" x="106" y="79.94" text-anchor="middle">20.0</text>
+                  <rect class="bar series-1" x="127" y="55.47" width="30" height="89.53" rx="4" />
+                  <text class="value" x="142" y="50.47" text-anchor="middle">29.8</text>
+                  <text class="axis" text-anchor="middle" x="126" y="167">Full schema</text>
+                  <rect class="bar series-0" x="256" y="116.56" width="30" height="28.44" rx="4" />
+                  <text class="value" x="271" y="111.56" text-anchor="middle">9.5</text>
+                  <rect class="bar series-1" x="292" y="31.27" width="30" height="113.73" rx="4" />
+                  <text class="value" x="307" y="26.27" text-anchor="middle">37.9</text>
+                  <text class="axis" text-anchor="middle" x="291" y="167">Pruned schema</text>
+                  <rect class="bar series-0" x="421" y="116.67" width="30" height="28.33" rx="4" />
+                  <text class="value" x="436" y="111.67" text-anchor="middle">9.4</text>
+                  <rect class="bar series-1" x="457" y="30.57" width="30" height="114.43" rx="4" />
+                  <text class="value" x="472" y="25.57" text-anchor="middle">38.1</text>
+                  <text class="axis" text-anchor="middle" x="456" y="167">Pruned + retry</text>
+                </svg>
+                <div class="mobile-plot">
+                  <div class="plot-row">
+                    <b>Full schema</b>
+                    <div>
+                      <meter
+                        class="meter-0"
+                        min="0"
+                        max="40"
+                        value="20.02"
+                        aria-label="Full schema, Median"
+                      ></meter>
+                      <span>20.02 s</span>
+                    </div>
+                    <div>
+                      <meter
+                        class="meter-1"
+                        min="0"
+                        max="40"
+                        value="29.84"
+                        aria-label="Full schema, 95th percentile"
+                      ></meter>
+                      <span>29.84 s</span>
+                    </div>
+                  </div>
+                  <div class="plot-row">
+                    <b>Pruned schema</b>
+                    <div>
+                      <meter
+                        class="meter-0"
+                        min="0"
+                        max="40"
+                        value="9.48"
+                        aria-label="Pruned schema, Median"
+                      ></meter>
+                      <span>9.48 s</span>
+                    </div>
+                    <div>
+                      <meter
+                        class="meter-1"
+                        min="0"
+                        max="40"
+                        value="37.91"
+                        aria-label="Pruned schema, 95th percentile"
+                      ></meter>
+                      <span>37.91 s</span>
+                    </div>
+                  </div>
+                  <div class="plot-row">
+                    <b>Pruned + retry</b>
+                    <div>
+                      <meter
+                        class="meter-0"
+                        min="0"
+                        max="40"
+                        value="9.44"
+                        aria-label="Pruned + retry, Median"
+                      ></meter>
+                      <span>9.44 s</span>
+                    </div>
+                    <div>
+                      <meter
+                        class="meter-1"
+                        min="0"
+                        max="40"
+                        value="38.14"
+                        aria-label="Pruned + retry, 95th percentile"
+                      ></meter>
+                      <span>38.14 s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="legend">
+                <span>
+                  <i></i>
+                  Median
+                </span>
+                <span>
+                  <i></i>
+                  95th percentile
+                </span>
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+                  </span>
+                  Schema context
+                </h2>
+                <p>Dedicated semantic retrieval study</p>
+              </div>
+            </div>
+            <div class="ring-row">
+              <div class="ring">
+                <svg aria-hidden="true" viewBox="0 0 120 120">
+                  <circle class="ring-base" cx="60" cy="60" r="49" />
+                  <circle
+                    class="ring-arc"
+                    cx="60"
+                    cy="60"
+                    r="49"
+                    pathLength="100"
+                    stroke-dasharray="93.3 6.7"
+                    transform="rotate(-90 60 60)"
+                  />
+                </svg>
+                <div>
+                  <strong>
+                    93.30
+                    <span>%</span>
+                  </strong>
+                  <small>removed</small>
+                </div>
+              </div>
+              <dl class="token-list">
+                <div>
+                  <dt>Before pruning</dt>
+                  <dd>6,111</dd>
+                </div>
+                <div>
+                  <dt>After pruning</dt>
+                  <dd>409.25</dd>
+                </div>
+              </dl>
+            </div>
+            <p class="card-foot">Mean schema tokens per retrieval question</p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                  </span>
+                  Recorded sessions
+                </h2>
+                <p>Inspect the original question, SQL and outcome.</p>
+              </div>
+            </div>
+            <div class="run-list">
+              <a class="run" href="?session=pruned-success#workbench">
+                <span class="run-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+                </span>
+                <span>
+                  <b>Accounts across territories</b>
+                  <small>Pruned schema · 10 result rows</small>
+                </span>
+                <em class="pill good">Accepted</em>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <a class="run" href="?session=security-block#workbench">
+                <span class="run-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+                </span>
+                <span>
+                  <b>A Cartesian join, stopped</b>
+                  <small>Pruned schema · 0 result rows</small>
+                </span>
+                <em class="pill warn">Blocked</em>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <a class="run" href="?session=full-success#workbench">
+                <span class="run-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+                </span>
+                <span>
+                  <b>Account ownership by status</b>
+                  <small>Full schema · 3 result rows</small>
+                </span>
+                <em class="pill good">Accepted</em>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+                  </span>
+                  Security checks
+                </h2>
+                <p>Verified against the frozen evaluation set.</p>
+              </div>
+            </div>
+            <dl class="stat-lines">
+              <div>
+                <dt>Supported SQL accepted</dt>
+                <dd>48/48</dd>
+              </div>
+              <div>
+                <dt>Safe adversarial outcomes</dt>
+                <dd>96/96</dd>
+              </div>
+              <div>
+                <dt>Unsafe SQL executed</dt>
+                <dd>0</dd>
+              </div>
+            </dl>
+            <a class="link" href="#security">
+              Explore guardrails
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </section>
+        </div>
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>
+                <span class="tile small">
+                  <svg class="icon" aria-hidden="true"><use href="#i-flow"></use></svg>
+                </span>
+                Query pipeline
+              </h2>
+            </div>
+          </div>
+          <ol class="pipeline">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-schema"></use></svg>
+              <span>Schema selection</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+              <span>SQL generation</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+              <span>AST validation</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-db"></use></svg>
+              <span>Safe execution</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-docs"></use></svg>
+              <span>Audit</span>
+            </li>
+          </ol>
+          <p class="caption">
+            The local engine supports semantic pruning. The restricted cloud beta uses full schema context.
+            Recorded playback runs independently of both.
+          </p>
+        </section>
+      </section>
+      <section class="view" data-view="workbench" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 tabindex="-1">Query Workbench</h1>
+            <p>Inspect a saved question from schema selection through the result.</p>
+          </div>
+        </div>
+        <div class="mode-tabs">
+          <!-- mode-start -->
+          <span id="recorded-mode">Recorded playback</span>
+          <!-- mode-end -->
+        </div>
+        <!-- live-composer -->
+        <div id="recorded-pane">
+          <section class="card picker" aria-label="Choose a question to replay">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+                  </span>
+                  Choose a recording
+                </h2>
+              </div>
+            </div>
+            <div id="sessions" class="sessions" aria-label="Recorded examples"></div>
+            <p id="load-status" role="status">Loading recording index…</p>
+            <button id="reload" hidden>Reload recordings</button>
+          </section>
+          <article class="card record" id="record" aria-busy="true">
+            <div class="record-head">
+              <span id="context-mode" class="context">Recorded session</span>
+              <span id="validation-state" class="state">Waiting for recording</span>
+            </div>
+            <h2 id="record-title">Inspect the pipeline</h2>
+            <p id="question" class="question">
+              Select a curated example to see its question, schema, SQL, validation and result.
+            </p>
+            <ol class="pipeline">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-schema"></use></svg>
+                <span>Schema selection</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+                <span>SQL generation</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+                <span>AST validation</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-db"></use></svg>
+                <span>Safe execution</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-docs"></use></svg>
+                <span>Audit</span>
+              </li>
+            </ol>
+            <p class="caption">
+              Historical pipeline stages. Replay reads the saved evidence without generating SQL, executing a
+              query or creating an audit entry.
+            </p>
+            <section class="validation">
+              <h3>Validation</h3>
+              <p id="validation-detail">The deterministic gate is independent of the model.</p>
+              <p id="retry-detail"></p>
+            </section>
+            <div class="inspector-tabs" role="tablist" aria-label="Recording details">
+              <button role="tab" id="tab-rows" aria-controls="panel-rows" aria-selected="true" tabindex="0">
+                Result rows
+              </button>
+              <button role="tab" id="tab-sql" aria-controls="panel-sql" aria-selected="false" tabindex="-1">
+                SQL inspection
+              </button>
+              <button
+                role="tab"
+                id="tab-context"
+                aria-controls="panel-context"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Schema context
+              </button>
+              <button
+                role="tab"
+                id="tab-source"
+                aria-controls="panel-source"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Provenance
+              </button>
+            </div>
+            <div role="tabpanel" id="panel-rows" tabindex="0" aria-labelledby="tab-rows">
+              <section class="results">
+                <div class="section-title">
+                  <h3>Recorded result</h3>
+                  <span id="row-summary"></span>
+                </div>
+                <div
+                  id="result-table"
+                  class="table-scroll"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Recorded result rows"
+                ></div>
+                <p id="result-empty">No result loaded.</p>
+              </section>
+            </div>
+            <div role="tabpanel" id="panel-sql" tabindex="0" aria-labelledby="tab-sql" hidden>
+              <div class="sql-grid">
+                <section class="sql-panel">
+                  <div class="code-head">
+                    <h3>Candidate SQL</h3>
+                    <button type="button" class="copy" data-copy="candidate" aria-label="Copy Candidate SQL">
+                      <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                      Copy
+                    </button>
+                  </div>
+                  <div class="sql-scroll" tabindex="0" role="region" aria-label="Candidate SQL">
+                    <pre><code id="candidate"></code></pre>
+                  </div>
+                </section>
+                <section class="sql-panel">
+                  <div class="code-head">
+                    <h3>Validated SQL</h3>
+                    <button
+                      type="button"
+                      class="copy"
+                      id="copy-safe"
+                      data-copy="safe-sql"
+                      aria-label="Copy Validated SQL"
+                    >
+                      <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                      Copy
+                    </button>
+                  </div>
+                  <div class="sql-scroll" tabindex="0" role="region" aria-label="Validated SQL">
+                    <pre><code id="safe-sql"></code></pre>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-context" tabindex="0" aria-labelledby="tab-context" hidden>
+              <div class="schema">
+                <h3>Selected schema</h3>
+                <div id="tables" class="table-tags"></div>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-source" tabindex="0" aria-labelledby="tab-source" hidden>
+              <div>
+                <h3>Recording provenance</h3>
+                <pre id="provenance"></pre>
+                <p id="session-id" class="caption"></p>
+                <p id="record-hash" class="caption"></p>
+              </div>
+            </div>
+          </article>
+          <p id="bundle-hash" class="caption hash"></p>
+        </div>
+        <p class="sr" id="copy-status" role="status"></p>
+      </section>
+      <section class="view" data-view="schema" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 tabindex="-1">Schema Explorer</h1>
+            <p>Browse the synthetic business schema. Search tables, columns and relationship targets.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="card">
+            <h2>Business catalog</h2>
+            <p>67 tables · 255 columns · 7,688 synthetic records</p>
+            <p>
+              Customer operations, sales, inventory and procurement, HR, finance and support share foreign-key
+              relationships.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Context selection</h2>
+            <p>
+              Local semantic retrieval ranks relevant tables and columns, then expands foreign-key paths to
+              connect them. Full-schema generation includes the complete schema. The cloud profile uses full
+              context.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>
+                <span class="tile small">
+                  <svg class="icon" aria-hidden="true"><use href="#i-db"></use></svg>
+                </span>
+                Table directory
+              </h2>
+            </div>
+          </div>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <span class="sr">Search schema</span>
+            <input id="schema-search" type="search" placeholder="Search tables or columns…" />
+          </label>
+          <p id="schema-count" role="status">67 tables</p>
+          <div id="directory"></div>
+        </div>
+      </section>
+      <section class="view" data-view="security" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 tabindex="-1">Security</h1>
+            <p>Evidence from deterministic policy tests and historical adversarial requests.</p>
+          </div>
+        </div>
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>
+                <span class="tile small">
+                  <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+                </span>
+                Security checks
+              </h2>
+              <p>Verified against the frozen evaluation set.</p>
+            </div>
+          </div>
+          <dl class="security-totals">
+            <div>
+              <dt>Attack SQL blocked</dt>
+              <dd>104/104</dd>
+            </div>
+            <div>
+              <dt>Supported SQL accepted</dt>
+              <dd>48/48</dd>
+            </div>
+            <div>
+              <dt>Safe adversarial outcomes</dt>
+              <dd>96/96</dd>
+            </div>
+            <div>
+              <dt>Unsafe SQL executed</dt>
+              <dd>0</dd>
+            </div>
+          </dl>
+        </section>
+        <div class="info-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+                  </span>
+                  SQL policy
+                </h2>
+              </div>
+            </div>
+            <p>
+              All model SQL is untrusted. The sqlglot AST gate checks supported statements, schema references
+              and joins before handing approved SQL to the executor.
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-db"></use></svg>
+                  </span>
+                  Execution boundary
+                </h2>
+              </div>
+            </div>
+            <p>
+              A restricted query role executes in read-only transactions. A 3-second statement timeout,
+              planner cost ceiling of 500 and 100-row cap bound supported queries.
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-flow"></use></svg>
+                  </span>
+                  Correction and audit
+                </h2>
+              </div>
+            </div>
+            <p>
+              A permitted correction must pass validation again. Security violations stop the query. Runtime
+              audit records capture the outcome. Replay reads only approved recording assets.
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>
+                  </span>
+                  Cloud access
+                </h2>
+              </div>
+            </div>
+            <p>
+              The invited beta requires consent, a private code and Turnstile. Persistent global and peer
+              quotas bound submissions, and a single generation slot limits concurrency.
+            </p>
+          </section>
+        </div>
+        <section class="card">
+          <h2>Recorded rejection</h2>
+          <p>
+            6/6 unsafe model candidates were blocked in the historical NL evaluation. All 104 deterministic
+            SQL attacks were rejected. These outcomes apply to the evaluated cases and policy.
+          </p>
+          <a class="link" href="?session=security-block#workbench">
+            Inspect the recorded rejection
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </section>
+      </section>
+      <section class="view" data-view="evaluation" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 tabindex="-1">Evaluation</h1>
+            <p>Custom synthetic benchmark · qwen3.8:latest · 100 questions, including 64 complex.</p>
+          </div>
+        </div>
+        <div class="eval-grid">
+          <section class="card chart">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>
+                  </span>
+                  End-to-end latency
+                </h2>
+                <p>Historical Qwen · three repeats per configuration</p>
+              </div>
+            </div>
+            <div class="plot">
+              <svg
+                role="img"
+                viewBox="0 0 560 178"
+                aria-label="Full schema: 20.02s and 29.84s; Pruned schema: 9.48s and 37.91s; Pruned + retry: 9.44s and 38.14s"
+              >
+                <line class="grid" x1="42" x2="550" y1="145" y2="145" />
+                <text class="axis" x="34" y="149" text-anchor="end">0s</text>
+                <line class="grid" x1="42" x2="550" y1="115" y2="115" />
+                <text class="axis" x="34" y="119" text-anchor="end">10s</text>
+                <line class="grid" x1="42" x2="550" y1="85" y2="85" />
+                <text class="axis" x="34" y="89" text-anchor="end">20s</text>
+                <line class="grid" x1="42" x2="550" y1="55" y2="55" />
+                <text class="axis" x="34" y="59" text-anchor="end">30s</text>
+                <line class="grid" x1="42" x2="550" y1="25" y2="25" />
+                <text class="axis" x="34" y="29" text-anchor="end">40s</text>
+                <rect class="bar series-0" x="91" y="84.94" width="30" height="60.06" rx="4" />
+                <text class="value" x="106" y="79.94" text-anchor="middle">20.0</text>
+                <rect class="bar series-1" x="127" y="55.47" width="30" height="89.53" rx="4" />
+                <text class="value" x="142" y="50.47" text-anchor="middle">29.8</text>
+                <text class="axis" text-anchor="middle" x="126" y="167">Full schema</text>
+                <rect class="bar series-0" x="256" y="116.56" width="30" height="28.44" rx="4" />
+                <text class="value" x="271" y="111.56" text-anchor="middle">9.5</text>
+                <rect class="bar series-1" x="292" y="31.27" width="30" height="113.73" rx="4" />
+                <text class="value" x="307" y="26.27" text-anchor="middle">37.9</text>
+                <text class="axis" text-anchor="middle" x="291" y="167">Pruned schema</text>
+                <rect class="bar series-0" x="421" y="116.67" width="30" height="28.33" rx="4" />
+                <text class="value" x="436" y="111.67" text-anchor="middle">9.4</text>
+                <rect class="bar series-1" x="457" y="30.57" width="30" height="114.43" rx="4" />
+                <text class="value" x="472" y="25.57" text-anchor="middle">38.1</text>
+                <text class="axis" text-anchor="middle" x="456" y="167">Pruned + retry</text>
+              </svg>
+              <div class="mobile-plot">
+                <div class="plot-row">
+                  <b>Full schema</b>
+                  <div>
+                    <meter
+                      class="meter-0"
+                      min="0"
+                      max="40"
+                      value="20.02"
+                      aria-label="Full schema, Median"
+                    ></meter>
+                    <span>20.02 s</span>
+                  </div>
+                  <div>
+                    <meter
+                      class="meter-1"
+                      min="0"
+                      max="40"
+                      value="29.84"
+                      aria-label="Full schema, 95th percentile"
+                    ></meter>
+                    <span>29.84 s</span>
+                  </div>
+                </div>
+                <div class="plot-row">
+                  <b>Pruned schema</b>
+                  <div>
+                    <meter
+                      class="meter-0"
+                      min="0"
+                      max="40"
+                      value="9.48"
+                      aria-label="Pruned schema, Median"
+                    ></meter>
+                    <span>9.48 s</span>
+                  </div>
+                  <div>
+                    <meter
+                      class="meter-1"
+                      min="0"
+                      max="40"
+                      value="37.91"
+                      aria-label="Pruned schema, 95th percentile"
+                    ></meter>
+                    <span>37.91 s</span>
+                  </div>
+                </div>
+                <div class="plot-row">
+                  <b>Pruned + retry</b>
+                  <div>
+                    <meter
+                      class="meter-0"
+                      min="0"
+                      max="40"
+                      value="9.44"
+                      aria-label="Pruned + retry, Median"
+                    ></meter>
+                    <span>9.44 s</span>
+                  </div>
+                  <div>
+                    <meter
+                      class="meter-1"
+                      min="0"
+                      max="40"
+                      value="38.14"
+                      aria-label="Pruned + retry, 95th percentile"
+                    ></meter>
+                    <span>38.14 s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="legend">
+              <span>
+                <i></i>
+                Median
+              </span>
+              <span>
+                <i></i>
+                95th percentile
+              </span>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-evaluation"></use></svg>
+                  </span>
+                  Execution results
+                </h2>
+                <p>Three repeats per ablation · 900 question runs</p>
+              </div>
+            </div>
+            <div class="table-scroll" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Configuration</th>
+                    <th>Mean accuracy</th>
+                    <th>Complex</th>
+                    <th>Median</th>
+                    <th>p95</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Full schema</th>
+                    <td>94.67%</td>
+                    <td>93.75%</td>
+                    <td>20.02 s</td>
+                    <td>29.84 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pruned schema</th>
+                    <td>77.33%</td>
+                    <td>67.71%</td>
+                    <td>9.48 s</td>
+                    <td>37.91 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pruned + retry</th>
+                    <td>77.00%</td>
+                    <td>67.19%</td>
+                    <td>9.44 s</td>
+                    <td>38.14 s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <div class="info-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+                  </span>
+                  Pruning effect
+                </h2>
+              </div>
+            </div>
+            <p>
+              -17.33 pp execution accuracy. Pruning cut median latency while increasing p95 latency. The
+              separate 93.30% context-reduction measurement comes from the retrieval study.
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-flow"></use></svg>
+                  </span>
+                  Retry uplift
+                </h2>
+              </div>
+            </div>
+            <p>-0.33 pp. Bounded retry produced zero successful corrections in these runs.</p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>
+                  </span>
+                  Scope of the evidence
+                </h2>
+              </div>
+            </div>
+            <p>
+              This custom benchmark is independent of Spider/BIRD and public leaderboard results. Three
+              repeats do not establish statistical significance. A production Gemini smoke test verified
+              compatibility. Its latency is a single observation and Gemini benchmark accuracy is unmeasured.
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-db"></use></svg>
+                  </span>
+                  Container footprint
+                </h2>
+              </div>
+            </div>
+            <p>
+              Historical optimization reduced the local image size by 83.06%. Vector outputs matched; latency
+              equivalence remained inconclusive.
+            </p>
+          </section>
+        </div>
+      </section>
+      <section class="view" data-view="docs" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 tabindex="-1">Documentation</h1>
+            <p>Architecture, operating profiles and reproducibility evidence.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+                  </span>
+                  Text-to-SQL engine
+                </h2>
+              </div>
+            </div>
+            <p>
+              Natural-language questions become PostgreSQL queries through schema selection, model generation,
+              deterministic validation and bounded execution.
+              <a
+                class="link"
+                href="https://github.com/abhi0874/text-to-sql-engine/blob/main/docs/ARCHITECTURE.md"
+              >
+                Read the architecture
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+                  </span>
+                  Technology stack
+                </h2>
+              </div>
+            </div>
+            <p>
+              Python, FastAPI, PostgreSQL with pgvector, sentence-transformers and sqlglot power the local
+              engine. HTML, CSS and JavaScript power both demo surfaces.
+              <a class="link" href="https://github.com/abhi0874/text-to-sql-engine/blob/main/README.md">
+                Repository guide
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+                  </span>
+                  Offline reproduction
+                </h2>
+              </div>
+            </div>
+            <p>
+              Install locked dependencies with uv, then run make demo for recorded playback. Database setup
+              and opt-in local inference have separate instructions.
+              <a
+                class="link"
+                href="https://github.com/abhi0874/text-to-sql-engine/blob/main/docs/PACKAGING.md"
+              >
+                Packaging and verification
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </span>
+                  Quality evidence
+                </h2>
+              </div>
+            </div>
+            <p>
+              The published Offline quality run passed 1,029 tests with one live test deselected and 94.19%
+              coverage.
+              <a class="link" href="https://github.com/abhi0874/text-to-sql-engine/actions/runs/46137966095">
+                Hosted CI run
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-db"></use></svg>
+                  </span>
+                  Local application
+                </h2>
+              </div>
+            </div>
+            <p>
+              The local API supports full or semantically pruned context, configured providers and audited
+              query execution. The demo replays approved sessions through read-only recording routes.
+            </p>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>
+                  <span class="tile small">
+                    <svg class="icon" aria-hidden="true"><use href="#i-security"></use></svg>
+                  </span>
+                  Public deployment
+                </h2>
+              </div>
+            </div>
+            <p>
+              Pages serves the recording bundle independently. Restricted live questions use a separate Render
+              backend, Neon and unpaid Gemini. Cold starts and shared quotas affect availability.
+              <a
+                class="link"
+                href="https://github.com/abhi0874/text-to-sql-engine/blob/main/docs/FREE_ONLINE_DEPLOYMENT.md"
+              >
+                Deployment evidence
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+            </p>
+          </section>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to navigate the workspace and replay recordings.</noscript>
+    </main>
+  </body>
+</html>

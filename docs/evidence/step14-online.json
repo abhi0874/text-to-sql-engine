@@ -1,0 +1,284 @@
+{
+  "step": 14,
+  "verified_date": "2026-11-15",
+  "public_live_readiness": "BLOCKED",
+  "public_deployment_performed": false,
+  "real_gemini_requests": 0,
+  "git_revision": "42a2785767afdf2c3820051cea5ad130e83ae420",
+  "dirty_worktree": true,
+  "preexisting_files_checked": 229,
+  "preexisting_changed_files": [
+    ".dockerignore"
+  ],
+  "original_live_files_reproduce_original_report": true,
+  "frozen_benchmark_sha256": "a442fdf7a3cee7c753f1a70eeb168bbd9bdbd9bdb83905aae2b356f5014141a0",
+  "recording_bundle_sha256": "96c793edf80d7928dee7cfd21385583efc20d4a88ba05fa2cb6ac628c198c956",
+  "full_image_native_arm_probe": {
+    "exit_code": 0,
+    "oom_killed": false,
+    "limit_bytes": 536870912,
+    "cpu_quota": 0.1,
+    "stages": [
+      {
+        "stage": "FastAPI import/startup",
+        "rss_peak_kib": 110820,
+        "cgroup_bytes": 104030208,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Database connected and frozen dataset checked",
+        "rss_peak_kib": 114012,
+        "cgroup_bytes": 104435712,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Full-schema context",
+        "rss_peak_kib": 114012,
+        "cgroup_bytes": 104435712,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Mandatory gate and real safe SQL execution",
+        "rss_peak_kib": 114212,
+        "cgroup_bytes": 104697856,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Before real encoder initialization",
+        "rss_peak_kib": 114212,
+        "cgroup_bytes": 104960000,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Real encoder initialized",
+        "rss_peak_kib": 578852,
+        "cgroup_bytes": 472760320,
+        "torch_loaded": true
+      },
+      {
+        "stage": "Real pruning",
+        "rss_peak_kib": 581188,
+        "cgroup_bytes": 473022464,
+        "torch_loaded": true
+      }
+    ]
+  },
+  "lightweight_amd64_initial_probe": {
+    "exit_code": 0,
+    "oom_killed": false,
+    "limit_bytes": 536870912,
+    "cpu_quota": 0.1,
+    "stages": [
+      {
+        "stage": "Online FastAPI startup/import",
+        "rss_peak_kib": 125424,
+        "cgroup_bytes": 111706112,
+        "cgroup_peak_bytes": 111706112,
+        "elapsed_seconds": 30.595414597,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Database and fingerprint verified",
+        "rss_peak_kib": 131528,
+        "cgroup_bytes": 115535872,
+        "cgroup_peak_bytes": 115535872,
+        "elapsed_seconds": 31.693916723,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Readiness, catalog, query role, audit and quota available",
+        "rss_peak_kib": 134988,
+        "cgroup_bytes": 118448128,
+        "cgroup_peak_bytes": 118681600,
+        "elapsed_seconds": 33.394393390000005,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Full-schema mocked Gemini, real gate, execution and audit",
+        "rss_peak_kib": 135952,
+        "cgroup_bytes": 119771136,
+        "cgroup_peak_bytes": 120037376,
+        "elapsed_seconds": 34.300305390999995,
+        "torch_loaded": false
+      }
+    ]
+  },
+  "lightweight_amd64_restored_database_probe": {
+    "exit_code": 0,
+    "oom_killed": false,
+    "limit_bytes": 536870912,
+    "cpu_quota": 0.1,
+    "stages": [
+      {
+        "stage": "Online FastAPI startup/import",
+        "rss_peak_kib": 120328,
+        "cgroup_bytes": 104906752,
+        "cgroup_peak_bytes": 105664512,
+        "elapsed_seconds": 41.60464301899998,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Database, fingerprints and grants verified",
+        "rss_peak_kib": 124548,
+        "cgroup_bytes": 108544000,
+        "cgroup_peak_bytes": 108552192,
+        "elapsed_seconds": 43.01462701999998,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Readiness, catalog, query role, audit and quota available",
+        "rss_peak_kib": 127680,
+        "cgroup_bytes": 112246784,
+        "cgroup_peak_bytes": 112246784,
+        "elapsed_seconds": 46.003165104000004,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Full-schema mocked Gemini, real gate, execution and audit",
+        "rss_peak_kib": 129120,
+        "cgroup_bytes": 113770496,
+        "cgroup_peak_bytes": 113786880,
+        "elapsed_seconds": 47.01977360500001,
+        "torch_loaded": false
+      }
+    ]
+  },
+  "lightweight_amd64_http": {
+    "cold_health_seconds": 43.12985995801864,
+    "port": 8999,
+    "memory_peak_bytes": 123060224,
+    "health": {
+      "status": "healthy",
+      "schema_context": "full"
+    },
+    "checks": {
+      "/ready": 503,
+      "/v1/audit": 404,
+      "/openapi.json": 404
+    },
+    "exit_code": 0,
+    "oom_killed": false,
+    "shutdown_seconds": 3.4121702080010436,
+    "image_bytes": 353605847,
+    "image_id": "sha256:8660954b42c9184cc82ebc63a521cd055779515f99c94fc9ac32146204d53b00",
+    "architecture": "amd64",
+    "no_ml_distributions": "No ML distributions installed"
+  },
+  "database_initialization": {
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+    "tables": 67,
+    "rows": 7688,
+    "catalog_entries": 322,
+    "embedding_dimension": 384,
+    "pgvector_version": "0.8.0",
+    "database_bytes": 14404755,
+    "non_superuser_owner": true,
+    "role_grants_verified": true,
+    "nonempty_refused": true
+  },
+  "database_final_verification": {
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+    "tables": 67,
+    "rows": 7688,
+    "catalog_entries": 322,
+    "embedding_dimension": 384,
+    "embedding_provenance": {
+      "device": "cpu",
+      "dimension": 384,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalization": true,
+      "package": "5.7.0",
+      "provider": "sentence-transformers",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "pgvector_version": "0.8.0",
+    "database_bytes": 14716051,
+    "non_superuser_owner": true,
+    "role_grants_verified": true,
+    "nonempty_refused": true
+  },
+  "catalog_transfer_sha256": {
+    "text2sql-opt-db-1": "85f89837c977fee4899b56624a5a478721a5e1c5676ac7cd247e8e86775c66f6",
+    "text2sql-step14-init": "85f89837c977fee4899b56624a5a478721a5e1c5676ac7cd247e8e86775c66f6"
+  },
+  "quality": {
+    "passed": 988,
+    "failed": 0,
+    "skipped": 0,
+    "deselected_live": 1,
+    "coverage": 93.44,
+    "original_required_tests": 955,
+    "new_tests": 33,
+    "focused_regressions": 590,
+    "node_dom_tests": 2,
+    "uv_sync": true,
+    "root_lock_check": true,
+    "online_lock_check": true,
+    "ruff": true,
+    "format": true,
+    "mypy": true,
+    "pre_commit_all_files": true,
+    "pre_commit_step14_files": true
+  },
+  "security": {
+    "total_attacks": 104,
+    "blocked": 104,
+    "unexpected_accepts": 0,
+    "classification_mismatches": 0,
+    "supported_valid_total": 48,
+    "accepted_valid": 48,
+    "false_rejects": 0
+  },
+  "browser_checks": {
+    "recordings": [
+      "pruned-success",
+      "security-block",
+      "full-success"
+    ],
+    "backend_required": false,
+    "live_disabled": true,
+    "mobile_width": 390,
+    "desktop_and_mobile_inspected": true
+  },
+  "static_export": {
+    "files": 7,
+    "bytes": 34001,
+    "credential_scan_passed": true
+  },
+  "profile_file_sha256": {
+    "deploy/online/Dockerfile": "47e70c850579a2c7fe71122f10d29429801a4934abc9e9130f055b7688bc5ce4",
+    "deploy/online/env.example": "10da8b5323609d36635e35cd55283cca87c886f169b0cf0cdd15253fdc8e9f9a",
+    "deploy/online/pyproject.toml": "aba5a8c59d387948c1170c2e7b1a1da606448578f9dcdd70f7c593c81bd73cf2",
+    "deploy/online/quota.sql": "24d266eff424c300ababe7ef8d0fc21dcf8b6e80934fdb94d346c91ee566156b",
+    "deploy/online/render.yaml": "0014cf23c4667315861554e243b94a0fcf8c2672c2fe2fc07a162ebcd3979d9b",
+    "deploy/online/start.py": "11477422f10d09ddec40b2c85278789802b7ff4537e0cbba1f11da8a5ffba2c1",
+    "deploy/online/uv.lock": "81dd1653aea62951997bac1eff8eae2aa375e14e1dd866fd432b5d6c360d1afc",
+    "deploy/site/live.css": "d9e95ef2f915e3d8e5ae0bca6add32606c2fd6985683ef9f105b7abebec4235b",
+    "deploy/site/live.html": "67d2a4abaad0df6916f1b7f5a5181c91a1da1fc377d27415a11f589e0de0acf9",
+    "deploy/site/live.js": "129f14e9ffb4e77398b7549b257be1727134aedc4d891519d7068163867002f5",
+    "scripts/__init__.py": "9dc531ff2c81b1011c61bc0019ada43f061c490f74863c94e28dfcca053338f1",
+    "scripts/export_static.py": "d4cabc7f84fef51cb6e7b791e8b7b6ffd3d2a7e94b88d4e05e12d77e1a345b46",
+    "scripts/neon_prepare.py": "f2ec319bca65014023ae8953cb753e359a43882e8e22ec956fb44b828b7286d8",
+    "src/text2sql/online/__init__.py": "cd8a19e375f53b0c69b877c2fc2e9d7bf0a923c27d567e49c8d55046e7c178b2",
+    "src/text2sql/online/app.py": "13e8d5ad92c396d7797f28b4494d6ec63c9717e02cb974a423eb0682b607931d",
+    "src/text2sql/online/boundary.py": "fb6143831622bf109a20e52e856fbcd0c7725e271e48118dba2dd7b7d17d61a3",
+    "src/text2sql/online/quota.py": "afe3f581553b14b2cfa6496002c72a947a0b892a1d6976f69b8e833df8563f2d",
+    "src/text2sql/online/runtime.py": "703c894dcc4a7aa42762b5814e7b3d441b5f15168fdb16eaa868dc5a67d5f4bc",
+    "src/text2sql/online/security.py": "f943796561011d34a2ab4347ea39a9e0dc9a543b5cdc98c1be3920e4cf1a2140",
+    "tests/online/container_probe.py": "94f94e89b8b023178ef36bc9f04d99339b9afbd4cc401c67854031029e1da5d4",
+    "tests/online/static.test.cjs": "6d861bcc4042db9180d5d2bc95c6a6487b31ec90bc5b42b6fea7a00e61bf94db",
+    "tests/online/test_online.py": "db053d138356a4d50bfcdaaa4d9a08a030c55564e286abebb29ee121debab0e8"
+  },
+  "limitations": [
+    "No actual Neon/Render/Turnstile account verification",
+    "No real Gemini compatibility or accuracy measurement",
+    "Gemini unpaid regional and audience restrictions unresolved",
+    "Observed peer address may be a shared Render proxy",
+    "AMD64 measured under local emulation, not Render",
+    "One representative mocked workload, not sustained load",
+    "Crashed generation slot needs manual drained-worker recovery"
+  ],
+  "approved_local_catalog_restored": true
+}

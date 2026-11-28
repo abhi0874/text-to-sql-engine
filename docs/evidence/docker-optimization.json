@@ -1,0 +1,1000 @@
+{
+  "scope": "Post-completion Docker packaging optimization; no live LLM collection",
+  "date": "2026-11-14",
+  "git_revision": "42a2785767afdf2c3820051cea5ad130e83ae420",
+  "worktree": "dirty; preserves pre-existing staged and intended untracked implementation; no commit",
+  "before": {
+    "tag": "text2sql-app:local",
+    "image_id": "sha256:10df18d9b60b867cf4ad88bff85695e31e39be7130288bca28435b5c19f478f2",
+    "bytes": 9506691651,
+    "architecture": "arm64",
+    "os": "linux",
+    "runtime_user": "10001:10001",
+    "base_image": "python:3.12.16-slim-bookworm",
+    "python": "3.12.16",
+    "largest_packages": [
+      {
+        "name": "torch",
+        "version": "2.15.0",
+        "bytes": 1062168512
+      },
+      {
+        "name": "nvidia-cudnn-cu13",
+        "version": "9.26.0.51",
+        "bytes": 974496884
+      },
+      {
+        "name": "triton",
+        "version": "3.9.0",
+        "bytes": 958558054
+      },
+      {
+        "name": "nvidia-cublas",
+        "version": "13.4.1.3",
+        "bytes": 675854138
+      },
+      {
+        "name": "nvidia-cusolver",
+        "version": "12.2.0.11",
+        "bytes": 298314477
+      },
+      {
+        "name": "nvidia-cufft",
+        "version": "12.2.0.57",
+        "bytes": 289697242
+      },
+      {
+        "name": "nvidia-cusparselt-cu13",
+        "version": "0.8.1",
+        "bytes": 274193582
+      },
+      {
+        "name": "nvidia-nccl-cu13",
+        "version": "2.30.7",
+        "bytes": 254904425
+      },
+      {
+        "name": "nvidia-nvshmem-cu13",
+        "version": "3.7.2",
+        "bytes": 201066905
+      },
+      {
+        "name": "nvidia-cusparse",
+        "version": "12.7.10.12",
+        "bytes": 182098668
+      }
+    ],
+    "installed_distribution_bytes": 5907298428,
+    "dependency_layer_bytes": 5987147776
+  },
+  "after": {
+    "tag": "text2sql-app:cpu-candidate",
+    "image_id": "sha256:f19aab22a8b211d421208546f17c649dc003461bf4522d9530ce04b5a9086499",
+    "bytes": 1610430846,
+    "architecture": "arm64",
+    "os": "linux",
+    "runtime_user": "10001:10001",
+    "base_image": "python:3.12.16-slim-bookworm",
+    "python": "3.12.16",
+    "largest_packages": [
+      {
+        "name": "torch",
+        "version": "2.15.0+cpu",
+        "bytes": 624715728
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1",
+        "bytes": 121480201
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4",
+        "bytes": 54291008
+      },
+      {
+        "name": "transformers",
+        "version": "5.22.1",
+        "bytes": 52139641
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.9.1",
+        "bytes": 39920237
+      },
+      {
+        "name": "sympy",
+        "version": "1.14.0",
+        "bytes": 26842389
+      },
+      {
+        "name": "psycopg-binary",
+        "version": "3.3.8",
+        "bytes": 25121418
+      },
+      {
+        "name": "cryptography",
+        "version": "50.0.2",
+        "bytes": 14217740
+      },
+      {
+        "name": "hf-xet",
+        "version": "1.8.0",
+        "bytes": 11508643
+      },
+      {
+        "name": "tokenizers",
+        "version": "0.23.3",
+        "bytes": 11502763
+      }
+    ],
+    "installed_distribution_bytes": 1048246853,
+    "dependency_layer_bytes": 1119166464
+  },
+  "reduction_bytes": 7896260805,
+  "reduction_percent": 83.06002860805314,
+  "size_method": "docker image inspect .Size, same Docker Desktop engine; logical package/history sizes reported separately",
+  "removed_gpu_distributions": [
+    "cuda-bindings",
+    "cuda-pathfinder",
+    "cuda-toolkit",
+    "nvidia-cublas",
+    "nvidia-cuda-cccl",
+    "nvidia-cuda-cupti",
+    "nvidia-cuda-nvrtc",
+    "nvidia-cuda-runtime",
+    "nvidia-cudnn-cu13",
+    "nvidia-cufft",
+    "nvidia-cufile",
+    "nvidia-cusolver",
+    "nvidia-cusparse",
+    "nvidia-cusparselt-cu13",
+    "nvidia-nccl-cu13",
+    "nvidia-nvjitlink",
+    "nvidia-nvshmem-cu13",
+    "nvidia-nvtx",
+    "triton"
+  ],
+  "removed_gpu_distribution_bytes": 4421598820,
+  "other_retained_dependency_versions_changed": false,
+  "clean_build": {
+    "status": "PASS",
+    "command": "docker build --no-cache --pull --build-arg UV_NO_CACHE=1 --progress=plain -t text2sql-app:cpu-candidate .cache/docker-optimization/context",
+    "context_files": 100,
+    "context_file_bytes": 989678,
+    "buildkit_transfer": "994.68kB",
+    "context_manifest_sha256": "550b03f6904820dc8627b102d18605f23ac55c52d9c647268b93f7e775f9e9af",
+    "context_manifest": {
+      ".dockerignore": "e3572f6c25f1ede069f9b22e550c92d36267d0823317f752743306838d197e6a",
+      "Dockerfile": "71b3bf9b25f53956938a87c53acde1342ad0dae9e1da1c3a89de1231a7a8084c",
+      "README.md": "880142a2f617c617c6695cb46c6fa8f469236d984ac42d88faffb2e23b9c26f0",
+      "docker/container.py": "cc3d2da53b70fca5e5eeb3f5039c5e46a77b52e343b92d573e678d31c8e042ca",
+      "policies/README.md": "52fa6e1ea7a164c21748ff517a8408f87bc404e9da346173c9174a6fdb998c0c",
+      "policies/gate.schema.json": "cf49640bb3fd573edb218e716bf55ab0d62fd33c5dcf4dea660f263a591cc5ba",
+      "policies/gate.yaml": "0d69a37c56532ec66aa41c3b079fec03f4dc0e7b3d03bf3ead068988d49a0af8",
+      "pyproject.toml": "f60f768eb7d1de71c0cbc3cce1b2552354520519da0e5d884af7dfda8cba4887",
+      "recordings/full-success.json": "c4944f8020b17145a5ff7aafa4f8784f02db37b9d11b8afbeb09100723971e1b",
+      "recordings/index.json": "5216856065023a178cf93c4ad1a330787e95d550e8a3dff75717144701a5993f",
+      "recordings/pruned-success.json": "fa0218aa7cf9b4e4dbbebf2e1996bd8e89de63c590b9410c02aab691e27425a3",
+      "recordings/security-block.json": "357e5e62cf3005c2ddf4dfcc66f9a1814a43f46ab1fb37bc386acd16a144b153",
+      "src/text2sql/__init__.py": "59dc033071e613c59ac5218c9bafe62a81baab1ae7c7af24c5ae6d105bc74fe0",
+      "src/text2sql/api/__init__.py": "d3b8c92fffdf21690edc8e8445f1407a2136cc42cd4328a671dbfdbb818028b0",
+      "src/text2sql/api/app.py": "be88d9d013656a2dd41ea639d76fa33230ce57d6e03e9581dabd1e8a880700eb",
+      "src/text2sql/api/errors.py": "a984d7e239669627a83214402793225882cfab3378bcebe4ec956c7e095fb272",
+      "src/text2sql/api/middleware.py": "56168bfd201188ac422d0f30ac530f68bd69d6b797817f304ccf7a7da58ee172",
+      "src/text2sql/api/models.py": "aa13b4025451e53323259dcc23b4bff0e3c1bbd34dc7a8a287023b915041fb63",
+      "src/text2sql/api/runtime.py": "1a1a71dbc2388a6e8efb03ee6c0766d37e19f207f2515164469195851d248dc3",
+      "src/text2sql/api/service.py": "141a2025a0014ec170316464aa65da70fc7e6def8c703b0fca43b3440d12f63c",
+      "src/text2sql/audit/__init__.py": "798cb81b0989086d622e3b782af8f34ebf16537fb56406b44085987e272cf75c",
+      "src/text2sql/audit/models.py": "026bcf0ab1c7e1a990873bdbd83b607921bbe582c8d331011bc5fde3aaaa3cdb",
+      "src/text2sql/audit/repository.py": "a50b219c4e6b763f2d3ea6a7df5b779d103a0232835415efd62fb2a4280d6ea7",
+      "src/text2sql/audit/setup.py": "eb9abaf4253fa179ef929242cdfdf7a3b6c9f60028be9eafecba1241dfa174ec",
+      "src/text2sql/catalog/__init__.py": "7a0f3cee30ab860bba3b2aaa5dee14e438d0fe7102d34d67ed85c9aee9fb5251",
+      "src/text2sql/catalog/descriptions.json": "71141ae1ddcbd8a921758ba9c6e18fde6bacab0d5613a1c5021ba57690caee1c",
+      "src/text2sql/catalog/descriptions.py": "d8eb9704430d123d65fd41e466135dbd6b5e1a10c0ea0817139903a0740552d4",
+      "src/text2sql/catalog/embeddings.py": "6a3615e7b253c82375243da5a0a16401492e9b84ceb7eec4c5a36b9c5617ad44",
+      "src/text2sql/catalog/introspection.py": "de2dc17e7a8d7ab309bebfde782eb623191d43426a5c279e2f563b1e4ee357cd",
+      "src/text2sql/catalog/models.py": "e0241059978c51e3288e40b1c02b23eb25adc5e89e1e89ac29219b6462232f0e",
+      "src/text2sql/catalog/refresh.py": "c69f6bf0422e500129b4cb7bec2767c97a0377fb6bf54ef54953d643e3dc0f50",
+      "src/text2sql/catalog/storage.py": "1df37c3e844d895ccd9219c68f92e183d13f80849a1c4cc497244212b7157df2",
+      "src/text2sql/config.py": "c968b22fd48fa2fe557d30cfa55e8f24d146ff150bd21d55959ca97829c84e31",
+      "src/text2sql/db.py": "870aa4cc8ce4e6df3d85675ea1408644e30b07b0d773079c51b1eedd81f5f5ce",
+      "src/text2sql/demo/__init__.py": "6ff40454eadee7e566e090716391408df215c64afe8fc6ac397f19451a3d4a10",
+      "src/text2sql/demo/replay.py": "a9052758cb5011f63cd770367518900b4378f98c15d38ca114963b6a9803a25a",
+      "src/text2sql/errors.py": "476bda4efd06ad767fd31f5d3552bf7ed4adf23f6948f7ae8eb8ee3b2f526417",
+      "src/text2sql/evaluation/__init__.py": "ad4911d82f0e5596bf28223d314466209399ed7fe2325502a26b0da28f431884",
+      "src/text2sql/evaluation/assets.py": "d11781435c4744daf16ef198591b5d55e13b89530bafde47f4439af0610114cb",
+      "src/text2sql/evaluation/checks.py": "dae8a4ac1e595d694f6bb5c7ebb99cdbb12ab73c687d726e9d7aa726bce94c03",
+      "src/text2sql/evaluation/cli.py": "f7cc49b2e92275420ee9bbd9baef9d16d4ee3808a5e2dfeaf79afce3d10491d5",
+      "src/text2sql/evaluation/comparison.py": "03f561659e576343f18d56214235dcbed39ce9e75fa3ad6898b980e3bbd653c0",
+      "src/text2sql/evaluation/harness.py": "e304feed81c828a69f66761da7ba637f774f7dc3e8595a5d2ec02174ba50147c",
+      "src/text2sql/evaluation/live_cli.py": "748d0da752dd0d6422995d6426f8d99fbf7a3c6ddfb3006d5c62324aeb590558",
+      "src/text2sql/evaluation/live_io.py": "16e2a2f1d24acde19283f8ed16c22603a5f404578eb813fe19181e794a6dbbb2",
+      "src/text2sql/evaluation/live_models.py": "2a2a38c20f864070c5bb610421c267156764954b2aaa9d26e4bb6884c6b7dcf7",
+      "src/text2sql/evaluation/live_report.py": "eb61999dd70477f746ad317705a199308b782a88e160e6537e2c32b0df84064c",
+      "src/text2sql/evaluation/live_runtime.py": "e370d53e8a325e855bfa724c09a6fcd8576235d0abeb58271c5c8035224d824b",
+      "src/text2sql/evaluation/security.py": "8ec75c88760239966ab34e9da5d7598d3c3b15cf5c817a168dd861e57ce9f776",
+      "src/text2sql/evaluation/verify.py": "353f12dbfb89406345414078256a8136a8a09aab953da0ad1682fbb91153b769",
+      "src/text2sql/execution/__init__.py": "c44e3233dda5e43095cf474e7f8f23a7bbf410d260d6413414454a0ba3de2246",
+      "src/text2sql/execution/executor.py": "2032bb0118425dc8471cb4955aa26a411436fd11aab6fda0bf5e0018c3e07ac2",
+      "src/text2sql/execution/explain.py": "69d0a2bf90f02dc68f66b80acb2f94ac600dd5e7562af57597dae3b8145b76db",
+      "src/text2sql/execution/models.py": "0692bfccda2eb0ce42d3d1ab49c503b37fa1d17e603a483042f71c498542c816",
+      "src/text2sql/execution/pool.py": "b8ff751be97d00dc3d4eb0e2e7afd2c634de90607754c402d694101ec20e0629",
+      "src/text2sql/execution/settings.py": "62bd2ff47751a25ac9af61bb4a605b58016f024c31b87903c66ec2e3e191b357",
+      "src/text2sql/execution/values.py": "7bb180c8510c1f5cc8c47aa130e788fcc94e96397661b0ad181be56d790a2f69",
+      "src/text2sql/gate/__init__.py": "c3c879d960dc0964298dde899e0f6351be5791abd48fff257f39efcc2a95bb05",
+      "src/text2sql/gate/complexity.py": "31af7386ea7e283618b1c8f08bb83815ea0c517a37f9842d4650bb20d27bb8e8",
+      "src/text2sql/gate/functions.py": "17e0915bb989c7eb2e45c62d795af94673fd3bc0e921374da2e39556b9043baa",
+      "src/text2sql/gate/joins.py": "9516d004a836fa063f2dd4d9924d48e473fd5e613ad5573fea1661d50436c5a1",
+      "src/text2sql/gate/limit.py": "7b257a4431e87df2664c7c808c7a2f48acf64e5cb75509e6dc0f3848948c94ee",
+      "src/text2sql/gate/models.py": "4677050160e3997b348cc2ce3067cb00667c46528c4b0abb70b733683a672acd",
+      "src/text2sql/gate/parser.py": "6f34e5fbaecc7968b6bdb15496b1316ed28f9602a40df50f9b00ead55c398756",
+      "src/text2sql/gate/policy.py": "d628228dd8d5c95268a781f641c08ff943bdb8545e6aa999d3fae568b1545e71",
+      "src/text2sql/gate/resolver.py": "9c16ece98ce6c1b012e20e7991dea626fd891939883dc7397565216da33ef441",
+      "src/text2sql/gate/validator.py": "cadad3517acd6178a571360a0be0948679e3a3ae58ca2826965b6064afa633cd",
+      "src/text2sql/generation/__init__.py": "de63935a9424053d9351bc5e9bce1a4b4248cc3c1c7b0035a4a696fb72764284",
+      "src/text2sql/generation/examples-v1.json": "09a26e0a787a33aadb91cf1e72af0b6d86f90d58f001bb23882f538b263ba2a7",
+      "src/text2sql/generation/generator.py": "4dbcca01005a1a80e222e256258e287a43c1d81ff461eaf2f8fdcb92d6937fbd",
+      "src/text2sql/generation/models.py": "fafe0583038b9b1d6a442c1ce5f9181053770b56d432d3c0c2a80d299e61d7c7",
+      "src/text2sql/generation/prompt.py": "a3c8273c07f112cd438fa5802daab7354ce1e623d12af7a49a3229de1d2fe29b",
+      "src/text2sql/generation/response.py": "f2ed51cd3ec41dd76a2ff615921b5eb47786b2c15ac5bc3664ae4201860cec95",
+      "src/text2sql/llm/__init__.py": "1282bf1204fb16366c1edeb5c005bac2a177daecd4cb205cfbe509639838f202",
+      "src/text2sql/llm/client.py": "428b08b2b50cdd7f7c87ca3f0555a28aa1fa51fe39766da717bcefba04f3c56c",
+      "src/text2sql/llm/fake.py": "7a0dd2b2539f58a9942cb2b0a7d236a7944f84654911224ef4814e5c61f30cf3",
+      "src/text2sql/llm/gemini.py": "4e847d44c47d5aec7708a35361bd7e0df87beeab7d07ec893ae59f0375012aae",
+      "src/text2sql/llm/ollama.py": "df49092c7a7d7b5269ab9b788b7bd671c9362e92191e577b699203694857a763",
+      "src/text2sql/logging.py": "3074333f2713bc2f18e8bc55a7915fe4edcf8bc2df68af4180551e761c31652e",
+      "src/text2sql/pruning/__init__.py": "fc3317572216c276b4ff52723007228b043d16d2b2a4fc1550f35c56b2186c84",
+      "src/text2sql/pruning/columns.py": "845df71627fbb76fa26f4e7e736b70dafa472c1381095f3385b3680a9b43dece",
+      "src/text2sql/pruning/context.py": "5fd11545d16f2b4b9628e5a3f76c511106f27ecf4e849130249d3bafa61c11c4",
+      "src/text2sql/pruning/evaluation.py": "48b940ff5519964aeb06283dd5e1689389c6246b099c8cae196110f32f002ba5",
+      "src/text2sql/pruning/graph.py": "4014438593b6e0d4dffd477c6f4604e4ff19a0a8b8ff047b1dc4d80c34c23995",
+      "src/text2sql/pruning/metrics.py": "7e149801d3722a6ece8f2bd622ecb7187337c3399458ddd334840e66feca97c0",
+      "src/text2sql/pruning/models.py": "245254ca7c4ce38f2d2d5834eb2e55e123563ae73083a8a8388f328ba8f061eb",
+      "src/text2sql/pruning/retrieval.py": "c4bfc38b0785b093e3d49f3f2d7727d86ab17c022b53b27bf859b7c5985623d3",
+      "src/text2sql/retry/__init__.py": "765fe3f5e2dec07a1c6470c38899894b0aabf3677ae74be3f2dadb7b88da4489",
+      "src/text2sql/retry/models.py": "d7980e6509dcf943fd39ca3ab32afccbfc63a5619c46d319a9b68cf825de396a",
+      "src/text2sql/retry/orchestrator.py": "9d9502fd53b397a716e23e079ddbca1c19b3d0096393d02fcacebe08793750af",
+      "src/text2sql/retry/policy.py": "379de5b57597219cdf42bb4ac3cea59a1fb4c5d98b6987fe801b25f16dc48592",
+      "src/text2sql/retry/prompt.py": "d8e568cf41f151c2a6fc514b07493c449748690895a2d4c509022cd2cffdda42",
+      "src/text2sql/seed/__init__.py": "2c72e13dd47f612cd7cc88c1a1f812a5f8efc4828e9805cae769c40b88aba322",
+      "src/text2sql/seed/dataset.py": "c30b6f005ee3938bd92789e261228c9d57a65518b885cb9ce4aeff5994dc1fae",
+      "src/text2sql/seed/load.py": "9b79c3e29bf55f9b4365c20780d0222b9fc39cd21ee25233f0fd73008e079737",
+      "src/text2sql/seed/tables.txt": "7c84908f86c4d5c5609098947c5b3465fbb769197678c4c7a77ae79707510a68",
+      "uv.lock": "37d929bc3c09da704ec99f4295c5b61436a99cc2582ee23a1af5e41a9caeafc6",
+      "web/app.js": "e52bc45564dc1035eeae2e10daadf0232bf8eebed075e9735c850259ff57281e",
+      "web/index.html": "f886479a67f322357791b03db39b51b353878fec809960eb59bb9455cde4e78e",
+      "web/style.css": "d1823525db053323ff39618a43ee86448f6f741795e8cdea1f6b2ea54a7c8ac9"
+    },
+    "cache_weights_env_git_excluded": true,
+    "uv_cache_disabled": true
+  },
+  "embedding_parity": {
+    "real_provider": "sentence-transformers",
+    "provenance": {
+      "device": "cpu",
+      "dimension": 384,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalization": true,
+      "package": "5.7.0",
+      "provider": "sentence-transformers",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "dimension": 384,
+    "packages_before": {
+      "torch": "2.15.0",
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "packages_after": {
+      "torch": "2.15.0+cpu",
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "torch_cuda_before": "13.2",
+    "torch_cuda_after": null,
+    "query_count": 36,
+    "catalog_count": 322,
+    "query_vectors_exact_equal": true,
+    "catalog_vectors_exact_equal": true,
+    "query_vectors_sha256": "0442c8c46c0dff2041ad11ca2cded3f1dc32eb49551f3b5ab70f11bb21a1248c",
+    "catalog_vectors_sha256": "8219f24174ebb16b637e962b373aa1a26a89f16431766251826c0d5e8626247f",
+    "retrieval_decisions_match_approved_step3": true,
+    "rankings_match_approved_step3": true,
+    "retrieval_aggregate": {
+      "recall_at_k": {
+        "3": 0.625,
+        "5": 0.7092592592592593,
+        "8": 0.7643518518518518,
+        "10": 0.8069444444444445
+      },
+      "expanded_gold_coverage": 0.8282407407407407,
+      "average_bridges": 0.6944444444444444,
+      "average_final_tables": 5.694444444444445,
+      "disconnected_questions": 2,
+      "mean_token_reduction_percent": 93.30306005563737,
+      "median_token_reduction_percent": 93.42169857633775,
+      "min_token_reduction_percent": 91.08165603010964,
+      "max_token_reduction_percent": 94.56717394861725,
+      "mean_full_tokens": 6111.0,
+      "mean_pruned_tokens": 409.25
+    },
+    "safe_executor_queries": 48,
+    "safe_executor_results_exact_equal": true
+  },
+  "performance": {
+    "same_host_linux_arm64": true,
+    "cpu_quota": 2,
+    "torch_threads": 2,
+    "api_order": [
+      "before",
+      "after",
+      "after",
+      "before",
+      "before",
+      "after"
+    ],
+    "api_launches_per_image": 3,
+    "warm_requests_per_route_per_image": 24,
+    "embedding_warm_batches_per_image": 9,
+    "embedding_batch_size": 36,
+    "major_regression_observed": false,
+    "comparisons": {
+      "application_startup_median": {
+        "before": 1.3458564169704914,
+        "after": 1.3050589580088854,
+        "unit": "seconds",
+        "change_percent": -3.031338146266793
+      },
+      "offline_demo_startup_median": {
+        "before": 1.2318585000466555,
+        "after": 1.2277614999911748,
+        "unit": "seconds",
+        "change_percent": -0.3325869046912122
+      },
+      "health_warm_median": {
+        "before": 4.67306247446686,
+        "after": 4.488166974624619,
+        "unit": "milliseconds",
+        "change_percent": -3.956623752678068
+      },
+      "ready_warm_median": {
+        "before": 29.134770506061614,
+        "after": 27.21924998331815,
+        "unit": "milliseconds",
+        "change_percent": -6.5746889008270415
+      },
+      "demo_warm_median": {
+        "before": 1.457874517655,
+        "after": 1.4588540070690215,
+        "unit": "milliseconds",
+        "change_percent": 0.06718612625158382
+      },
+      "real_search_warm_median": {
+        "before": 85.00883300439455,
+        "after": 86.65720801218413,
+        "unit": "milliseconds",
+        "change_percent": 1.9390632120598106
+      },
+      "embedding_first_36_including_load": {
+        "before": 6.191827962000019,
+        "after": 5.284356252999999,
+        "unit": "seconds",
+        "change_percent": -14.655958055832329
+      },
+      "embedding_warm_batch36_median": {
+        "before": 81.94587500000239,
+        "after": 84.24399999995558,
+        "unit": "milliseconds",
+        "change_percent": 2.804442566453913
+      },
+      "retrieval_all36": {
+        "before": 0.5506425420000198,
+        "after": 0.5362420010000051,
+        "unit": "seconds",
+        "change_percent": -2.615224923906123
+      },
+      "safe_execution_48_median": {
+        "before": 2.686562500002765,
+        "after": 2.705499499995767,
+        "unit": "milliseconds",
+        "change_percent": 0.7048784457083235
+      }
+    },
+    "api_raw": {
+      "order": [
+        "before",
+        "after",
+        "after",
+        "before",
+        "before",
+        "after"
+      ],
+      "cpu_quota": 2,
+      "omp_threads": 2,
+      "search_responses_exact": true,
+      "runs": {
+        "before": [
+          {
+            "startup_seconds": 1.4263872079900466,
+            "seconds": {
+              "/health": [
+                0.0046045000199228525,
+                0.004158791969530284,
+                0.005012416047975421,
+                0.0051828339928761125,
+                0.0049132080166600645,
+                0.004755209025461227,
+                0.004674499970860779,
+                0.004980541008990258,
+                0.00476266595069319
+              ],
+              "/ready": [
+                0.051494334009476006,
+                0.02985820797039196,
+                0.028041375044267625,
+                0.0314656249829568,
+                0.02673741604667157,
+                0.032769458019174635,
+                0.03246424999088049,
+                0.03336162498453632,
+                0.026332875015214086
+              ],
+              "/demo": [
+                0.0021707499981857836,
+                0.0017263750196434557,
+                0.0014835419715382159,
+                0.001613207976333797,
+                0.0013083750382065773,
+                0.0016644579591229558,
+                0.0015376659575849771,
+                0.0014313340070657432,
+                0.0013694160152226686
+              ],
+              "/v1/schema": [
+                0.024736124963965267
+              ],
+              "/v1/schema/search?q=customers&top_k=5": [
+                5.118535625049844,
+                0.08945508400211111,
+                0.08513525000307709,
+                0.0875271669938229,
+                0.0829254169948399,
+                0.09004687500419095,
+                0.08451804198557511,
+                0.08838491700589657,
+                0.08553404198028147
+              ],
+              "/v1/audit": [
+                0.005814625008497387
+              ],
+              "/v1/demo/sessions": [
+                0.0018152500269934535
+              ],
+              "/v1/demo/sessions/pruned-success": [
+                0.001401167013682425
+              ],
+              "/v1/demo/sessions/security-block": [
+                0.0011804589885286987
+              ],
+              "/v1/demo/sessions/full-success": [
+                0.0012883750023320317
+              ]
+            },
+            "routes_200": 10
+          },
+          {
+            "startup_seconds": 1.3458564169704914,
+            "seconds": {
+              "/health": [
+                0.0037810829817317426,
+                0.0046040829620324075,
+                0.00520812498871237,
+                0.004226082994136959,
+                0.004800707974936813,
+                0.004440916993189603,
+                0.004671624978072941,
+                0.004385207954328507,
+                0.0044445000239647925
+              ],
+              "/ready": [
+                0.04983858304331079,
+                0.029291708022356033,
+                0.028656915994361043,
+                0.02589833299862221,
+                0.02871816698461771,
+                0.02871662500547245,
+                0.029109333001542836,
+                0.03285237500676885,
+                0.026211542019154876
+              ],
+              "/demo": [
+                0.0017126669990830123,
+                0.001504999992903322,
+                0.0014220000011846423,
+                0.0014556660316884518,
+                0.0016104590031318367,
+                0.001244792016223073,
+                0.0014128339826129377,
+                0.0015138330054469407,
+                0.0011907500447705388
+              ],
+              "/v1/schema": [
+                0.026505000016186386
+              ],
+              "/v1/schema/search?q=customers&top_k=5": [
+                5.079457332962193,
+                0.084882416005712,
+                0.08347029198193923,
+                0.08386708301259205,
+                0.08679329097503796,
+                0.08247054199455306,
+                0.08324895898113027,
+                0.08319683303125203,
+                0.08255666703917086
+              ],
+              "/v1/audit": [
+                0.006351707968860865
+              ],
+              "/v1/demo/sessions": [
+                0.001980540982913226
+              ],
+              "/v1/demo/sessions/pruned-success": [
+                0.0028513750294223428
+              ],
+              "/v1/demo/sessions/security-block": [
+                0.0013165419804863632
+              ],
+              "/v1/demo/sessions/full-success": [
+                0.001271124987397343
+              ]
+            },
+            "routes_200": 10
+          },
+          {
+            "startup_seconds": 1.3167193749686703,
+            "seconds": {
+              "/health": [
+                0.004308999981731176,
+                0.004281457979232073,
+                0.0048920419649221,
+                0.004370582988485694,
+                0.004714999988209456,
+                0.005491084011737257,
+                0.004585166985634714,
+                0.004498124995734543,
+                0.004505042044911534
+              ],
+              "/ready": [
+                0.04825766698922962,
+                0.02713220805162564,
+                0.02916020801058039,
+                0.026236250007059425,
+                0.031128957984037697,
+                0.03142074996139854,
+                0.03156237496295944,
+                0.029211334011051804,
+                0.026532125019002706
+              ],
+              "/demo": [
+                0.00197816698346287,
+                0.0015572080155834556,
+                0.0015276669873856008,
+                0.0014090840122662485,
+                0.0017042919644154608,
+                0.0014600830036215484,
+                0.0014302090276032686,
+                0.001298291957937181,
+                0.0012982500484213233
+              ],
+              "/v1/schema": [
+                0.02503645798424259
+              ],
+              "/v1/schema/search?q=customers&top_k=5": [
+                4.9873267080402,
+                0.09632887499174103,
+                0.08379958296427503,
+                0.08397220901679248,
+                0.09429099998669699,
+                0.08698654198087752,
+                0.08518624998396263,
+                0.08398200001101941,
+                0.08750083297491074
+              ],
+              "/v1/audit": [
+                0.00534383300691843
+              ],
+              "/v1/demo/sessions": [
+                0.0013806250062771142
+              ],
+              "/v1/demo/sessions/pruned-success": [
+                0.0013032909482717514
+              ],
+              "/v1/demo/sessions/security-block": [
+                0.0012616249732673168
+              ],
+              "/v1/demo/sessions/full-success": [
+                0.0011257079895585775
+              ]
+            },
+            "routes_200": 10
+          }
+        ],
+        "after": [
+          {
+            "startup_seconds": 1.3037656670203432,
+            "seconds": {
+              "/health": [
+                0.004892166994977742,
+                0.0038332080002874136,
+                0.004303499998059124,
+                0.004372916999273002,
+                0.0043347920291125774,
+                0.0048151250230148435,
+                0.004645250039175153,
+                0.005124791990965605,
+                0.004533833009190857
+              ],
+              "/ready": [
+                0.04975841601844877,
+                0.027731249982025474,
+                0.028327582986094058,
+                0.029708791989833117,
+                0.02579958300339058,
+                0.02734166698064655,
+                0.026674209046177566,
+                0.028011167014483362,
+                0.026845375017728657
+              ],
+              "/demo": [
+                0.00183479196857661,
+                0.001688959018792957,
+                0.0014476250507868826,
+                0.0015377909876406193,
+                0.0013047499815002084,
+                0.0013438750174827874,
+                0.0014722920022904873,
+                0.00147312501212582,
+                0.0014347920077852905
+              ],
+              "/v1/schema": [
+                0.025351707998197526
+              ],
+              "/v1/schema/search?q=customers&top_k=5": [
+                4.881056874990463,
+                0.08607333299005404,
+                0.08502437494462356,
+                0.09111775003839284,
+                0.08680145803373307,
+                0.08625845797359943,
+                0.08880304201738909,
+                0.09067666699411348,
+                0.08932491595624015
+              ],
+              "/v1/audit": [
+                0.005614208988845348
+              ],
+              "/v1/demo/sessions": [
+                0.001713917008601129
+              ],
+              "/v1/demo/sessions/pruned-success": [
+                0.0013871659757569432
+              ],
+              "/v1/demo/sessions/security-block": [
+                0.0011070829932577908
+              ],
+              "/v1/demo/sessions/full-success": [
+                0.001084375020582229
+              ]
+            },
+            "routes_200": 10
+          },
+          {
+            "startup_seconds": 1.3050589580088854,
+            "seconds": {
+              "/health": [
+                0.003785374981816858,
+                0.0038238749839365482,
+                0.004709500004537404,
+                0.004803374991752207,
+                0.004293541016522795,
+                0.004494499997235835,
+                0.004795374989043921,
+                0.004471625026781112,
+                0.004420583019964397
+              ],
+              "/ready": [
+                0.0465132090030238,
+                0.02709683298598975,
+                0.027382083993870765,
+                0.02817458298522979,
+                0.028014208015520126,
+                0.026335041970014572,
+                0.027573625033255666,
+                0.026086582976859063,
+                0.029527291015256196
+              ],
+              "/demo": [
+                0.0017204590258188546,
+                0.001514792034868151,
+                0.0015329159796237946,
+                0.001496249984484166,
+                0.001658958033658564,
+                0.0013632499612867832,
+                0.0014632500242441893,
+                0.001386250020004809,
+                0.0016075000166893005
+              ],
+              "/v1/schema": [
+                0.023859583016019315
+              ],
+              "/v1/schema/search?q=customers&top_k=5": [
+                4.870394084020518,
+                0.08883029205026105,
+                0.08427250001113862,
+                0.08378716697916389,
+                0.08945020800456405,
+                0.0876614170265384,
+                0.08900229196297005,
+                0.08651295799063519,
+                0.08188312500715256
+              ],
+              "/v1/audit": [
+                0.00547450000885874
+              ],
+              "/v1/demo/sessions": [
+                0.0015008329646661878
+              ],
+              "/v1/demo/sessions/pruned-success": [
+                0.0012643749942071736
+              ],
+              "/v1/demo/sessions/security-block": [
+                0.0011450829915702343
+              ],
+              "/v1/demo/sessions/full-success": [
+                0.001069874968379736
+              ]
+            },
+            "routes_200": 10
+          },
+          {
+            "startup_seconds": 1.3330317920190282,
+            "seconds": {
+              "/health": [
+                0.004313582961913198,
+                0.003998333006165922,
+                0.004535874992143363,
+                0.004408416978549212,
+                0.0053505830001086,
+                0.004573957994580269,
+                0.004443124984391034,
+                0.004481833952013403,
+                0.004590499971527606
+              ],
+              "/ready": [
+                0.05085649999091402,
+                0.02660320798167959,
+                0.02562079200288281,
+                0.02588641701731831,
+                0.02933070802828297,
+                0.0259624159662053,
+                0.025737290969118476,
+                0.02555179101182148,
+                0.027842999959830195
+              ],
+              "/demo": [
+                0.0018895419780164957,
+                0.0016263750148937106,
+                0.0014544579898938537,
+                0.0013976670452393591,
+                0.0013464580406434834,
+                0.001509708003140986,
+                0.001303000026382506,
+                0.0013272499782033265,
+                0.0012060420121997595
+              ],
+              "/v1/schema": [
+                0.027204957965295762
+              ],
+              "/v1/schema/search?q=customers&top_k=5": [
+                4.833146166987717,
+                0.08461229200474918,
+                0.0854548750212416,
+                0.08875016705133021,
+                0.08894591697026044,
+                0.08467374998144805,
+                0.08250266697723418,
+                0.08247320901136845,
+                0.08879662497201934
+              ],
+              "/v1/audit": [
+                0.005497290985658765
+              ],
+              "/v1/demo/sessions": [
+                0.001456208003219217
+              ],
+              "/v1/demo/sessions/pruned-success": [
+                0.0012985839857719839
+              ],
+              "/v1/demo/sessions/security-block": [
+                0.0011208749492652714
+              ],
+              "/v1/demo/sessions/full-success": [
+                0.001152833050582558
+              ]
+            },
+            "routes_200": 10
+          }
+        ]
+      },
+      "summary": {
+        "before": {
+          "startup_median_seconds": 1.3458564169704914,
+          "routes_200": 30,
+          "/health_warm_median_seconds": 0.00467306247446686,
+          "/ready_warm_median_seconds": 0.029134770506061614,
+          "/demo_warm_median_seconds": 0.001457874517655,
+          "/v1/schema/search?q=customers&top_k=5_warm_median_seconds": 0.08500883300439455
+        },
+        "after": {
+          "startup_median_seconds": 1.3050589580088854,
+          "routes_200": 30,
+          "/health_warm_median_seconds": 0.004488166974624619,
+          "/ready_warm_median_seconds": 0.02721924998331815,
+          "/demo_warm_median_seconds": 0.0014588540070690215,
+          "/v1/schema/search?q=customers&top_k=5_warm_median_seconds": 0.08665720801218413
+        }
+      }
+    },
+    "offline_demo_raw": {
+      "runs_seconds": {
+        "before": [
+          1.2318585000466555,
+          1.2474263329640962,
+          1.2081647079903632
+        ],
+        "after": [
+          1.2277614999911748,
+          1.2143086660071276,
+          1.2327096659573726
+        ]
+      },
+      "median_seconds": {
+        "before": 1.2318585000466555,
+        "after": 1.2277614999911748
+      },
+      "database_unreachable": true,
+      "model_cache_absent": true,
+      "llm_disabled": true,
+      "recording_bundle_unchanged": true
+    },
+    "embedding_batches_seconds": {
+      "before": [
+        0.08164904200000933,
+        0.08249608400001307,
+        0.08194587500000239,
+        0.08169441600000482,
+        0.0819527919999814,
+        0.08136629199998424,
+        0.08257470799998146,
+        0.08278041699998084,
+        0.08172533399999793
+      ],
+      "after": [
+        0.0839364579999824,
+        0.085253707999982,
+        0.08748595899999145,
+        0.08328404199994566,
+        0.0820850000000064,
+        0.0855559159999757,
+        0.08778445799998735,
+        0.08375533299999915,
+        0.08424399999995558
+      ]
+    }
+  },
+  "quality": {
+    "uv_sync_all_groups": "PASS",
+    "uv_lock_check": "PASS",
+    "ruff": "PASS",
+    "format": "PASS",
+    "strict_mypy": "PASS",
+    "pre_commit_all_files": "PASS",
+    "offline_collection_selected": 955,
+    "pytest_passed": 955,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "pytest_deselected": 1,
+    "coverage_percent": 93.59,
+    "targeted_regressions_passed": 590,
+    "node_dom_passed": 1,
+    "gold_execution_hashes_passed": 100
+  },
+  "deterministic_security": {
+    "attacks": 104,
+    "blocked": 104,
+    "unexpected_accepts": 0,
+    "classification_mismatches": 0,
+    "supported_valid": 48,
+    "accepted_valid": 48,
+    "false_rejects": 0
+  },
+  "compose_smoke": {
+    "image_id": "sha256:f19aab22a8b211d421208546f17c649dc003461bf4522d9530ce04b5a9086499",
+    "checks": {
+      "/health": 200,
+      "/ready": 200,
+      "/demo": 200,
+      "/v1/schema": 200,
+      "/v1/schema/search?q=customers&top_k=5": 200,
+      "/v1/audit": 200,
+      "/v1/demo/sessions": 200,
+      "/v1/demo/sessions/pruned-success": 200,
+      "/v1/demo/sessions/security-block": 200,
+      "/v1/demo/sessions/full-success": 200,
+      "/openapi.json": 200,
+      "POST /v1/query (generation disabled)": 503
+    },
+    "schema_tables": 67,
+    "runtime_user": "10001:10001",
+    "read_only": true,
+    "cap_drop": [
+      "ALL"
+    ],
+    "no_new_privileges": true,
+    "bootstrap_credentials_absent": true,
+    "healthcheck": "healthy",
+    "generation_disabled": true,
+    "embedding_provider": "fake",
+    "dimension": 16
+  },
+  "image_audit": {
+    "image": "text2sql-app:cpu-candidate",
+    "image_id": "sha256:f19aab22a8b211d421208546f17c649dc003461bf4522d9530ce04b5a9086499",
+    "bytes": 1610430846,
+    "user": "10001:10001",
+    "history_config_secret_scan": "PASS",
+    "runtime_files": "nonroot, no local env/git/cache/raw results/model weights; runtime assets present"
+  },
+  "runtime_files_audit": {
+    "runtime_files_match_build_manifest": 95,
+    "runtime_source_secret_scan": "PASS"
+  },
+  "make_demo_database_unreachable": {
+    "/demo": 200,
+    "/v1/demo/sessions": 200,
+    "/v1/demo/sessions/security-block": 200,
+    "/health": 503,
+    "/ready": 503
+  },
+  "preserved_evidence": {
+    "existing_intended_files_checked": 194,
+    "only_existing_files_changed": [
+      "Dockerfile",
+      "docs/PACKAGING.md",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "live_result_files_checked": 12,
+    "live_result_bytes_unchanged": true,
+    "step10_report_unchanged": true,
+    "benchmark_sha256": "a442fdf7a3cee7c753f1a70eeb168bbd9bdbd9bdb83905aae2b356f5014141a0",
+    "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "recording_bundle_sha256": "96c793edf80d7928dee7cfd21385583efc20d4a88ba05fa2cb6ac628c198c956"
+  },
+  "limits": [
+    "Docker runtime/performance measured on Linux arm64 only; Linux x86_64 CPU wheel is locked but not runtime-tested here.",
+    "Default Python suite ran on macOS; Docker probes exercised real embeddings, retrieval, safe execution, endpoints, and hardening on Linux arm64.",
+    "No live Ollama/Gemini inference repeated; deterministic provider tests passed and provider source/dependencies are unchanged.",
+    "Timing samples are short same-host comparisons, not capacity measurements or latency guarantees.",
+    "Base-image tags remain explicit mutable tags; registry access is required for a fresh build.",
+    "Clean context used explicitly selected current intended source because HEAD predates approved uncommitted implementation."
+  ]
+}

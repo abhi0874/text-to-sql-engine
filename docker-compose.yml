@@ -18,5 +18,47 @@ services:
       timeout: 3s
       retries: 20
       start_period: 10s
+  app:
+    build: .
+    image: text2sql-app:local
+    profiles: [app]
+    command: [python, docker/container.py, serve]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      QUERY_DATABASE_URL: ${QUERY_DATABASE_URL:?Set QUERY_DATABASE_URL in .env}
+      LLM_PROVIDER: disabled
+      EMBEDDING_PROVIDER: fake
+      EMBEDDING_DIMENSION: "16"
+      EMBEDDING_LOCAL_FILES_ONLY: "true"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  setup:
+    build: .
+    image: text2sql-app:local
+    profiles: [setup]
+    # Existing reset safety requires loopback. Share only the local DB namespace.
+    network_mode: service:db
+    command: [python, docker/container.py, reset]
+    environment:
+      BOOTSTRAP_DATABASE_URL: ${BOOTSTRAP_DATABASE_URL:?Set bootstrap URL in .env}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      QUERY_DATABASE_URL: ${QUERY_DATABASE_URL:?Set QUERY_DATABASE_URL in .env}
+      EMBEDDING_PROVIDER: fake
+      EMBEDDING_DIMENSION: "16"
+      EMBEDDING_LOCAL_FILES_ONLY: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
 volumes:
   postgres_data:

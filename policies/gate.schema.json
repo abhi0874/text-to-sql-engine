@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "allowed_schemas": {
+      "items": {
+        "pattern": "^[a-z_][a-z0-9_]*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Allowed Schemas",
+      "type": "array",
+      "uniqueItems": true
+    },
+    "max_limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Max Limit",
+      "type": "integer"
+    },
+    "max_joins": {
+      "maximum": 32,
+      "minimum": 1,
+      "title": "Max Joins",
+      "type": "integer"
+    },
+    "max_query_depth": {
+      "maximum": 16,
+      "minimum": 1,
+      "title": "Max Query Depth",
+      "type": "integer"
+    },
+    "blocked_functions": {
+      "items": {
+        "pattern": "^[a-z_][a-z0-9_]*\\*?$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Blocked Functions",
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "allowed_schemas",
+    "max_limit",
+    "max_joins",
+    "max_query_depth",
+    "blocked_functions"
+  ],
+  "title": "GatePolicy",
+  "type": "object"
+}

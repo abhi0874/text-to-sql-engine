@@ -1,0 +1,127 @@
+{
+  "version": "post-docker-selection-v1",
+  "benchmark_sha256": "a442fdf7a3cee7c753f1a70eeb168bbd9bdbd9bdb83905aae2b356f5014141a0",
+  "method": "All cross-domain; first simple and first complex multi-table ID per domain; fill to 20 by historical retrieval-miss frequency then ID. No result-correctness filter.",
+  "questions": [
+    {
+      "id": "enterprise-001",
+      "rationale": "First ID in customers: simple single-table",
+      "complexity": "simple",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-007",
+      "rationale": "Historical retrieval miss in 3/3 pruned-no-retry repeats; descending count then ID",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-008",
+      "rationale": "Historical retrieval miss in 3/3 pruned-no-retry repeats; descending count then ID",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-009",
+      "rationale": "First ID in customers: complex multi-table",
+      "complexity": "complex",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-011",
+      "rationale": "Historical retrieval miss in 3/3 pruned-no-retry repeats; descending count then ID",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-013",
+      "rationale": "Historical retrieval miss in 3/3 pruned-no-retry repeats; descending count then ID",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-017",
+      "rationale": "First ID in sales: simple single-table",
+      "complexity": "simple",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-027",
+      "rationale": "First ID in sales: complex multi-table",
+      "complexity": "complex",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-033",
+      "rationale": "First ID in inventory: simple single-table",
+      "complexity": "simple",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-043",
+      "rationale": "First ID in inventory: complex multi-table",
+      "complexity": "complex",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-049",
+      "rationale": "First ID in hr: simple single-table",
+      "complexity": "simple",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-059",
+      "rationale": "First ID in hr: complex multi-table",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-065",
+      "rationale": "First ID in finance: simple single-table",
+      "complexity": "simple",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-075",
+      "rationale": "First ID in finance: complex multi-table",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-081",
+      "rationale": "First ID in support: simple single-table",
+      "complexity": "simple",
+      "historical_retrieval_misses": 0
+    },
+    {
+      "id": "enterprise-091",
+      "rationale": "First ID in support: complex multi-table",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-097",
+      "rationale": "All cross-domain questions",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-098",
+      "rationale": "All cross-domain questions",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-099",
+      "rationale": "All cross-domain questions",
+      "complexity": "complex",
+      "historical_retrieval_misses": 3
+    },
+    {
+      "id": "enterprise-100",
+      "rationale": "All cross-domain questions",
+      "complexity": "complex",
+      "historical_retrieval_misses": 0
+    }
+  ]
+}

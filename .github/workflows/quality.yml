@@ -1,0 +1,65 @@
+name: Offline quality
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: offline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      UV_CACHE_DIR: ${{ github.workspace }}/.cache/uv
+      PRE_COMMIT_HOME: ${{ github.workspace }}/.cache/pre-commit
+      UV_PYTHON_DOWNLOADS: never
+      TEXT2SQL_OFFLINE_TESTS: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      LLM_PROVIDER: disabled
+      EMBEDDING_PROVIDER: fake
+      EMBEDDING_DIMENSION: "16"
+      EMBEDDING_LOCAL_FILES_ONLY: "true"
+    steps:
+      # Official release versions verified for Step 13; see docs/PACKAGING.md.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12.16"
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: "0.11.26"
+          enable-cache: false
+      - name: Install the lock
+        run: |
+          uv sync --locked --all-groups
+          uv lock --check
+      - name: Start isolated pgvector fixture
+        # Compose preserves the project HBA restrictions tested by the suite.
+        run: |
+          cp .env.example .env
+          make db-reset
+          make catalog-refresh
+      - name: Static checks and hooks
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked mypy src tests eval docker scripts
+          uv run --locked pre-commit run --all-files
+      - name: Prove live tests are excluded
+        run: make offline-check
+      - name: Default suite and coverage
+        run: make coverage
+      - name: Deterministic security and browser-free DOM checks
+        run: |
+          make eval-security
+          uv lock --check --directory deploy/online
+          uv run python scripts/export_static.py
+          node --test tests/demo/ui.test.cjs tests/online/static.test.cjs
+      - name: Stop local services
+        if: always()
+        run: docker compose down

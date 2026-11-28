@@ -1,0 +1,10 @@
+{
+  "cause": "Upstream Ollama read exceeded the approved 60-second deadline on optimized pruned-no-retry enterprise-097. Controller error cleanup blocked waiting for Docker termination, preventing subsequent relay responses.",
+  "preserved_infrastructure_observations": [
+    "enterprise-097",
+    "enterprise-098",
+    "enterprise-099"
+  ],
+  "harness_fix": "Relay converts upstream transport errors to HTTP 504, keeps reading observations, and tolerates a disconnected downstream client. Production timeouts and policies stay unchanged.",
+  "diagnostic_plan": "After completing planned observations, repeat affected question pairs once in a separate diagnostic collection; never replace initial infrastructure outcomes."
+}

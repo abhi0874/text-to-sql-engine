@@ -1,0 +1,18 @@
+{
+  "bundle_sha256": "96c793edf80d7928dee7cfd21385583efc20d4a88ba05fa2cb6ac628c198c956",
+  "sessions": [
+    {
+      "session_id": "pruned-success",
+      "sha256": "0e64750730cda47376b9ad105d786035385a7a99ee51aa1e424cb2c7a800604c"
+    },
+    {
+      "session_id": "security-block",
+      "sha256": "8cbece8fea45451e8f4f284c6f1dff96d5830021e9447459042786f5a1cf3e28"
+    },
+    {
+      "session_id": "full-success",
+      "sha256": "e1b360762553c334aacd941cd986986fdd30c56705bcb06f88ff1d14f5ea7bec"
+    }
+  ],
+  "version": "demo-bundle-v1"
+}

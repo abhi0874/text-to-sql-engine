@@ -1,0 +1,15 @@
+{
+  "reason": "Collection process disappeared and Docker socket unavailable on continuation; no cancellation was requested.",
+  "checkpoint": {
+    "original/full-no-retry.jsonl": {
+      "records": 20,
+      "sha256": "eafd36c94c7cb2f1b5cdaddfcbe64de002a14f9de0b30b9cdabb811a4fd38120"
+    },
+    "optimized/full-no-retry.jsonl": {
+      "records": 6,
+      "sha256": "b4379f0f36b48d495c3f80f4d12b6f79fac8c18da6342b2e22b4f88e5dd86d21"
+    }
+  },
+  "resume": "Append only unrecorded IDs, retain completed files byte-for-byte. Any in-flight unrecorded generation at shutdown cannot be accounted for; recorded observations remain one per question/config/image.",
+  "latency_limit": "Restart may introduce additional cold Ollama loading into the next recorded observation."
+}

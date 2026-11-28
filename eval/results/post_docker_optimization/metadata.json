@@ -1,0 +1,145 @@
+{
+  "images": {
+    "original": {
+      "Id": "sha256:10df18d9b60b867cf4ad88bff85695e31e39be7130288bca28435b5c19f478f2",
+      "Architecture": "arm64",
+      "Os": "linux",
+      "Size": 9506691651,
+      "tag": "text2sql-app:pre-cpu"
+    },
+    "optimized": {
+      "Id": "sha256:f19aab22a8b211d421208546f17c649dc003461bf4522d9530ce04b5a9086499",
+      "Architecture": "arm64",
+      "Os": "linux",
+      "Size": 1610430846,
+      "tag": "text2sql-app:local"
+    }
+  },
+  "planned_observations": 120,
+  "architecture": "linux/arm64",
+  "cpu_quota": 2,
+  "torch_threads": 2,
+  "ollama_service": "same macOS loopback service for both images",
+  "networking": "Docker host-network loopback probe refused; temporary container loopback HTTP relay over Docker stdin/stdout to fixed host 127.0.0.1:11434, three allowlisted paths, no proxies or redirects, no external listener. Runtime provider code unchanged.",
+  "fresh_parity": {
+    "query_vectors": true,
+    "catalog_vectors": true,
+    "questions": true,
+    "ranking_ids": true,
+    "aggregate": true,
+    "provenance": true
+  },
+  "embedding_provenance": {
+    "device": "cpu",
+    "dimension": 384,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "normalization": true,
+    "package": "5.7.0",
+    "provider": "sentence-transformers",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "warm_batch36_seconds": {
+    "original": 0.0755637910006044,
+    "optimized": 0.07663479199982248
+  },
+  "generation_collection_order": [
+    "original/full-no-retry",
+    "optimized/full-no-retry",
+    "optimized/pruned-no-retry",
+    "original/pruned-no-retry",
+    "original/pruned-retry",
+    "optimized/pruned-retry"
+  ],
+  "selection_sha256": "71e8428cecfe56d2773a4feed05ee3723cb59fd6f155aea2776b7eb849acb525",
+  "limits": [
+    "One observation per pair; seeded Ollama generation can still vary.",
+    "The first observation includes any cold Ollama loading; no extra generation warmup was added.",
+    "Other existing host services were left untouched; no claim of an idle-machine benchmark.",
+    "Relay overhead is included in both images generation latency.",
+    "Collection was interrupted and resumed by recorded-ID prefix; relay timeout observations are preserved and separately diagnosed."
+  ],
+  "hardware": {
+    "host_cpu": "Apple M5 Pro",
+    "host_memory_bytes": 51539607552,
+    "docker_vm_cpus": 18,
+    "docker_vm_memory_bytes": 8317202432
+  },
+  "runtime_source_files_equal": 95,
+  "step10_reference_configuration": {
+    "git_revision": "42a2785767afdf2c3820051cea5ad130e83ae420",
+    "dirty_worktree": true,
+    "tree_sha256": "d909eedff3381238d03fea4873c8f80ca6f9995fc9fa467ba19da1f219194f6d",
+    "dirty_authorized": true,
+    "provider": "ollama",
+    "model": "qwen3.8:latest",
+    "model_digest": "47951e4a666180bc2aedfc93c169472f2de783696fe196efbf063f5730ecf163",
+    "ollama_version": "0.40.14",
+    "temperature": 0,
+    "seed": 42,
+    "seed_status": "accepted_by_probe",
+    "prompt_version": "sql-generation-v1",
+    "prompt_source_sha256": "bce02932b062b59cdc03b7c304ba262517e36fb9fb58c675bf5b69bd084adf75",
+    "correction_prompt_version": "sql-correction-v1",
+    "correction_source_sha256": "fa5662a2c789318eb14ca1c5b75c40d6f7f114c89d156e971842510c844fd195",
+    "few_shot_version": "examples-v1",
+    "few_shot_sha256": "b68e1cf1b77fcfe6a023ebe40086b01e8d409761875edb963cbfbd024ab27886",
+    "embedding_provider": "sentence-transformers",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimension": 384,
+    "embedding_provenance": "{\"device\":\"cpu\",\"dimension\":384,\"model\":\"sentence-transformers/all-MiniLM-L6-v2\",\"normalization\":true,\"package\":\"5.7.0\",\"provider\":\"sentence-transformers\",\"revision\":\"1110a243fdf4706b3f48f1d95db1a4f5529b4d41\"}",
+    "pruning_config": {
+      "embedding_provider": "sentence-transformers",
+      "embedding_dimension": 384,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "embedding_local_files_only": true,
+      "catalog_schemas": [
+        "business"
+      ],
+      "table_top_k": 5,
+      "max_join_hops": 3,
+      "max_expanded_tables": 12,
+      "column_candidates_per_table": 2,
+      "bridge_column_candidates": 0,
+      "max_columns_per_table": 8
+    },
+    "execution_config": {
+      "execution_pool_min_size": 1,
+      "execution_pool_max_size": 2,
+      "execution_acquire_timeout": 3.0,
+      "execution_statement_timeout_ms": 3000,
+      "execution_max_cost": 500.0,
+      "execution_row_cap": 100
+    },
+    "transport_config": {
+      "base_url": "http://127.0.0.1:11434/v1",
+      "connect_timeout": 3.0,
+      "read_timeout": 60.0
+    },
+    "gate_policy_sha256": "88f71d2b33bacee192947001f207f6d10c661ec62e12b02e1fabdbc42bfc1afd",
+    "packages": {
+      "sqlglot": "30.29.0",
+      "psycopg": "3.3.8",
+      "pgvector": "0.5.1",
+      "sentence-transformers": "5.7.0",
+      "transformers": "5.22.1",
+      "torch": "2.15.0",
+      "httpx": "0.28.1"
+    },
+    "hardware": {
+      "os": "macOS-27.3-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "logical_cpus": 18,
+      "python": "3.14.6"
+    }
+  },
+  "final_identity_check": "PASS",
+  "final_observed_docker_engine": "29.9.3 (not recorded before the interruption)",
+  "secret_and_personal_path_scan": "PASS",
+  "ollama_placement_observed": {
+    "runner": "mlx",
+    "processor": "100% GPU",
+    "context": 32768
+  }
+}

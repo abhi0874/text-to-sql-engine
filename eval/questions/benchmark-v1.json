@@ -1,0 +1,1690 @@
+{
+  "version": "synthetic-enterprise-sql-v1",
+  "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+  "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+  "items": [
+    {
+      "id": "enterprise-001",
+      "question": "How many prospect accounts are recorded?",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.customers WHERE status='prospect'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-002",
+      "question": "Return the first five inactive account IDs and names in ID order.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT id,name FROM business.customers WHERE status='inactive' ORDER BY id LIMIT 5",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-003",
+      "question": "How many customer contact records exist?",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.customer_contacts",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customer_contacts"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-004",
+      "question": "Return the minimum and maximum account contract start dates.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT min(start_date),max(start_date) FROM business.account_contracts",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.account_contracts"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-005",
+      "question": "Which five countries have the most customer addresses? Return country ID and count, breaking ties by country ID.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT country_id,count(*) AS n FROM business.customer_addresses GROUP BY country_id ORDER BY n DESC,country_id LIMIT 5",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customer_addresses"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-006",
+      "question": "How many distinct territories have at least one customer?",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(DISTINCT territory_id) FROM business.customers",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-007",
+      "question": "For each account status, count accounts with an owner ID at most 30 and those above 30.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "conditional"
+      ],
+      "gold_sql": "SELECT status,sum(CASE WHEN owner_id<=30 THEN 1 ELSE 0 END),sum(CASE WHEN owner_id>30 THEN 1 ELSE 0 END) FROM business.customers GROUP BY status",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-008",
+      "question": "List up to ten owner IDs with at least two accounts, ordered by descending account count then owner ID.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "having"
+      ],
+      "gold_sql": "SELECT owner_id,count(*) AS n FROM business.customers GROUP BY owner_id HAVING count(*)>=2 ORDER BY n DESC,owner_id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-009",
+      "question": "Return the first ten account IDs that have a contract starting before July 2024, ordered by ID.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT id FROM business.customers WHERE id IN (SELECT customer_id FROM business.account_contracts WHERE start_date<'2024-07-01') ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.account_contracts",
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-010",
+      "question": "Count customer owners whose average account ID is greater than 50.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cte"
+      ],
+      "gold_sql": "WITH a AS (SELECT owner_id,avg(id) AS v FROM business.customers GROUP BY owner_id) SELECT count(*) FROM a WHERE v>50",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-011",
+      "question": "For the first ten account IDs, return status and position within that status ordered by account ID.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,status,row_number() OVER (PARTITION BY status ORDER BY id) FROM business.customers ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-012",
+      "question": "For the first ten accounts by ID, show account name, territory name and region name.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT c.name,t.name,r.name FROM business.customers c JOIN business.territories t ON c.territory_id=t.id JOIN business.regions r ON t.region_id=r.id ORDER BY c.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers",
+        "business.regions",
+        "business.territories"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-013",
+      "question": "For the first ten addresses by ID, show address name, country name and region name.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT a.name,c.name,r.name FROM business.customer_addresses a JOIN business.countries c ON a.country_id=c.id JOIN business.regions r ON c.region_id=r.id ORDER BY a.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.countries",
+        "business.customer_addresses",
+        "business.regions"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-014",
+      "question": "How many accounts have at least one contact record?",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT count(*) FROM business.customers c WHERE EXISTS (SELECT 1 FROM business.customer_contacts x WHERE x.customer_id=c.id)",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customer_contacts",
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-015",
+      "question": "What is the largest number of addresses assigned to a single customer?",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "nested_aggregate"
+      ],
+      "gold_sql": "SELECT max(n) FROM (SELECT customer_id,count(*) AS n FROM business.customer_addresses GROUP BY customer_id) q",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customer_addresses"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-016",
+      "question": "For each customer segment ID, count active accounts and all accounts.",
+      "domains": [
+        "customers"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "conditional"
+      ],
+      "gold_sql": "SELECT segment_id,sum(CASE WHEN status='active' THEN 1 ELSE 0 END),count(*) FROM business.customers GROUP BY segment_id",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.customers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-017",
+      "question": "How many cancelled orders were placed in the first half of 2024?",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.orders WHERE status='cancelled' AND event_date>='2024-01-01' AND event_date<'2024-07-01'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.orders"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-018",
+      "question": "Return the earliest and latest shipment event dates.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT min(event_date),max(event_date) FROM business.shipment_events",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.shipment_events"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-019",
+      "question": "What is the total budget assigned to campaigns?",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT sum(budget) FROM business.campaigns",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.campaigns"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-020",
+      "question": "Return the five largest opportunity amounts with their IDs, breaking ties by ID.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT id,amount FROM business.opportunities ORDER BY amount DESC,id LIMIT 5",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.opportunities"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-021",
+      "question": "How many distinct products appear on quote lines?",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(DISTINCT product_id) FROM business.quote_items",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.quote_items"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-022",
+      "question": "Return return-status values and their counts.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT status,count(*) FROM business.returns GROUP BY status",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.returns"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-023",
+      "question": "For each sales channel ID, count fulfilled and cancelled orders.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "conditional"
+      ],
+      "gold_sql": "SELECT channel_id,sum(CASE WHEN status='fulfilled' THEN 1 ELSE 0 END),sum(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) FROM business.orders GROUP BY channel_id",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.orders"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-024",
+      "question": "Which ten products have at least three order lines, ordered by total quantity descending then product ID? Return product ID and total quantity.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "having"
+      ],
+      "gold_sql": "SELECT product_id,sum(quantity) AS qty FROM business.order_items GROUP BY product_id HAVING count(*)>=3 ORDER BY qty DESC,product_id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.order_items"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-025",
+      "question": "Count order IDs whose line value sum exceeds 30000.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cte"
+      ],
+      "gold_sql": "WITH totals AS (SELECT order_id,sum(quantity*price) AS value FROM business.order_items GROUP BY order_id) SELECT count(*) FROM totals WHERE value>30000",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.order_items"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-026",
+      "question": "Return the first ten opportunity IDs, their amounts and cumulative amount in ID order.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,amount,sum(amount) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM business.opportunities ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.opportunities"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-027",
+      "question": "How many orders have a shipment dated in the last quarter of 2024?",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT count(*) FROM business.orders o WHERE EXISTS (SELECT 1 FROM business.shipments s WHERE s.order_id=o.id AND s.event_date>='2024-10-01' AND s.event_date<'2025-01-01')",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.orders",
+        "business.shipments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-028",
+      "question": "For the first ten quote lines by ID, return product name, opportunity ID and quoted quantity.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT p.name,q.opportunity_id,i.quantity FROM business.quote_items i JOIN business.quotes q ON i.quote_id=q.id JOIN business.products p ON i.product_id=p.id ORDER BY i.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.products",
+        "business.quote_items",
+        "business.quotes"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-029",
+      "question": "For the first ten returned-item rows by ID, show customer ID, product ID and returned quantity.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT o.customer_id,i.product_id,i.quantity FROM business.return_items i JOIN business.returns r ON i.return_id=r.id JOIN business.orders o ON r.order_id=o.id ORDER BY i.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.orders",
+        "business.return_items",
+        "business.returns"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-030",
+      "question": "What is the average number of leads among campaigns that have leads?",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "nested_aggregate"
+      ],
+      "gold_sql": "SELECT avg(n) FROM (SELECT campaign_id,count(*) AS n FROM business.leads GROUP BY campaign_id) x",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.leads"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-031",
+      "question": "Return the first ten order IDs with at least one line priced above 900, sorted by ID.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT id FROM business.orders WHERE id IN (SELECT order_id FROM business.order_items WHERE price>900) ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.order_items",
+        "business.orders"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-032",
+      "question": "Return the first ten shipment IDs and the preceding shipment date in ID order.",
+      "domains": [
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,event_date,lag(event_date) OVER (ORDER BY id) FROM business.shipments ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.shipments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-033",
+      "question": "How many product listings have a price of at least 500?",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.products WHERE price>=500",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.products"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-034",
+      "question": "What are the minimum and maximum quoted product-supplier prices?",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT min(price),max(price) FROM business.product_suppliers",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.product_suppliers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-035",
+      "question": "Return the five inventory rows with greatest quantity, using ID to break ties.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT id,quantity FROM business.inventory ORDER BY quantity DESC,id LIMIT 5",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.inventory"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-036",
+      "question": "How many goods receipts occurred in February 2024?",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.goods_receipts WHERE event_date>='2024-02-01' AND event_date<'2024-03-01'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.goods_receipts"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-037",
+      "question": "Return purchase-order statuses and their counts.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT status,count(*) FROM business.purchase_orders GROUP BY status",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.purchase_orders"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-038",
+      "question": "How many distinct warehouses have a storage bin?",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(DISTINCT warehouse_id) FROM business.warehouse_bins",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.warehouse_bins"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-039",
+      "question": "For each product category ID, count products priced below 500 and products priced at least 500.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "conditional"
+      ],
+      "gold_sql": "SELECT category_id,sum(CASE WHEN price<500 THEN 1 ELSE 0 END),sum(CASE WHEN price>=500 THEN 1 ELSE 0 END) FROM business.products GROUP BY category_id",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.products"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-040",
+      "question": "List the ten buyer employee IDs with at least two purchase orders, ordered by order count descending then buyer ID.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "having"
+      ],
+      "gold_sql": "SELECT buyer_id,count(*) AS n FROM business.purchase_orders GROUP BY buyer_id HAVING count(*)>=2 ORDER BY n DESC,buyer_id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.purchase_orders"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-041",
+      "question": "How many products have total stocked quantity above 40?",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cte"
+      ],
+      "gold_sql": "WITH stock AS (SELECT product_id,sum(quantity) AS q FROM business.inventory GROUP BY product_id) SELECT count(*) FROM stock WHERE q>40",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.inventory"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-042",
+      "question": "Return the ten lowest product IDs with price and price rank within category; equal prices share a rank. The highest value has rank one.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,price,rank() OVER (PARTITION BY category_id ORDER BY price DESC) FROM business.products ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.products"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-043",
+      "question": "For the first ten stock movements by ID, show product name and moved quantity.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT p.name,m.quantity FROM business.stock_movements m JOIN business.inventory i ON m.inventory_id=i.id JOIN business.products p ON i.product_id=p.id ORDER BY m.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.inventory",
+        "business.products",
+        "business.stock_movements"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-044",
+      "question": "For the first ten inventories by ID, return warehouse name, bin name and quantity.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT w.name,b.name,i.quantity FROM business.inventory i JOIN business.warehouse_bins b ON i.bin_id=b.id JOIN business.warehouses w ON b.warehouse_id=w.id ORDER BY i.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.inventory",
+        "business.warehouse_bins",
+        "business.warehouses"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-045",
+      "question": "How many suppliers have an open purchase order?",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT count(*) FROM business.suppliers s WHERE EXISTS (SELECT 1 FROM business.purchase_orders p WHERE p.supplier_id=s.id AND p.status='open')",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.purchase_orders",
+        "business.suppliers"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-046",
+      "question": "What is the highest total quantity received for any product?",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "nested_aggregate"
+      ],
+      "gold_sql": "SELECT max(q) FROM (SELECT product_id,sum(quantity) AS q FROM business.receipt_items GROUP BY product_id) x",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.receipt_items"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-047",
+      "question": "Return the first ten product IDs whose listed price exceeds the average listed price, in ID order.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT id FROM business.products WHERE price>(SELECT avg(price) FROM business.products) ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.products"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-048",
+      "question": "For the first ten receipt-item rows, show supplier ID, product ID and quantity, ordered by receipt-item ID.",
+      "domains": [
+        "inventory"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT p.supplier_id,i.product_id,i.quantity FROM business.receipt_items i JOIN business.goods_receipts g ON i.receipt_id=g.id JOIN business.purchase_orders p ON g.purchase_order_id=p.id ORDER BY i.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.goods_receipts",
+        "business.purchase_orders",
+        "business.receipt_items"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-049",
+      "question": "Return the five highest salaries with employee IDs, using ID to break ties.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT id,salary FROM business.employees ORDER BY salary DESC,id LIMIT 5",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.employees"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-050",
+      "question": "How many employee skill ratings equal five?",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.employee_skills WHERE rating=5",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.employee_skills"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-051",
+      "question": "Return total requested leave quantity for calendar year 2024.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT sum(quantity) FROM business.leave_requests WHERE event_date>='2024-01-01' AND event_date<'2025-01-01'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.leave_requests"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-052",
+      "question": "How many training enrollments occurred before April 2024?",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.training_enrollments WHERE event_date<'2024-04-01'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.training_enrollments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-053",
+      "question": "Return the minimum and maximum employee contract start dates.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT min(start_date),max(start_date) FROM business.employee_contracts",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.employee_contracts"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-054",
+      "question": "How many distinct job titles are held by employees?",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(DISTINCT job_title_id) FROM business.employees",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.employees"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-055",
+      "question": "For each job title ID, count employees earning below 500 and at least 500.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "conditional"
+      ],
+      "gold_sql": "SELECT job_title_id,sum(CASE WHEN salary<500 THEN 1 ELSE 0 END),sum(CASE WHEN salary>=500 THEN 1 ELSE 0 END) FROM business.employees GROUP BY job_title_id",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.employees"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-056",
+      "question": "Return the ten skills with at least two employee ratings, ordered by average rating descending then skill ID.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "having"
+      ],
+      "gold_sql": "SELECT skill_id,avg(rating) AS r FROM business.employee_skills GROUP BY skill_id HAVING count(*)>=2 ORDER BY r DESC,skill_id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.employee_skills"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-057",
+      "question": "How many employees have total requested leave quantity exceeding 40?",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cte"
+      ],
+      "gold_sql": "WITH leave_totals AS (SELECT employee_id,sum(quantity) AS q FROM business.leave_requests GROUP BY employee_id) SELECT count(*) FROM leave_totals WHERE q>40",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.leave_requests"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-058",
+      "question": "Return the ten lowest employee IDs with salary and salary rank within job title, sharing ranks for equal salaries. The highest value has rank one.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,salary,rank() OVER (PARTITION BY job_title_id ORDER BY salary DESC) FROM business.employees ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.employees"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-059",
+      "question": "For the first ten employees by ID, show employee name, job title name and department name.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT e.name,j.name,d.name FROM business.employees e JOIN business.job_titles j ON e.job_title_id=j.id JOIN business.departments d ON j.department_id=d.id ORDER BY e.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.departments",
+        "business.employees",
+        "business.job_titles"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-060",
+      "question": "For the first ten training enrollments by ID, return employee ID, course name and skill name.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT t.employee_id,c.name,s.name FROM business.training_enrollments t JOIN business.training_courses c ON t.course_id=c.id JOIN business.skills s ON c.skill_id=s.id ORDER BY t.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.skills",
+        "business.training_courses",
+        "business.training_enrollments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-061",
+      "question": "How many employees have a skill rating of five?",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT count(*) FROM business.employees e WHERE EXISTS (SELECT 1 FROM business.employee_skills s WHERE s.employee_id=e.id AND s.rating=5)",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.employee_skills",
+        "business.employees"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-062",
+      "question": "What is the largest enrollment count for any employee with enrollments?",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "nested_aggregate"
+      ],
+      "gold_sql": "SELECT max(n) FROM (SELECT employee_id,count(*) AS n FROM business.training_enrollments GROUP BY employee_id) q",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.training_enrollments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-063",
+      "question": "Return the first ten employee IDs earning more than the overall employee average, ordered by ID.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT id FROM business.employees WHERE salary>(SELECT avg(salary) FROM business.employees) ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.employees"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-064",
+      "question": "For the first ten departments by ID, show department name, site name and country name.",
+      "domains": [
+        "hr"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT d.name,s.name,c.name FROM business.departments d JOIN business.sites s ON d.site_id=s.id JOIN business.countries c ON s.country_id=c.id ORDER BY d.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.countries",
+        "business.departments",
+        "business.sites"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-065",
+      "question": "What is the sum of amounts on unpaid invoices?",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT sum(amount) FROM business.invoices WHERE status='unpaid'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.invoices"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-066",
+      "question": "Return payment method IDs and total payment amount for each method used.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT method_id,sum(amount) FROM business.payments GROUP BY method_id",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.payments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-067",
+      "question": "Return the five largest credit notes with IDs, breaking ties by ID.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT id,amount FROM business.credit_notes ORDER BY amount DESC,id LIMIT 5",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.credit_notes"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-068",
+      "question": "How many invoice terms specify more than 30 days?",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.invoice_terms WHERE days>30",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.invoice_terms"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-069",
+      "question": "Return expense-report statuses and their counts.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT status,count(*) FROM business.expense_reports GROUP BY status",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.expense_reports"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-070",
+      "question": "What is the total amount of departmental budget rows?",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT sum(amount) FROM business.budgets",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.budgets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-071",
+      "question": "For each invoice status, sum invoice amounts issued before July 2024 and those issued on or after July 1.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "conditional"
+      ],
+      "gold_sql": "SELECT status,sum(CASE WHEN event_date<'2024-07-01' THEN amount ELSE 0 END),sum(CASE WHEN event_date>='2024-07-01' THEN amount ELSE 0 END) FROM business.invoices GROUP BY status",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.invoices"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-072",
+      "question": "Return the ten journal accounts with at least two lines, ordered by total amount descending then account ID.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "having"
+      ],
+      "gold_sql": "SELECT account_id,sum(amount) AS a FROM business.journal_lines GROUP BY account_id HAVING count(*)>=2 ORDER BY a DESC,account_id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.journal_lines"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-073",
+      "question": "How many expense reports have item amounts totaling more than 500?",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cte"
+      ],
+      "gold_sql": "WITH totals AS (SELECT report_id,sum(amount) AS a FROM business.expense_items GROUP BY report_id) SELECT count(*) FROM totals WHERE a>500",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.expense_items"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-074",
+      "question": "For the first ten payment IDs, show amount and cumulative paid amount in ID order.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,amount,sum(amount) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM business.payments ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.payments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-075",
+      "question": "For the first ten invoices by ID, show invoice ID, customer name and invoice amount.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT i.id,c.name,i.amount FROM business.invoices i JOIN business.orders o ON i.order_id=o.id JOIN business.customers c ON o.customer_id=c.id ORDER BY i.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers",
+        "business.invoices",
+        "business.orders"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-076",
+      "question": "For the first ten expense items by ID, show employee name, ledger account name and amount.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT e.name,a.name,i.amount FROM business.expense_items i JOIN business.expense_reports r ON i.report_id=r.id JOIN business.employees e ON r.employee_id=e.id JOIN business.ledger_accounts a ON i.account_id=a.id ORDER BY i.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.employees",
+        "business.expense_items",
+        "business.expense_reports",
+        "business.ledger_accounts"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-077",
+      "question": "How many invoices have any recorded payment?",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT count(*) FROM business.invoices i WHERE EXISTS (SELECT 1 FROM business.payments p WHERE p.invoice_id=i.id)",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.invoices",
+        "business.payments"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-078",
+      "question": "What is the maximum total budget assigned to any department?",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "nested_aggregate"
+      ],
+      "gold_sql": "SELECT max(a) FROM (SELECT department_id,sum(amount) AS a FROM business.budgets GROUP BY department_id) q",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.budgets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-079",
+      "question": "Return the first ten invoice IDs whose amount exceeds the overall average invoice amount, ordered by ID.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT id FROM business.invoices WHERE amount>(SELECT avg(amount) FROM business.invoices) ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.invoices"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-080",
+      "question": "For the first ten credit-note IDs, show amount and the next credit-note amount in ID order.",
+      "domains": [
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,amount,lead(amount) OVER (ORDER BY id) FROM business.credit_notes ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.credit_notes"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-081",
+      "question": "How many urgent tickets are still open?",
+      "domains": [
+        "support"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.tickets WHERE priority='urgent' AND status='open'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-082",
+      "question": "Return satisfaction ratings and the count of surveys at each rating.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT rating,count(*) FROM business.satisfaction_surveys GROUP BY rating",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.satisfaction_surveys"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-083",
+      "question": "Return the five most expensive service plans with IDs, breaking ties by ID.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT id,price FROM business.service_plans ORDER BY price DESC,id LIMIT 5",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.service_plans"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-084",
+      "question": "How many service visits occurred in December 2024?",
+      "domains": [
+        "support"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(*) FROM business.service_visits WHERE event_date>='2024-12-01' AND event_date<'2025-01-01'",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.service_visits"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-085",
+      "question": "How many distinct employees wrote ticket messages?",
+      "domains": [
+        "support"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT count(DISTINCT employee_id) FROM business.ticket_messages",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.ticket_messages"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-086",
+      "question": "Return the earliest and latest subscription start dates.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "simple",
+      "reasons": [],
+      "gold_sql": "SELECT min(start_date),max(start_date) FROM business.subscriptions",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.subscriptions"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-087",
+      "question": "For each ticket priority, count tickets dated before July 2024 and those dated on or after July 1.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "conditional"
+      ],
+      "gold_sql": "SELECT priority,sum(CASE WHEN event_date<'2024-07-01' THEN 1 ELSE 0 END),sum(CASE WHEN event_date>='2024-07-01' THEN 1 ELSE 0 END) FROM business.tickets GROUP BY priority",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-088",
+      "question": "Return the ten assignees with at least two tickets, ordered by ticket count descending then assignee ID.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "having"
+      ],
+      "gold_sql": "SELECT assignee_id,count(*) AS n FROM business.tickets GROUP BY assignee_id HAVING count(*)>=2 ORDER BY n DESC,assignee_id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-089",
+      "question": "How many tickets have at least three messages?",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cte"
+      ],
+      "gold_sql": "WITH messages AS (SELECT ticket_id,count(*) AS n FROM business.ticket_messages GROUP BY ticket_id) SELECT count(*) FROM messages WHERE n>=3",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.ticket_messages"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-090",
+      "question": "For the first ten tickets by ID, show priority and position within that priority in ID order.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "window"
+      ],
+      "gold_sql": "SELECT id,priority,row_number() OVER (PARTITION BY priority ORDER BY id) FROM business.tickets ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-091",
+      "question": "For the first ten service visits by ID, show customer name, service plan name and visit date.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT c.name,p.name,v.event_date FROM business.service_visits v JOIN business.subscriptions s ON v.subscription_id=s.id JOIN business.customers c ON s.customer_id=c.id JOIN business.service_plans p ON s.plan_id=p.id ORDER BY v.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers",
+        "business.service_plans",
+        "business.service_visits",
+        "business.subscriptions"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-092",
+      "question": "For the first ten ticket messages by ID, show customer name, ticket ID and message author employee ID.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT c.name,t.id,m.employee_id FROM business.ticket_messages m JOIN business.tickets t ON m.ticket_id=t.id JOIN business.customers c ON t.customer_id=c.id ORDER BY m.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers",
+        "business.ticket_messages",
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-093",
+      "question": "How many tickets have a satisfaction survey rated at most two?",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT count(*) FROM business.tickets t WHERE EXISTS (SELECT 1 FROM business.satisfaction_surveys s WHERE s.ticket_id=t.id AND s.rating<=2)",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.satisfaction_surveys",
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-094",
+      "question": "What is the maximum ticket count for any queue?",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "nested_aggregate"
+      ],
+      "gold_sql": "SELECT max(n) FROM (SELECT queue_id,count(*) AS n FROM business.tickets GROUP BY queue_id) x",
+      "comparison": "multiset",
+      "gold_tables": [
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-095",
+      "question": "Return the first ten customer IDs with a subscription starting before April 2024, ordered by ID.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "subquery"
+      ],
+      "gold_sql": "SELECT id FROM business.customers WHERE id IN (SELECT customer_id FROM business.subscriptions WHERE start_date<'2024-04-01') ORDER BY id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customers",
+        "business.subscriptions"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-096",
+      "question": "For the first ten tickets by ID, show ticket ID, queue name and owning department name.",
+      "domains": [
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "multihop"
+      ],
+      "gold_sql": "SELECT t.id,q.name,d.name FROM business.tickets t JOIN business.support_queues q ON t.queue_id=q.id JOIN business.departments d ON q.department_id=d.id ORDER BY t.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.departments",
+        "business.support_queues",
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-097",
+      "question": "Which ten customer segment IDs have the greatest unpaid invoice amounts? Return segment ID, total unpaid amount and contributing customer count, breaking ties by segment ID.",
+      "domains": [
+        "customers",
+        "sales",
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cross_domain"
+      ],
+      "gold_sql": "SELECT s.id,sum(i.amount) AS total,count(DISTINCT c.id) FROM business.customer_segments s JOIN business.customers c ON c.segment_id=s.id JOIN business.orders o ON o.customer_id=c.id JOIN business.invoices i ON i.order_id=o.id WHERE i.status='unpaid' GROUP BY s.id ORDER BY total DESC,s.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.customer_segments",
+        "business.customers",
+        "business.invoices",
+        "business.orders"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-098",
+      "question": "Which ten product category IDs have the largest sold quantity? Return category ID and quantity, breaking ties by category ID.",
+      "domains": [
+        "inventory",
+        "sales"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cross_domain"
+      ],
+      "gold_sql": "SELECT c.id,sum(i.quantity) AS q FROM business.product_categories c JOIN business.products p ON p.category_id=c.id JOIN business.order_items i ON i.product_id=p.id GROUP BY c.id ORDER BY q DESC,c.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.order_items",
+        "business.product_categories",
+        "business.products"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-099",
+      "question": "Which ten job title IDs have employees assigned the most tickets? Return job title ID and ticket count, breaking ties by job title ID.",
+      "domains": [
+        "hr",
+        "support"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cross_domain"
+      ],
+      "gold_sql": "SELECT j.id,count(*) AS n FROM business.job_titles j JOIN business.employees e ON e.job_title_id=j.id JOIN business.tickets t ON t.assignee_id=e.id GROUP BY j.id ORDER BY n DESC,j.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.employees",
+        "business.job_titles",
+        "business.tickets"
+      ],
+      "allow_empty": false
+    },
+    {
+      "id": "enterprise-100",
+      "question": "Which ten employee IDs authored journal entries with the largest sum of line amounts? Return employee ID and sum, breaking ties by employee ID.",
+      "domains": [
+        "hr",
+        "finance"
+      ],
+      "complexity": "complex",
+      "reasons": [
+        "cross_domain"
+      ],
+      "gold_sql": "SELECT e.id,sum(l.amount) AS a FROM business.employees e JOIN business.journal_entries j ON j.employee_id=e.id JOIN business.journal_lines l ON l.entry_id=j.id GROUP BY e.id ORDER BY a DESC,e.id LIMIT 10",
+      "comparison": "ordered",
+      "gold_tables": [
+        "business.employees",
+        "business.journal_entries",
+        "business.journal_lines"
+      ],
+      "allow_empty": false
+    }
+  ]
+}

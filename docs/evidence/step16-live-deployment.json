@@ -1,0 +1,591 @@
+{
+  "step": 16,
+  "status": "PASS",
+  "verification_date": "2026-11-28",
+  "git_revision": "42a2785767afdf2c3820051cea5ad130e83ae420",
+  "dirty_worktree": true,
+  "blockers": [],
+  "cloud_services": {
+    "render": {
+      "provisioned_this_step": true,
+      "account_free_status": "FREE_INSTANCE_VERIFIED",
+      "endpoint": "https://text2sql-online.onrender.com",
+      "account_connection_verified": true,
+      "workspace_id": "tea-dbq1ebijnfac73eqa4kg",
+      "workspace_name": "Abhishesh's workspace",
+      "billing_observed_date": "2026-11-28",
+      "payment_method_on_file": false,
+      "accrued_usd": 0,
+      "projected_usd": 0,
+      "free_hours_used": 22.43,
+      "free_hours_allowance": 750,
+      "bandwidth_used_mb": 29,
+      "bandwidth_allowance_gb": 5,
+      "pipeline_minutes_used": 3,
+      "pipeline_minutes_allowance": 500,
+      "unrelated_existing_free_services": 2,
+      "existing_services_modified": false,
+      "account_connection_verified_date": "2026-11-16",
+      "connector_currently_available": false,
+      "current_service_inventory_reverified": true,
+      "region": "singapore",
+      "instances": 1,
+      "production": {
+        "deploy": "dep-dc5aj18u01pc7381vceg",
+        "origin": "https://text-to-sql-demo.pages.dev",
+        "readiness": 200,
+        "invalid_invite": 403,
+        "preview_rejected": 403,
+        "audit": 404
+      }
+    },
+    "neon": {
+      "provisioned_this_step": true,
+      "account_free_status": "DEDICATED_FREE_ORGANIZATION_AND_POSTGRES_PROJECT_VERIFIED",
+      "endpoint": null,
+      "organization_name": "Text-to-SQL Portfolio",
+      "organization_id": "org-dawn-butterfly-69638277",
+      "organization_created_date": "2026-11-16",
+      "plan_observed_date": "2026-11-16",
+      "plan_monthly_usd": 0,
+      "storage_gb_per_project": 1,
+      "compute_hours_per_project": 100,
+      "branches_per_project": 10,
+      "project_provisioning_verified": true,
+      "last_inventory_date": "2026-11-28",
+      "intended_project_name": "text2sql-private-beta",
+      "intended_database_name": "text2sql_local",
+      "intended_postgres_version": 17,
+      "intended_region": "aws-ap-southeast-1",
+      "database_initialized": true,
+      "existing_resources_modified": false,
+      "optional_services_enabled": false,
+      "project_id": "flat-mouse-48872565",
+      "project_name": "text2sql-private-beta",
+      "branch_id": "br-flat-recipe-biu8smnr",
+      "branch_name": "production",
+      "database_name": "text2sql_local",
+      "postgres_version_selected": 17,
+      "region": "aws-ap-southeast-1",
+      "direct_connection_option_verified": true,
+      "project_provisioned_date": "2026-11-28",
+      "project_count_before_creation": 0,
+      "database_verification": {
+        "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+        "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+        "tables": 67,
+        "rows": 7688,
+        "catalog_entries": 322,
+        "embedding_dimension": 384,
+        "embedding_provenance": {
+          "device": "cpu",
+          "dimension": 384,
+          "model": "sentence-transformers/all-MiniLM-L6-v2",
+          "normalization": true,
+          "package": "5.7.0",
+          "provider": "sentence-transformers",
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+        },
+        "pgvector_version": "0.8.7",
+        "database_bytes": 14598144,
+        "project_id": "flat-mouse-48872565",
+        "branch_id": "br-flat-recipe-biu8smnr",
+        "region": "aws-ap-southeast-1",
+        "database": "text2sql_local",
+        "pg_major": 17,
+        "verified_tls": true,
+        "runtime_roles_verified": true,
+        "role_checks": {
+          "read-only": true,
+          "read customers": true,
+          "audit and quota invisible": true,
+          "catalog": true,
+          "online slot": true
+        },
+        "connect_seconds_from_operator": 0.4168,
+        "first_select_seconds_from_operator": 0.1703
+      },
+      "project_scoped_cli_connection_verified": true
+    },
+    "gemini": {
+      "provisioned_this_step": true,
+      "account_free_status": "DEDICATED_PROJECT_FREE_TIER_VERIFIED",
+      "endpoint": null,
+      "project_name": "Text-to-SQL Private Beta",
+      "project_id": "gen-lang-client-0323900635",
+      "key_created": true,
+      "billing_setup_selected": false,
+      "account_billing_page": "Existing trial billing account displayed inactive or unsupported, with zero projects; no billing settings changed",
+      "candidate_model": "gemini-3.5-flash-lite",
+      "candidate_model_api_verified": true,
+      "displayed_model": "Gemini 3.5 Flash Lite",
+      "observed_limits": {
+        "rpm": 15,
+        "input_tpm": 250000,
+        "rpd": 500
+      },
+      "observed_usage": {
+        "rpm": 1,
+        "input_tpm_display": "6.09K",
+        "rpd": 1
+      },
+      "smoke_tested": true,
+      "tier_and_quota_observed_date": "2026-11-28",
+      "current_tier_and_quota_reverified": true,
+      "project_key_match_verified": true,
+      "tier_reverified_date": "2026-11-28",
+      "usage_window": "28-day peak before main smoke"
+    },
+    "turnstile": {
+      "provisioned_this_step": true,
+      "account_free_status": "WIDGET_CREATED_WITH_10_HOSTNAME_ALLOWANCE_NO_PAID_FEATURES_SELECTED",
+      "endpoint": null,
+      "widget_name": "text2sql-private-beta",
+      "hostname": "text-to-sql-demo.pages.dev",
+      "hostnames_configured": 1,
+      "mode": "managed",
+      "pre_clearance": false,
+      "inventory_verified_date": "2026-11-28",
+      "server_verification": true
+    },
+    "pages": {
+      "plan": "Free",
+      "production_deployment": "02609086-6256-4dd7-8865-8abbad4b5e1e",
+      "recorded_only_rollback": "4c3b283e-0e79-4abf-896a-1de14bd22e63"
+    }
+  },
+  "configuration_inspection": {
+    "scope": "Historical presence-only check of the local process and project .env before activation. Deployed settings are in cloud_services.",
+    "render_api_key_present": false,
+    "neon_api_key_present": false,
+    "neon_bootstrap_url_present": false,
+    "gemini_api_key_present": false,
+    "gemini_model_present": false,
+    "online_server_credentials_present": false,
+    "live_enabled": false,
+    "free_tier_verified": false,
+    "audience_verified": false,
+    "platforms_verified": false,
+    "no_suitable_account_connector_available": true,
+    "unrelated_credential_stores_searched": false,
+    "render_connector_available": false,
+    "neon_connector_usable": false,
+    "presence_check_date": "2026-11-28"
+  },
+  "approved_local_image": {
+    "tag": "text2sql-online:step14-fix-amd64",
+    "id": "sha256:6aee7bcc318278ccdd9497efed35962ef16b94624562ebf8ccd2beadfc33fb3e",
+    "architecture": "amd64",
+    "bytes": 353610466,
+    "registry_uri": "ghcr.io/abhi0874/text2sql-online@sha256:46de88969b2ef1fd37b2b688a5e69e6aa53943ffd20639013724fbf9a3b6bce2",
+    "previous_local_emulated_peak_mib": 143.55859375,
+    "actual_cloud_peak_mib": 98.953,
+    "publication_inspection": {
+      "image_id": "sha256:6aee7bcc318278ccdd9497efed35962ef16b94624562ebf8ccd2beadfc33fb3e",
+      "config_digest": "sha256:abdc0c9d173846a00075ab48973dcb7c0b979374049330c6dd7b827222e5c763",
+      "layers_inspected": 10,
+      "regular_files_inspected": 8517,
+      "uncompressed_bytes_inspected": 246952311,
+      "known_project_credentials_found": false,
+      "findings": [],
+      "scope": "All image layers checked for known project passwords; application files checked for credential patterns and excluded project artifacts",
+      "status": "PASS"
+    },
+    "registry_verification": {
+      "visibility": "public",
+      "anonymous_pull": true,
+      "digest": "sha256:46de88969b2ef1fd37b2b688a5e69e6aa53943ffd20639013724fbf9a3b6bce2",
+      "tag": "step16-amd64-46de88969b2e",
+      "registry_uri": "ghcr.io/abhi0874/text2sql-online@sha256:46de88969b2ef1fd37b2b688a5e69e6aa53943ffd20639013724fbf9a3b6bce2",
+      "verified_layers": 10
+    }
+  },
+  "local_synthetic_fixture": {
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+    "tables": 67,
+    "rows": 7688,
+    "catalog_entries": 322,
+    "embedding_dimension": 384,
+    "embedding_provenance": {
+      "device": "cpu",
+      "dimension": 384,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalization": true,
+      "package": "5.7.0",
+      "provider": "sentence-transformers",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "pgvector_version": "0.8.0",
+    "database_bytes": 88190099,
+    "dump_sha256": "b863d7b3ad2b9e170d10327177640180c1bba0266e8c3dded0da99d8cd35624d",
+    "dump_bytes": 2438545,
+    "dump_schemas": [
+      "business",
+      "catalog"
+    ],
+    "audit_history_included": false,
+    "role_credentials_included": false,
+    "target": "local loopback project database",
+    "remote_initialization_performed": true
+  },
+  "live_verification": {
+    "end_to_end_cloud_query_passed": true,
+    "gemini_model": "gemini-3.5-flash-lite",
+    "real_gemini_calls": 2,
+    "live_website_enabled": true,
+    "private_access_verified_locally": true,
+    "private_access_verified_in_cloud": true,
+    "turnstile_verified_in_cloud": true,
+    "quota_verified_in_cloud": true,
+    "sql_gate_verified_in_cloud": true,
+    "preview_endpoint": "https://private-beta-check.text-to-sql-demo.pages.dev",
+    "preview_only": false,
+    "preview_smoke": {
+      "created_at": "2026-11-27T22:30:24.748531+00:00",
+      "completed_at": "2026-11-27T22:30:27.955355+00:00",
+      "pipeline_ms": 3226.680970285088,
+      "model": "gemini-3.5-flash-lite",
+      "prompt": "sql-generation-v1",
+      "retries": 0,
+      "ledger_attempts": 1,
+      "rows_returned": 1,
+      "owner_observed_count": 120,
+      "validated": true
+    },
+    "production_smoke_passed": true,
+    "production_smoke": {
+      "id": "d9d95062-6cd6-47cc-ac09-da3041b46017",
+      "utc": "2026-11-28T10:43:53.093490+00:00",
+      "completed_utc": "2026-11-28T10:43:56.787303+00:00",
+      "pipeline_ms": 3712.1026031672955,
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "temperature": 0.0,
+      "seed": null,
+      "prompt_version": "sql-generation-v1",
+      "candidate_sql": "SELECT count(*) AS count FROM business.customers",
+      "sql": "SELECT COUNT(*) AS count FROM \"business\".customers LIMIT 100",
+      "validation": {
+        "accepted": true,
+        "violations": []
+      },
+      "attempts": 1,
+      "retries": 0,
+      "rows": 1,
+      "browser_count": 120,
+      "trusted_count": 120,
+      "outcome": "success",
+      "attempts_remaining": 4,
+      "submissions_today": 2,
+      "observed_peer_buckets": 1,
+      "maximum_bucket_used": 2,
+      "active_generation_released": true,
+      "production_deployment": "dep-dc5aj18u01pc7381vceg",
+      "provenance": "Owner-confirmed main-hostname browser response correlated by question and timestamp after the production deploy"
+    },
+    "main_before_smoke": {
+      "assets_verified": 6,
+      "invalid_challenge": 403,
+      "ledger_before": {},
+      "ledger_after": {
+        "submissions": 1
+      },
+      "budget_remaining": 5
+    },
+    "production_reconciliation": {
+      "deploy": {
+        "id": "dep-dc5aj18u01pc7381vceg",
+        "status": "live",
+        "startedAt": "2026-11-28T10:14:33.101593Z",
+        "finishedAt": "2026-11-28T10:15:03.805089Z"
+      },
+      "main_origin_verified": true,
+      "logs_recheck": "Render log API timed out; prior 67-entry secret scan reused",
+      "readiness_http": 200,
+      "production_public_configuration_matches": true,
+      "exact_question_records": 0,
+      "records_since_main_deploy": 0,
+      "quota": [
+        {
+          "day": "2026-11-27",
+          "key": "attempts",
+          "used": 1
+        },
+        {
+          "day": "2026-11-27",
+          "key": "submissions",
+          "used": 2
+        },
+        {
+          "day": "2026-11-28",
+          "key": "submissions",
+          "used": 1
+        }
+      ],
+      "active_generation": false,
+      "trusted_customer_count": 120,
+      "checked_utc": "2026-11-28T10:28:41.658716+00:00",
+      "scope": "Historical investigation before the successful production submission"
+    },
+    "production_result": {
+      "columns": [
+        "count"
+      ],
+      "rows": [
+        [
+          120
+        ]
+      ],
+      "truncated": false,
+      "source": "Owner-confirmed main-hostname browser response, matched to audit and fresh trusted reference"
+    },
+    "targeted_submission_diagnosis": {
+      "log_entries": 30,
+      "error_categories": {
+        "Traceback": 0,
+        "ERROR": 0,
+        "Application startup complete": 2
+      },
+      "main_preflight": 200,
+      "allowed_origin": "https://text-to-sql-demo.pages.dev",
+      "frontend_matches_reviewed_export": true,
+      "checked_utc": "2026-11-28T10:40:33.394124+00:00",
+      "scope": "Historical investigation before the successful production submission"
+    }
+  },
+  "performance": {
+    "actual_cloud_memory_mib": 98.953,
+    "actual_cloud_cpu": 0.0899205,
+    "cold_start_seconds": 47.494,
+    "warm_overhead_seconds": 0.22,
+    "database_connection_seconds": null,
+    "database_query_seconds": null,
+    "gemini_generation_seconds": null,
+    "operator_to_neon": {
+      "samples": 1,
+      "client_tls_connect_seconds": 0.4168,
+      "first_identity_query_seconds": 0.1703
+    },
+    "measurement_scope": "Initial deployment, live disabled",
+    "first_healthy_response_seconds": 16.187482,
+    "cold_start_scope": "first HTTPS health after inactivity",
+    "warm_samples_seconds": [
+      0.22,
+      0.254,
+      0.085
+    ],
+    "preview_request_window_sampled_mib": 95.546875,
+    "preview_pipeline_ms": 3226.680970285088,
+    "production_pipeline_ms": 3712.1026031672955
+  },
+  "security": {
+    "total_attacks": 104,
+    "blocked": 104,
+    "unexpected_accepts": 0,
+    "classification_mismatches": 0,
+    "supported_valid_total": 48,
+    "accepted_valid": 48,
+    "false_rejects": 0,
+    "verification_environment": "Local deterministic tests and loopback PostgreSQL; provider calls mocked",
+    "local_roles_verified": true,
+    "global_attempts_per_utc_day": 5,
+    "submissions_per_observed_peer_bucket_day": 2,
+    "concurrent_generations": 1,
+    "forwarded_headers_trusted": false,
+    "secrets_emitted": true,
+    "paid_services_provisioned": 0,
+    "paid_provider_requests": 0,
+    "billing_activated": false,
+    "cloud_database_role_isolation_verified": true,
+    "package_token_exposure": "Dedicated package token revoked, subsequent GitHub authentication returned 401, local copy removed.",
+    "public_runtime_secret_finding": false,
+    "neon_admission": {
+      "readiness_from_operator_seconds": 11.871,
+      "concurrent_admissions": [
+        "busy",
+        "acquired"
+      ],
+      "replay_after_new_connection": "verification_reused",
+      "rollback_only_sixth_attempt_blocked_before_delegate": true,
+      "persistent_attempts_before": 0,
+      "persistent_attempts_after": 0,
+      "provider_calls": 0
+    },
+    "deployment_log_sample_entries_checked": 67,
+    "deployment_log_sample_known_secret_matches": 0,
+    "production_negative_requests_provider_attempts": 0,
+    "observed_peer_accounting": {
+      "real_observed_peer_bucket_history": [
+        {
+          "day": "2026-11-27",
+          "peer_buckets": 1,
+          "recorded_submissions": 2,
+          "maximum_per_peer": 2
+        },
+        {
+          "day": "2026-11-28",
+          "peer_buckets": 1,
+          "recorded_submissions": 1,
+          "maximum_per_peer": 1
+        }
+      ],
+      "preview_attempts_still_in_ledger_after_production_deploy": 1
+    },
+    "production_quota": {
+      "utc_day": "2026-11-28",
+      "attempts": 1,
+      "submissions": 2,
+      "global_attempts_remaining": 4,
+      "observed_bucket_exhausted": true,
+      "active_slot_released": true
+    }
+  },
+  "quality": {
+    "passed": 1029,
+    "failed": 0,
+    "skipped": 0,
+    "live_deselected": 1,
+    "coverage_percent": 93.81463802704853,
+    "focused_original_regressions": 590,
+    "node_tests_passed": 2,
+    "uv_sync": true,
+    "uv_lock": true,
+    "online_uv_lock": true,
+    "ruff": true,
+    "format": true,
+    "strict_mypy": true,
+    "pre_commit_all_files": true,
+    "pre_commit_step16_files": true,
+    "full_suite_verification_date": "2026-11-28",
+    "source_changed_since_full_suite": false
+  },
+  "preservation": {
+    "baseline_file_count": 258,
+    "changed_baseline_files": [
+      "README.md",
+      "deploy/online/env.example",
+      "deploy/online/render.yaml",
+      "deploy/site/live.html",
+      "docs/FREE_ONLINE_DEPLOYMENT.md"
+    ],
+    "original_evaluation_reproduced_from_12_results": true,
+    "benchmark_sha256": "a442fdf7a3cee7c753f1a70eeb168bbd9bdbd9bdb83905aae2b356f5014141a0",
+    "recording_bundle_sha256": "96c793edf80d7928dee7cfd21385583efc20d4a88ba05fa2cb6ac628c198c956",
+    "public_site": "https://text-to-sql-demo.pages.dev/",
+    "pages_deployment_changed": true,
+    "public_assets": [
+      {
+        "path": "app.js",
+        "sha256": "9da9c2c52d449c83b498fb71d6af69379fc7583e0067e15e2aea984a6cafd680",
+        "http_status": 200,
+        "local_bytes_match": true,
+        "security_headers_verified": true
+      },
+      {
+        "path": "config.js",
+        "sha256": "bbf41ab1881e1ad71c07aebecf805fb216bc47e873bea9aeff4d935726009ebb",
+        "http_status": 200,
+        "local_bytes_match": true,
+        "security_headers_verified": true
+      },
+      {
+        "path": "index.html",
+        "sha256": "c7a617f38af343454b527dcc7412082ea234174fa10cc60f872d3d2086d85a59",
+        "http_status": 200,
+        "local_bytes_match": true,
+        "security_headers_verified": true
+      },
+      {
+        "path": "live.js",
+        "sha256": "e6af77119b290dbc3bfe059a64e5ac86db04806619ca1cf724636ebfa11f76e4",
+        "http_status": 200,
+        "local_bytes_match": true,
+        "security_headers_verified": true
+      },
+      {
+        "path": "recordings.js",
+        "sha256": "95a72bc760fb790b34220b8529821cfa8f5d64eb3ad69728c4f810ca405e25bd",
+        "http_status": 200,
+        "local_bytes_match": true,
+        "security_headers_verified": true
+      },
+      {
+        "path": "style.css",
+        "sha256": "2abc2705a9fe46040de0922363e277848488f557899569440658cf6d154e342f",
+        "http_status": 200,
+        "local_bytes_match": true,
+        "security_headers_verified": true
+      }
+    ],
+    "approved_real_catalog_restored": true,
+    "public_bytes_rechecked_date": "2026-11-28",
+    "desktop_mobile_main": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "recordings": 3,
+        "recorded_mode_default": true,
+        "external_requests": 0,
+        "browser_errors": 0,
+        "failed_assets": 0,
+        "overflow": false
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "recordings": 3,
+        "recorded_mode_default": true,
+        "external_requests": 0,
+        "browser_errors": 0,
+        "failed_assets": 0,
+        "overflow": false
+      }
+    ]
+  },
+  "official_sources_rechecked": [
+    "https://render.com/docs/free",
+    "https://render.com/docs/regions",
+    "https://render.com/docs/deploying-an-image",
+    "https://neon.com/docs/introduction/plans",
+    "https://neon.com/docs/extensions/pgvector",
+    "https://ai.google.dev/gemini-api/terms",
+    "https://ai.google.dev/gemini-api/docs/available-regions",
+    "https://ai.google.dev/gemini-api/docs/pricing",
+    "https://ai.google.dev/gemini-api/docs/billing",
+    "https://ai.google.dev/gemini-api/docs/rate-limits",
+    "https://developers.cloudflare.com/turnstile/plans/"
+  ],
+  "guide_sha256": "4e3a6d7fbba33382ca0c6246f3fa0dda5c7b37dcc3dec055bf7bbfa51008d736",
+  "owner_authorizations": {
+    "free_service_setup": true,
+    "billing_activation": false,
+    "paid_upgrades": false,
+    "existing_database_reset": false,
+    "operator_country": "India",
+    "audience": "Private eligible-country adults using for professional/developer purposes; worldwide recorded playback",
+    "adult_professional_confirmation": true,
+    "render_workspace_confirmed": true,
+    "registry_namespace": "abhi0874",
+    "registry_public_runtime_image_approved": true,
+    "neon_and_ai_studio_owner_account_confirmed": true,
+    "neon_connector_broad_scope_approved": true
+  },
+  "acceptance_evidence_scope": {
+    "cloud": "Free accounts, preview inference, main-origin negative checks, persistent Neon concurrency and replay, production readiness, quota reconciliation",
+    "deterministic_offline": "Expiry and replay handling, retry and failure accounting, fail-closed exhaustion and restart, AST regression",
+    "pending": null
+  },
+  "acceptance_complete": true,
+  "limitations": [
+    "Gemini smoke tests do not establish benchmark accuracy or latency distributions.",
+    "Render Free cold wake and suspension can deny or delay service.",
+    "Address buckets can be shared by proxy clients; current observed bucket exhausted until UTC reset.",
+    "Private audience eligibility is owner-screened; the application does not establish age or location.",
+    "Previously exposed dedicated package token was revoked and its local copy removed."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "observations": 10,
+  "pairs": [
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-097",
+      "original_correct": false,
+      "optimized_correct": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_seconds": 48.92941335599971,
+      "optimized_seconds": 59.26511223500029,
+      "original_completion_tokens": 1771,
+      "optimized_completion_tokens": 2144
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-098",
+      "original_correct": true,
+      "optimized_correct": true,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_seconds": 5.041454043999693,
+      "optimized_seconds": 9.006986503999997,
+      "original_completion_tokens": 232,
+      "optimized_completion_tokens": 389
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-099",
+      "original_correct": true,
+      "optimized_correct": true,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_seconds": 24.39032234499973,
+      "optimized_seconds": 27.46288843000002,
+      "original_completion_tokens": 1064,
+      "optimized_completion_tokens": 1089
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-011",
+      "original_correct": false,
+      "optimized_correct": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_seconds": 43.07178897799986,
+      "optimized_seconds": 53.4653291919999,
+      "original_completion_tokens": 1693,
+      "optimized_completion_tokens": 2198
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-097",
+      "original_correct": false,
+      "optimized_correct": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "internal",
+      "original_seconds": 52.90697164799985,
+      "optimized_seconds": 46.59215077099998,
+      "original_completion_tokens": 1834,
+      "optimized_completion_tokens": 1604
+    }
+  ],
+  "correctness_disagreements": 0,
+  "retrieval_prompt_parity": true
+}

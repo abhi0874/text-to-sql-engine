@@ -1,0 +1,1 @@
+{"count": 20, "sha256": "c17962daeaf82d225c4ae8df6321cb9019a845b09ff381ffb9e180de1d54ebf5", "image": "text2sql-app:pre-cpu", "ablation": "pruned-retry"}

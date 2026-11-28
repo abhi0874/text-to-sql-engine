@@ -1,0 +1,38 @@
+{
+  "tests_passed": 955,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "live_deselected": 1,
+  "coverage_percent": 93.59,
+  "targeted_tests_passed": 590,
+  "static_checks": "uv lock, ruff lint/format, strict mypy and pre-commit PASS",
+  "security": {
+    "label": "AST gate evaluation",
+    "attack_version": "sql-attacks-v1",
+    "attack_sha256": "d64b1f138cb242a99f48e3dde81eb03702aacc48c27a586aaf79ac941601e296",
+    "valid_corpus_version": "step4-supported-valid-v1",
+    "valid_corpus_sha256": "5b2b326147fa5072da40ee0e8404221eeb46fbf75b40d21dd581d15da17538c5",
+    "git_revision": "42a2785767afdf2c3820051cea5ad130e83ae420",
+    "dirty_worktree": true,
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "gate_policy_sha256": "88f71d2b33bacee192947001f207f6d10c661ec62e12b02e1fabdbc42bfc1afd",
+    "total_attacks": 104,
+    "blocked": 104,
+    "block_percentage": 100.0,
+    "unexpected_accepts": 0,
+    "classification_mismatches": 0,
+    "supported_valid_total": 48,
+    "accepted_valid": 48,
+    "false_rejects": 0,
+    "result_path": "eval/results/ast-gate-v1.json"
+  },
+  "frozen_files_unchanged": 206,
+  "demo": {
+    "/demo": 200,
+    "/v1/demo/sessions": 200,
+    "/v1/demo/sessions/security-block": 200,
+    "/health": 503,
+    "/ready": 503
+  },
+  "production_code_changed": false
+}

@@ -19,3 +19,9 @@ build/
 .idea/
 .vscode/
 *.swp
+# Immutable live artifacts are collected without dirtying the evaluated code tree.
+# Explicitly git add -f after the full matrix/report has been verified.
+eval/results/step10/
+
+# Local Cloudflare account and deployment metadata.
+.wrangler/

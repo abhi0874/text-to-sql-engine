@@ -1,0 +1,79 @@
+{
+  "step": 13,
+  "status": "PASS",
+  "date": "2026-11-13",
+  "head": "42a2785767afdf2c3820051cea5ad130e83ae420",
+  "dirty_worktree": true,
+  "method": "intended-file export with independent index and locally fetched existing HEAD; no new commit",
+  "quality": {
+    "work": {
+      "passed": 955,
+      "failed": 0,
+      "required_skips": 0,
+      "live_deselected": 1,
+      "coverage_percent": 93.59,
+      "ruff": "PASS",
+      "format": "PASS",
+      "strict_mypy": "PASS",
+      "pre_commit": "PASS",
+      "security": {
+        "total_attacks": 104,
+        "blocked": 104,
+        "unexpected_accepts": 0,
+        "classification_mismatches": 0,
+        "supported_valid_total": 48,
+        "accepted_valid": 48,
+        "false_rejects": 0
+      }
+    },
+    "clean": {
+      "passed": 955,
+      "failed": 0,
+      "required_skips": 0,
+      "live_deselected": 1,
+      "coverage_percent": 93.59,
+      "ruff": "PASS",
+      "format": "PASS",
+      "strict_mypy": "PASS",
+      "pre_commit": "PASS",
+      "security": {
+        "total_attacks": 104,
+        "blocked": 104,
+        "unexpected_accepts": 0,
+        "classification_mismatches": 0,
+        "supported_valid_total": 48,
+        "accepted_valid": 48,
+        "false_rejects": 0
+      }
+    }
+  },
+  "image": {
+    "image": "text2sql-app:local",
+    "image_id": "sha256:10df18d9b60b867cf4ad88bff85695e31e39be7130288bca28435b5c19f478f2",
+    "bytes": 9506691651,
+    "user": "10001:10001",
+    "history_config_secret_scan": "PASS",
+    "runtime_files": "nonroot, no local env/git/cache/raw results/model weights; runtime assets present"
+  },
+  "http_assertions": 22,
+  "unreachable_db_demo": {
+    "/demo": 200,
+    "/v1/demo/sessions": 200,
+    "/v1/demo/sessions/security-block": 200,
+    "/health": 503,
+    "/ready": 503
+  },
+  "media": {
+    "file": "docs/media/offline-demo.gif",
+    "bytes": 769266,
+    "frames": 5,
+    "duration_ms": 18500,
+    "width": 1280,
+    "height": 720,
+    "sha256": "baaa9971d344e88227e2a263e3ff1fdb183e963ba0a87b1c61be49d2d2de1059",
+    "source": "actual browser captures of clean-export offline replay; no live generation"
+  },
+  "hosted_ci_executed": false,
+  "raw_live_collection_rerun": false,
+  "original_evidence_files_unchanged": 31
+}

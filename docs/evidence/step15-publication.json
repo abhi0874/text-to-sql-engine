@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "reason": null,
+  "public_url": "https://text-to-sql-demo.pages.dev/",
+  "project_created": true,
+  "preferred_project": "text-to-sql-demo",
+  "method": "Cloudflare Pages Direct Upload / Wrangler 4.162.0",
+  "account_free_plan_verified": true,
+  "public_verification_performed": true,
+  "paid_services_provisioned": false,
+  "backend_deployed": false,
+  "live_inference_calls": 0,
+  "playback_backend_requests": 0,
+  "recording_bundle_sha256": "96c793edf80d7928dee7cfd21385583efc20d4a88ba05fa2cb6ac628c198c956",
+  "quality": {
+    "passed": 1029,
+    "failed": 0,
+    "skipped": 0,
+    "live_deselected": 1,
+    "coverage": 93.81463802704853,
+    "ruff": true,
+    "format": true,
+    "strict_mypy": true,
+    "pre_commit": true,
+    "attacks_blocked": 104,
+    "supported_valid_accepted": 48,
+    "node_tests_passed": 2
+  },
+  "static": {
+    "served_files": [
+      "_headers",
+      "app.js",
+      "config.js",
+      "index.html",
+      "live.js",
+      "recordings.js",
+      "style.css"
+    ],
+    "file_count": 7,
+    "bytes": 34648,
+    "default_live_unconfigured": true,
+    "known_credentials_absent": true,
+    "mime_and_content_verified": true,
+    "public_deployment": true
+  },
+  "public_asset_sha256": {
+    "_headers": "d5e9aef19435668fbc85aeb7add079282bcc8538c132b9b94dbea5000f693af8",
+    "app.js": "9da9c2c52d449c83b498fb71d6af69379fc7583e0067e15e2aea984a6cafd680",
+    "config.js": "9b4cd025f77d8aa770e7dfc8869ba6a80f9390af1f11ef649b993d1a5cf93648",
+    "index.html": "96e6dc0b0ea5c0582c158d18c603dec0e5995599b93d807339464b64c01efd94",
+    "live.js": "e6af77119b290dbc3bfe059a64e5ac86db04806619ca1cf724636ebfa11f76e4",
+    "recordings.js": "95a72bc760fb790b34220b8529821cfa8f5d64eb3ad69728c4f810ca405e25bd",
+    "style.css": "2abc2705a9fe46040de0922363e277848488f557899569440658cf6d154e342f"
+  },
+  "deployment_id": "4c3b283e-0e79-4abf-896a-1de14bd22e63",
+  "deployment_url": "https://4c3b283e.text-to-sql-demo.pages.dev/",
+  "public_http": [
+    {
+      "path": "/",
+      "http_status": 200,
+      "local_bytes_match": true,
+      "sha256": "96e6dc0b0ea5c0582c158d18c603dec0e5995599b93d807339464b64c01efd94",
+      "security_headers_verified": true
+    },
+    {
+      "path": "/app.js",
+      "http_status": 200,
+      "local_bytes_match": true,
+      "sha256": "9da9c2c52d449c83b498fb71d6af69379fc7583e0067e15e2aea984a6cafd680",
+      "security_headers_verified": true
+    },
+    {
+      "path": "/style.css",
+      "http_status": 200,
+      "local_bytes_match": true,
+      "sha256": "2abc2705a9fe46040de0922363e277848488f557899569440658cf6d154e342f",
+      "security_headers_verified": true
+    },
+    {
+      "path": "/recordings.js",
+      "http_status": 200,
+      "local_bytes_match": true,
+      "sha256": "95a72bc760fb790b34220b8529821cfa8f5d64eb3ad69728c4f810ca405e25bd",
+      "security_headers_verified": true
+    },
+    {
+      "path": "/config.js",
+      "http_status": 200,
+      "local_bytes_match": true,
+      "sha256": "9b4cd025f77d8aa770e7dfc8869ba6a80f9390af1f11ef649b993d1a5cf93648",
+      "security_headers_verified": true
+    },
+    {
+      "path": "/live.js",
+      "http_status": 200,
+      "local_bytes_match": true,
+      "sha256": "e6af77119b290dbc3bfe059a64e5ac86db04806619ca1cf724636ebfa11f76e4",
+      "security_headers_verified": true
+    }
+  ],
+  "browser": {
+    "three_recordings": true,
+    "sql_and_results": true,
+    "security_rejection": true,
+    "metrics": true,
+    "live_disabled": true,
+    "console_errors": 0,
+    "console_warnings": 0,
+    "remote_scripts_loaded": false,
+    "mobile_width": 390,
+    "mobile_height": 844,
+    "mobile_document_overflow": false
+  },
+  "verification_notes": [
+    "Current Free/$0 plan observed in authorized account dashboard",
+    "System curl verified public TLS, 200 responses, bytes and security headers; Python HTTPS path had local trust/filtering failures",
+    "Initial Wrangler creation delegated to Workers and failed without provisioning; --force kept creation on Pages"
+  ]
+}

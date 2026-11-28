@@ -1,0 +1,25 @@
+# Only explicitly required build inputs enter the context.
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!src/**
+!policies/
+!policies/**
+!recordings/
+!recordings/**
+!web/
+!web/**
+!docker/
+!docker/container.py
+**/__pycache__/**
+**/*.pyc
+**/.DS_Store
+!deploy/
+!deploy/online/
+!deploy/online/Dockerfile
+!deploy/online/pyproject.toml
+!deploy/online/uv.lock
+!deploy/online/start.py

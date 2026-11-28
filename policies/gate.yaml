@@ -1,0 +1,33 @@
+# Exact lowercase names or a single trailing * for a function-name prefix.
+# Function checks also require a reviewed built-in; this list can tighten that rule.
+allowed_schemas: [business]
+max_limit: 100
+max_joins: 8
+max_query_depth: 8
+blocked_functions:
+  - pg_sleep*
+  - pg_read_*
+  - pg_ls_*
+  - pg_stat_file
+  - set_config
+  - dblink
+  - dblink_*
+  - lo_*
+  - pg_cancel_backend
+  - pg_terminate_backend
+  - pg_advisory_*
+  - nextval
+  - setval
+  - pg_reload_conf
+  - pg_rotate_logfile
+  - pg_log_*
+  - pg_promote
+  - pg_wal_*
+  - pg_backup_*
+  - pg_create_*
+  - pg_drop_*
+  - pg_replication_*
+  - pg_export_snapshot
+  - query_to_xml*
+  - database_to_xml*
+  - schema_to_xml*

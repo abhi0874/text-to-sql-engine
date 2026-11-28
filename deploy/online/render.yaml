@@ -1,0 +1,25 @@
+# Review-only deployment recipe. Do not apply without separate public-deploy approval.
+services:
+  - type: web
+    name: text2sql-online
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/online/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /health
+    envVars:
+      - key: PGSSLROOTCERT
+        value: "/app/.venv/lib/python3.12/site-packages/certifi/cacert.pem"
+      - key: ONLINE_LIVE_ENABLED
+        value: "false"
+      - key: ONLINE_FREE_TIER_VERIFIED
+        value: "false"
+      - key: ONLINE_AUDIENCE_VERIFIED
+        value: "false"
+      - key: ONLINE_PLATFORMS_VERIFIED
+        value: "false"
+      - key: GEMINI_MAX_REQUESTS
+        value: "5"
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "30"

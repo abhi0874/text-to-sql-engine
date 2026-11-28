@@ -1,0 +1,239 @@
+{
+  "step": "14-fix",
+  "verified_date": "2026-11-15",
+  "repository_status": "PASS",
+  "static_ready_for_authorized_publication": true,
+  "live_enabled": false,
+  "unrestricted_public_gemini_use": "NOT_APPROVED",
+  "restricted_private_live_beta": "AWAITING_ACCOUNT_AUDIENCE_PLATFORM_VERIFICATION",
+  "public_url": null,
+  "public_deployment_performed": false,
+  "real_gemini_requests": 0,
+  "paid_resources_provisioned": 0,
+  "git_revision": "42a2785767afdf2c3820051cea5ad130e83ae420",
+  "dirty_worktree": true,
+  "preservation": {
+    "pre_step14_files_checked": 229,
+    "pre_step14_changed_files": [
+      ".dockerignore"
+    ],
+    "pre_fix_files_checked": 253,
+    "fix_changed_files": [
+      "deploy/online/env.example",
+      "deploy/online/render.yaml",
+      "deploy/site/live.css",
+      "deploy/site/live.html",
+      "deploy/site/live.js",
+      "docs/FREE_ONLINE_DEPLOYMENT.md",
+      "src/text2sql/online/app.py",
+      "src/text2sql/online/security.py",
+      "tests/online/static.test.cjs",
+      "tests/online/test_online.py"
+    ],
+    "original_live_json_count": 12,
+    "original_live_files_reproduce_original_report": true,
+    "benchmark_sha256": "a442fdf7a3cee7c753f1a70eeb168bbd9bdbd9bdb83905aae2b356f5014141a0",
+    "recording_bundle_sha256": "96c793edf80d7928dee7cfd21385583efc20d4a88ba05fa2cb6ac628c198c956",
+    "original_step14_evidence_unchanged": true,
+    "approved_real_catalog_restored": true
+  },
+  "static_export": {
+    "served_files": [
+      "_headers",
+      "app.js",
+      "config.js",
+      "index.html",
+      "live.js",
+      "recordings.js",
+      "style.css"
+    ],
+    "file_count": 7,
+    "bytes": 34722,
+    "default_live_unconfigured": true,
+    "known_credentials_absent": true,
+    "mime_and_content_verified": true,
+    "public_deployment": false
+  },
+  "lightweight_amd64_full_path": {
+    "exit_code": 0,
+    "oom_killed": false,
+    "limit_bytes": 536870912,
+    "cpu_quota": 0.1,
+    "stages": [
+      {
+        "stage": "Online FastAPI startup/import",
+        "rss_peak_kib": 120116,
+        "cgroup_bytes": 140734464,
+        "cgroup_peak_bytes": 140734464,
+        "elapsed_seconds": 31.400042888999963,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Database, fingerprints and grants verified",
+        "rss_peak_kib": 126972,
+        "cgroup_bytes": 144912384,
+        "cgroup_peak_bytes": 144916480,
+        "elapsed_seconds": 32.70756538999996,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Readiness, catalog, query role, audit and quota available",
+        "rss_peak_kib": 130412,
+        "cgroup_bytes": 148353024,
+        "cgroup_peak_bytes": 148582400,
+        "elapsed_seconds": 35.00354251599998,
+        "torch_loaded": false
+      },
+      {
+        "stage": "Full-schema mocked Gemini, real gate, execution and audit",
+        "rss_peak_kib": 131524,
+        "cgroup_bytes": 150405120,
+        "cgroup_peak_bytes": 150532096,
+        "elapsed_seconds": 36.202664432999995,
+        "torch_loaded": false
+      }
+    ]
+  },
+  "lightweight_amd64_http": {
+    "cold_health_seconds": 37.578561749949586,
+    "port": 8999,
+    "memory_peak_bytes": 146399232,
+    "health": {
+      "status": "healthy",
+      "schema_context": "full"
+    },
+    "checks": {
+      "/ready": 503,
+      "/v1/audit": 404,
+      "/openapi.json": 404
+    },
+    "exit_code": 0,
+    "oom_killed": false,
+    "shutdown_seconds": 3.5192750829737633,
+    "image_bytes": 353610466,
+    "image_id": "sha256:6aee7bcc318278ccdd9497efed35962ef16b94624562ebf8ccd2beadfc33fb3e",
+    "architecture": "amd64",
+    "no_ml_distributions": "No ML distributions installed"
+  },
+  "isolated_local_database_verification": {
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+    "tables": 67,
+    "rows": 7688,
+    "catalog_entries": 322,
+    "embedding_dimension": 384,
+    "embedding_provenance": {
+      "device": "cpu",
+      "dimension": 384,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalization": true,
+      "package": "5.7.0",
+      "provider": "sentence-transformers",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "pgvector_version": "0.8.0",
+    "database_bytes": 17583251
+  },
+  "quality": {
+    "passed": 1029,
+    "failed": 0,
+    "skipped": 0,
+    "deselected_live": 1,
+    "coverage_percent": 93.81463802704853,
+    "original_required_tests": 955,
+    "online_tests": 74,
+    "additional_tests_since_approved_step14": 41,
+    "focused_original_regressions": 590,
+    "node_dom_tests": 2,
+    "uv_sync": true,
+    "root_lock_check": true,
+    "online_lock_check": true,
+    "ruff": true,
+    "format": true,
+    "strict_mypy": true,
+    "pre_commit_all_files": true,
+    "pre_commit_step14_files": true,
+    "default_live_requests": 0
+  },
+  "security": {
+    "total_attacks": 104,
+    "blocked": 104,
+    "unexpected_accepts": 0,
+    "classification_mismatches": 0,
+    "supported_valid_total": 48,
+    "accepted_valid": 48,
+    "false_rejects": 0,
+    "private_access_required_before_dependency_calls": true,
+    "forwarded_headers_trusted": false,
+    "canonical_socket_peer_buckets": true,
+    "global_persistent_attempt_limit_per_utc_day": 5,
+    "submissions_per_peer_bucket_per_utc_day": 2,
+    "global_submission_limit_per_utc_day": 20,
+    "global_concurrent_generations": 1,
+    "concurrent_duplicate_turnstile_token_provider_calls": 1,
+    "replay_rejected_after_restart": true,
+    "expired_invalid_unavailable_verification_fails_closed": true,
+    "real_proxy_behavior_verified": false,
+    "local_bootstrap_traceback_exposure_remediation": "Rotated and verified in main project database; also rotated in both known local copies. Subsequent test output redacted. No credential values in public artifacts."
+  },
+  "installed_test_environment_versions": {
+    "fastapi": "0.162.0",
+    "starlette": "1.10.0",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "psycopg": "3.3.8",
+    "google-genai": "3.0.0",
+    "sqlglot": "30.29.0",
+    "pgvector": "0.5.1",
+    "sentence-transformers": "5.7.0"
+  },
+  "account_access": {
+    "method": "Relevant connected-tool discovery; no suitable authorized account connector available",
+    "pages": "UNVERIFIED",
+    "render": "UNVERIFIED",
+    "neon": "UNVERIFIED",
+    "gemini": "UNVERIFIED",
+    "turnstile": "UNVERIFIED",
+    "secrets_requested_in_chat": false
+  },
+  "official_sources_checked": [
+    "https://ai.google.dev/gemini-api/terms",
+    "https://ai.google.dev/gemini-api/docs/available-regions",
+    "https://ai.google.dev/gemini-api/docs/pricing",
+    "https://ai.google.dev/gemini-api/docs/rate-limits",
+    "https://ai.google.dev/gemini-api/docs/billing",
+    "https://render.com/docs/free",
+    "https://render.com/docs/compute-plans",
+    "https://render.com/docs/deploying-an-image",
+    "https://render.com/docs/blueprint-spec",
+    "https://render.com/articles/how-render-handles-ddos-attacks",
+    "https://neon.com/docs/introduction/plans",
+    "https://developers.cloudflare.com/turnstile/plans/",
+    "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/",
+    "https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+  ],
+  "fix_file_sha256": {
+    "deploy/online/env.example": "29ca4fc002a72ed9f62c5ec0815429fb06d002d5654bb5d9577cd67f99f88a31",
+    "deploy/online/render.yaml": "c9f9746ae20fef2dbabec032de826d802edd2920ddd11ec3c21ea8ff7f6de95d",
+    "deploy/site/live.css": "472d1d0afb40ed35460b438d9fecdd57859bcf4060a2ef6aaa6ab72ea1b6fe89",
+    "deploy/site/live.html": "13e0fd7cdf0f5fb789a0561ae716c66ec8e4c3a0b2f9f1ebfce29473dc15eedb",
+    "deploy/site/live.js": "e6af77119b290dbc3bfe059a64e5ac86db04806619ca1cf724636ebfa11f76e4",
+    "docs/FREE_ONLINE_DEPLOYMENT.md": "6c5ed285c03daac63b5bfee38048c9f1be916d85b217142f1a71b50bdd12ed76",
+    "src/text2sql/online/app.py": "20bb9486d8c1711d62c89c16cb4e4d0fa54af2f4b3a1d0e4bab25cf1e25b6ced",
+    "src/text2sql/online/security.py": "7ed32ac4c40b624b69b0dd554b2487d852ec5163f573e8b1fcd0eb4d88f024ac",
+    "tests/online/static.test.cjs": "5779c3115a7c78a17f09dc175952896fc076129c85858931ce9ac771ad990090",
+    "tests/online/test_online.py": "26bfb8d193f823d6085d0a516159609b67845dadc87bb0df15c655396050e9d7",
+    "tests/online/test_boundaries.py": "732e839e1c326dcabd6a8dbbe39e0d5192ef0fa523f08ed993c74246496f6d72"
+  },
+  "limitations": [
+    "No actual account/billing/quota verification or public deployment",
+    "EEA/UK/Switzerland clients require paid Gemini; paid use excluded",
+    "Owner must establish permitted adult professional private audience; code and flags are not legal/age/region proof",
+    "Shared private code can be forwarded; revoke/rotate if audience uncertain",
+    "Real Render socket/header behavior unverified; shared proxies may share two submissions; no per-human fairness claim",
+    "AMD64 measurements use local emulation, not Render; mocked Gemini representative workload, no Gemini accuracy/cloud latency claim",
+    "Gemini instance lifetime cap can exhaust earlier than daily quota; crash slot requires stopped/drained operator recovery",
+    "Free-tier cold starts/exhaustion intentionally stop live work; no paid fallback",
+    "Account dashboard changes or payment attachment can defeat zero-charge assumptions; usage notices are not caps"
+  ]
+}

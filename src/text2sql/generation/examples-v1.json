@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Active customers",
+    "sql": "SELECT id, name FROM business.customers WHERE status='active'"
+  },
+  {
+    "question": "Invoice totals",
+    "sql": "SELECT sum(amount) AS total FROM business.invoices"
+  },
+  {
+    "question": "Customer order IDs",
+    "sql": "SELECT c.name, o.id FROM business.customers c JOIN business.orders o ON c.id=o.customer_id"
+  },
+  {
+    "question": "Order counts by status",
+    "sql": "SELECT status, count(*) AS n FROM business.orders GROUP BY status"
+  },
+  {
+    "question": "Customers with orders",
+    "sql": "WITH x AS (SELECT customer_id FROM business.orders) SELECT DISTINCT customer_id FROM x"
+  },
+  {
+    "question": "Invoice ranks",
+    "sql": "SELECT id, rank() OVER (ORDER BY amount DESC) AS position FROM business.invoices"
+  }
+]

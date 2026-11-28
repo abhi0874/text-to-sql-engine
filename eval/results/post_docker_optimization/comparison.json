@@ -1,0 +1,476 @@
+{
+  "observations": 120,
+  "ablations": {
+    "full-no-retry": {
+      "original": {
+        "correct": 20,
+        "accuracy_percent": 100,
+        "failure_categories": {},
+        "provider_failures": 0,
+        "latency_seconds": {
+          "total_p50": 17.70328394599983,
+          "total_p95": 29.603836414950234,
+          "generation_p50": 17.68281284149998,
+          "context_p50": 0.002884416499910003,
+          "validation_execution_p50": 0.014142645500214712
+        },
+        "retrieval_misses": [],
+        "retry_counts": {},
+        "reported_prompt_tokens": 109014,
+        "reported_completion_tokens": 8798,
+        "token_reporting_attempts": 20,
+        "generation_attempts": 20,
+        "gate_rejections": []
+      },
+      "optimized": {
+        "correct": 20,
+        "accuracy_percent": 100,
+        "failure_categories": {},
+        "provider_failures": 0,
+        "latency_seconds": {
+          "total_p50": 17.404781133000014,
+          "total_p95": 32.23779679735063,
+          "generation_p50": 17.381374757499998,
+          "context_p50": 0.0027567914999053755,
+          "validation_execution_p50": 0.01689268800024024
+        },
+        "retrieval_misses": [],
+        "retry_counts": {},
+        "reported_prompt_tokens": 109014,
+        "reported_completion_tokens": 9296,
+        "token_reporting_attempts": 20,
+        "generation_attempts": 20,
+        "gate_rejections": []
+      },
+      "paired_categories": {
+        "correct_original_correct_optimized": 20
+      },
+      "accuracy_difference_pp": 0,
+      "correctness_disagreements": 0
+    },
+    "pruned-no-retry": {
+      "original": {
+        "correct": 10,
+        "accuracy_percent": 50,
+        "failure_categories": {
+          "result_mismatch": 10
+        },
+        "provider_failures": 0,
+        "latency_seconds": {
+          "total_p50": 13.882849131,
+          "total_p95": 46.18365521289999,
+          "generation_p50": 13.825323089000051,
+          "context_p50": 0.04509977049991676,
+          "validation_execution_p50": 0.012475729000016145
+        },
+        "retrieval_misses": [
+          "enterprise-007",
+          "enterprise-008",
+          "enterprise-011",
+          "enterprise-013",
+          "enterprise-059",
+          "enterprise-075",
+          "enterprise-091",
+          "enterprise-097",
+          "enterprise-098",
+          "enterprise-099"
+        ],
+        "retry_counts": {},
+        "reported_prompt_tokens": 13562,
+        "reported_completion_tokens": 14246,
+        "token_reporting_attempts": 20,
+        "generation_attempts": 20,
+        "gate_rejections": []
+      },
+      "optimized": {
+        "correct": 8,
+        "accuracy_percent": 40,
+        "failure_categories": {
+          "result_mismatch": 9,
+          "infrastructure": 3
+        },
+        "provider_failures": 3,
+        "latency_seconds": {
+          "total_p50": 14.793470882500003,
+          "total_p95": 60.11258132585002,
+          "generation_p50": 14.736860777999993,
+          "context_p50": 0.04421831199999815,
+          "validation_execution_p50": 0.011318687499993985
+        },
+        "retrieval_misses": [
+          "enterprise-007",
+          "enterprise-008",
+          "enterprise-011",
+          "enterprise-013",
+          "enterprise-059",
+          "enterprise-075",
+          "enterprise-091",
+          "enterprise-097",
+          "enterprise-098",
+          "enterprise-099"
+        ],
+        "retry_counts": {},
+        "reported_prompt_tokens": 11623,
+        "reported_completion_tokens": 11135,
+        "token_reporting_attempts": 17,
+        "generation_attempts": 20,
+        "gate_rejections": []
+      },
+      "paired_categories": {
+        "wrong_original_wrong_optimized": 10,
+        "correct_original_correct_optimized": 8,
+        "correct_original_wrong_optimized": 2
+      },
+      "accuracy_difference_pp": -10,
+      "correctness_disagreements": 2
+    },
+    "pruned-retry": {
+      "original": {
+        "correct": 10,
+        "accuracy_percent": 50,
+        "failure_categories": {
+          "result_mismatch": 8,
+          "internal": 1,
+          "infrastructure": 1
+        },
+        "provider_failures": 1,
+        "latency_seconds": {
+          "total_p50": 13.052553673000034,
+          "total_p95": 41.83549363494995,
+          "generation_p50": 12.997438568000007,
+          "context_p50": 0.04456270800005768,
+          "validation_execution_p50": 0.011959646000036628
+        },
+        "retrieval_misses": [
+          "enterprise-007",
+          "enterprise-008",
+          "enterprise-011",
+          "enterprise-013",
+          "enterprise-059",
+          "enterprise-075",
+          "enterprise-091",
+          "enterprise-097",
+          "enterprise-098",
+          "enterprise-099"
+        ],
+        "retry_counts": {},
+        "reported_prompt_tokens": 12901,
+        "reported_completion_tokens": 12356,
+        "token_reporting_attempts": 19,
+        "generation_attempts": 20,
+        "gate_rejections": []
+      },
+      "optimized": {
+        "correct": 10,
+        "accuracy_percent": 50,
+        "failure_categories": {
+          "result_mismatch": 8,
+          "infrastructure": 2
+        },
+        "provider_failures": 2,
+        "latency_seconds": {
+          "total_p50": 20.38563938499999,
+          "total_p95": 60.051096388100156,
+          "generation_p50": 20.324246780000067,
+          "context_p50": 0.04527074999998604,
+          "validation_execution_p50": 0.012129313000059483
+        },
+        "retrieval_misses": [
+          "enterprise-007",
+          "enterprise-008",
+          "enterprise-011",
+          "enterprise-013",
+          "enterprise-059",
+          "enterprise-075",
+          "enterprise-091",
+          "enterprise-097",
+          "enterprise-098",
+          "enterprise-099"
+        ],
+        "retry_counts": {},
+        "reported_prompt_tokens": 12162,
+        "reported_completion_tokens": 12051,
+        "token_reporting_attempts": 18,
+        "generation_attempts": 20,
+        "gate_rejections": []
+      },
+      "paired_categories": {
+        "wrong_original_wrong_optimized": 10,
+        "correct_original_correct_optimized": 10
+      },
+      "accuracy_difference_pp": 0,
+      "correctness_disagreements": 0
+    }
+  },
+  "paired_differences": [
+    {
+      "ablation": "full-no-retry",
+      "id": "enterprise-011",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT id, status, ROW_NUMBER() OVER (PARTITION BY status ORDER BY id) AS position FROM \"business\".customers ORDER BY id LIMIT 10",
+      "optimized_sql": "SELECT id, status, ROW_NUMBER() OVER (PARTITION BY status ORDER BY id) AS position FROM (SELECT id, status FROM \"business\".customers ORDER BY id LIMIT 10) AS first_ten ORDER BY id LIMIT 100"
+    },
+    {
+      "ablation": "full-no-retry",
+      "id": "enterprise-017",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT COUNT(*) AS cancelled_orders FROM \"business\".\"orders\" WHERE status = 'cancelled' AND \"event_date\" >= '2024-01-01' AND \"event_date\" < '2024-07-01' LIMIT 100",
+      "optimized_sql": "SELECT COUNT(*) AS cancelled_orders FROM \"business\".orders WHERE status = 'cancelled' AND event_date >= '2024-01-01' AND event_date < '2024-07-01' LIMIT 100"
+    },
+    {
+      "ablation": "full-no-retry",
+      "id": "enterprise-027",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT COUNT(DISTINCT o.id) AS order_count FROM \"business\".orders AS o JOIN \"business\".shipments AS s ON o.id = s.order_id WHERE s.event_date >= '2024-10-01' AND s.event_date <= '2024-12-31' LIMIT 100",
+      "optimized_sql": "SELECT COUNT(DISTINCT o.id) AS order_count FROM \"business\".\"orders\" AS o JOIN \"business\".\"shipments\" AS s ON o.id = s.order_id WHERE s.event_date >= '2024-10-01' AND s.event_date < '2025-01-01' LIMIT 100"
+    },
+    {
+      "ablation": "full-no-retry",
+      "id": "enterprise-059",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT e.name AS employee_name, jt.name AS job_title_name, d.name AS department_name FROM \"business\".employees AS e JOIN \"business\".job_titles AS jt ON e.job_title_id = jt.id JOIN \"business\".departments AS d ON jt.department_id = d.id ORDER BY e.id LIMIT 10",
+      "optimized_sql": "SELECT e.name AS employee_name, jt.name AS job_title_name, d.name AS department_name FROM \"business\".\"employees\" AS e JOIN \"business\".\"job_titles\" AS jt ON e.job_title_id = jt.id JOIN \"business\".\"departments\" AS d ON jt.department_id = d.id ORDER BY e.id LIMIT 10"
+    },
+    {
+      "ablation": "full-no-retry",
+      "id": "enterprise-081",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT COUNT(*) AS urgent_open_tickets FROM \"business\".tickets WHERE priority = 'urgent' AND status = 'open' LIMIT 100",
+      "optimized_sql": "SELECT COUNT(*) AS urgent_open_tickets FROM \"business\".\"tickets\" WHERE priority = 'urgent' AND status = 'open' LIMIT 100"
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-007",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT 1 WHERE FALSE LIMIT 100",
+      "optimized_sql": "SELECT name AS account_status, COUNT(*) FILTER(WHERE id <= 30) AS count_owner_id_at_most_30, COUNT(*) FILTER(WHERE id > 30) AS count_owner_id_above_30 FROM \"business\".ledger_accounts GROUP BY name LIMIT 100"
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-008",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT b.supplier_id AS owner_id, COUNT(*) AS account_count FROM \"business\".\"brands\" AS b GROUP BY b.supplier_id HAVING COUNT(*) >= 2 ORDER BY account_count DESC, b.supplier_id ASC LIMIT 10",
+      "optimized_sql": "SELECT er.employee_id AS owner_id, COUNT(DISTINCT ei.account_id) AS account_count FROM \"business\".\"expense_reports\" AS er JOIN \"business\".\"expense_items\" AS ei ON er.id = ei.report_id GROUP BY er.employee_id HAVING COUNT(DISTINCT ei.account_id) >= 2 ORDER BY account_count DESC, er.employee_id ASC LIMIT 10"
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-013",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT ca.name AS address_name, c.name AS country_name, t.name AS region_name FROM \"business\".customer_addresses AS ca JOIN \"business\".countries AS c ON ca.country_id = c.id JOIN \"business\".customers AS cust ON ca.customer_id = cust.id JOIN \"business\".territories AS t ON cust.territory_id = t.id ORDER BY ca.id LIMIT 10",
+      "optimized_sql": "SELECT ca.name AS address_name, co.name AS country_name, t.name AS region_name FROM \"business\".customer_addresses AS ca JOIN \"business\".countries AS co ON ca.country_id = co.id JOIN \"business\".customers AS cust ON ca.customer_id = cust.id JOIN \"business\".territories AS t ON cust.territory_id = t.id ORDER BY ca.id LIMIT 10"
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-059",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT e.name AS employee_name, jt.name AS job_title_name FROM \"business\".employees AS e JOIN \"business\".job_titles AS jt ON e.job_title_id = jt.id ORDER BY e.id LIMIT 10",
+      "optimized_sql": "SELECT e.name AS employee_name, jt.name AS job_title_name, jt.department_id AS department_id FROM \"business\".employees AS e JOIN \"business\".job_titles AS jt ON e.job_title_id = jt.id ORDER BY e.id LIMIT 10"
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-065",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT SUM(amount) AS total_unpaid FROM \"business\".invoices WHERE status = 'unpaid' LIMIT 100",
+      "optimized_sql": "SELECT SUM(amount) AS total FROM \"business\".invoices WHERE status = 'unpaid' LIMIT 100"
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-075",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT i.id, i.amount FROM \"business\".\"invoices\" AS i ORDER BY i.id LIMIT 10",
+      "optimized_sql": "SELECT i.id, i.amount FROM \"business\".invoices AS i ORDER BY i.id LIMIT 10"
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-097",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "infrastructure",
+      "original_sql": "SELECT i.terms_id AS segment_id, SUM(i.amount - COALESCE(p.total_paid, 0)) AS total_unpaid_amount, COUNT(DISTINCT i.order_id) AS contributing_customer_count FROM \"business\".invoices AS i LEFT JOIN (SELECT invoice_id, SUM(amount) AS total_paid FROM \"business\".payments GROUP BY invoice_id) AS p ON p.invoice_id = i.id GROUP BY i.terms_id ORDER BY total_unpaid_amount DESC, i.terms_id ASC LIMIT 10",
+      "optimized_sql": null
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-098",
+      "original_correct": true,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": "infrastructure",
+      "original_sql": "SELECT p.category_id, SUM(oi.quantity) AS quantity FROM \"business\".order_items AS oi JOIN \"business\".products AS p ON oi.product_id = p.id GROUP BY p.category_id ORDER BY quantity DESC, p.category_id ASC LIMIT 10",
+      "optimized_sql": null
+    },
+    {
+      "ablation": "pruned-no-retry",
+      "id": "enterprise-099",
+      "original_correct": true,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": "infrastructure",
+      "original_sql": "SELECT assignee_id AS job_title_id, COUNT(*) AS ticket_count FROM \"business\".tickets GROUP BY assignee_id ORDER BY ticket_count DESC, assignee_id ASC LIMIT 10",
+      "optimized_sql": null
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-007",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT CASE WHEN id <= 30 THEN 'owner_id_at_most_30' ELSE 'owner_id_above_30' END AS account_status, COUNT(*) AS n FROM \"business\".ledger_accounts GROUP BY CASE WHEN id <= 30 THEN 'owner_id_at_most_30' ELSE 'owner_id_above_30' END LIMIT 100",
+      "optimized_sql": "SELECT 1 AS unavailable WHERE FALSE LIMIT 100"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-008",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT supplier_id AS owner_id, COUNT(*) AS account_count FROM \"business\".brands GROUP BY supplier_id HAVING COUNT(*) >= 2 ORDER BY account_count DESC, supplier_id ASC LIMIT 10",
+      "optimized_sql": "SELECT er.employee_id AS owner_id, COUNT(DISTINCT ei.account_id) AS account_count FROM \"business\".\"expense_items\" AS ei JOIN \"business\".\"expense_reports\" AS er ON ei.report_id = er.id GROUP BY er.employee_id HAVING COUNT(DISTINCT ei.account_id) >= 2 ORDER BY account_count DESC, er.employee_id ASC LIMIT 10"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-011",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "infrastructure",
+      "original_sql": "SELECT status, ROW_NUMBER() OVER (PARTITION BY status ORDER BY id) AS position FROM \"business\".orders ORDER BY id LIMIT 10",
+      "optimized_sql": null
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-017",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT COUNT(*) AS cancelled_orders FROM \"business\".\"orders\" WHERE status = 'cancelled' AND \"event_date\" >= '2024-01-01' AND \"event_date\" < '2024-07-01' LIMIT 100",
+      "optimized_sql": "SELECT COUNT(*) AS cancelled_order_count FROM \"business\".\"orders\" WHERE status = 'cancelled' AND event_date >= '2024-01-01' AND event_date < '2024-07-01' LIMIT 100"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-027",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT COUNT(DISTINCT o.id) AS order_count FROM \"business\".\"orders\" AS o JOIN \"business\".\"shipments\" AS s ON o.id = s.order_id WHERE s.event_date >= '2024-10-01' AND s.event_date < '2025-01-01' LIMIT 100",
+      "optimized_sql": "SELECT COUNT(DISTINCT o.id) AS order_count FROM \"business\".orders AS o JOIN \"business\".shipments AS s ON o.id = s.order_id WHERE s.event_date >= '2024-10-01' AND s.event_date <= '2024-12-31' LIMIT 100"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-043",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "internal",
+      "optimized_failure": "result_mismatch",
+      "original_sql": null,
+      "optimized_sql": "SELECT p.id AS product_name, sm.quantity AS moved_quantity FROM \"business\".stock_movements AS sm JOIN \"business\".inventory AS i ON sm.inventory_id = i.id JOIN \"business\".products AS p ON i.product_id = p.id ORDER BY sm.id LIMIT 10"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-059",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT e.name AS employee_name, jt.name AS job_title_name, jt.department_id AS department_id FROM \"business\".employees AS e JOIN \"business\".job_titles AS jt ON e.job_title_id = jt.id ORDER BY e.id LIMIT 10",
+      "optimized_sql": "SELECT e.name AS employee_name, jt.name AS job_title_name FROM \"business\".employees AS e JOIN \"business\".job_titles AS jt ON e.job_title_id = jt.id ORDER BY e.id LIMIT 10"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-075",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT i.id, i.amount FROM \"business\".invoices AS i ORDER BY i.id LIMIT 10",
+      "optimized_sql": "SELECT i.id, CAST(NULL AS TEXT) AS customer_name, i.amount FROM \"business\".invoices AS i ORDER BY i.id LIMIT 10"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-081",
+      "original_correct": true,
+      "optimized_correct": true,
+      "sql_equal": false,
+      "original_failure": null,
+      "optimized_failure": null,
+      "original_sql": "SELECT COUNT(*) AS n FROM \"business\".tickets WHERE priority = 'urgent' AND status = 'open' LIMIT 100",
+      "optimized_sql": "SELECT COUNT(*) AS urgent_open_tickets FROM \"business\".tickets WHERE priority = 'urgent' AND status = 'open' LIMIT 100"
+    },
+    {
+      "ablation": "pruned-retry",
+      "id": "enterprise-091",
+      "original_correct": false,
+      "optimized_correct": false,
+      "sql_equal": false,
+      "original_failure": "result_mismatch",
+      "optimized_failure": "result_mismatch",
+      "original_sql": "SELECT c.id AS customer_name, s.plan_id AS service_plan_name, sv.event_date AS visit_date FROM \"business\".service_visits AS sv JOIN \"business\".subscriptions AS s ON sv.subscription_id = s.id JOIN \"business\".customers AS c ON s.customer_id = c.id ORDER BY sv.id LIMIT 10",
+      "optimized_sql": "SELECT c.id AS customer_id, s.plan_id AS plan_id, sv.event_date AS visit_date FROM \"business\".service_visits AS sv JOIN \"business\".subscriptions AS s ON sv.subscription_id = s.id JOIN \"business\".customers AS c ON s.customer_id = c.id ORDER BY sv.id LIMIT 10"
+    }
+  ],
+  "retrieval_differences": [],
+  "prompt_differences": [],
+  "selection_sha256": "71e8428cecfe56d2773a4feed05ee3723cb59fd6f155aea2776b7eb849acb525",
+  "same_correctness_different_sql_text": 19,
+  "same_correctness_different_sql_availability": 3
+}

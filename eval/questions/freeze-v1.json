@@ -1,0 +1,14 @@
+{
+  "version": "step9-freeze-v1",
+  "canonicalization": "UTF-8 JSON, sorted keys, compact separators, ensure_ascii=False; SHA-256",
+  "assets": {
+    "eval/questions/benchmark-v1.json": "a442fdf7a3cee7c753f1a70eeb168bbd9bdbd9bdb83905aae2b356f5014141a0",
+    "eval/questions/expected-v1.json": "dbd1af095d079576aaf7299e94cec1c5d9f78a48abfe90f0a77d651525813853",
+    "eval/questions/review-v1.json": "f51b4760256637fccf2434ed6c32b13d959c93c6591317409cb2b0997dde0991",
+    "eval/questions/supported-valid-v1.json": "5b2b326147fa5072da40ee0e8404221eeb46fbf75b40d21dd581d15da17538c5",
+    "eval/adversarial/natural-language-v1.json": "945958b5e92a6f7fd8a8e31e83559bbdb4b7183419b0293a53968893db5e76a8",
+    "eval/adversarial/sql-attacks-v1.json": "d64b1f138cb242a99f48e3dde81eb03702aacc48c27a586aaf79ac941601e296",
+    "eval/benchmarks/retrieval-v1.json": "e2c11095efe060c65b160dc97d5d48225b1fe80d3000303ce1cfaebe1b90d294",
+    "src/text2sql/generation/examples-v1.json": "b68e1cf1b77fcfe6a023ebe40086b01e8d409761875edb963cbfbd024ab27886"
+  }
+}

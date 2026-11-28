@@ -1,0 +1,16 @@
+{
+  "repeats_per_affected_pair": 1,
+  "reason": "Correctness disagreements or infrastructure outcomes; preserve all first observations.",
+  "plan": {
+    "pruned-no-retry": [
+      "enterprise-097",
+      "enterprise-098",
+      "enterprise-099"
+    ],
+    "pruned-retry": [
+      "enterprise-011",
+      "enterprise-097"
+    ]
+  },
+  "additional_observations": 10
+}

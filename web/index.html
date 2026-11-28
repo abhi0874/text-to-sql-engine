@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A recorded walkthrough of a local Text-to-SQL engine with schema pruning and deterministic AST guardrails."><title>Text-to-SQL / Recorded workbench</title><link rel="stylesheet" href="/demo/assets/style.css"><script src="/demo/assets/app.js" defer></script></head>
+<body>
+<header class="mast"><a class="brand" href="/demo">Text-to-SQL <span>Engine</span></a><span class="mode">OFFLINE RECORDED MODE</span><a href="#evaluation">Measured results</a></header>
+<main>
+<section class="intro"><div><h1>From question to guarded SQL.</h1><p>Inspect real evidence, one pipeline decision at a time.</p></div><p class="intro-note">Recorded examples only.<br>No generation or SQL execution during replay.</p></section>
+<section class="workspace" aria-label="Recorded workbench">
+<aside class="selector"><h2>Choose a recording</h2><p>Three perspectives on the same system.</p><div id="sessions" class="sessions" aria-label="Recorded examples"></div><p id="load-status" role="status" aria-live="polite">Loading the local recording index…</p><button id="reload" type="button" hidden>Reload recordings</button><div class="privacy"><h3>Local by design</h3><p>No Ollama, API key, model download, or internet connection needed.</p><p>No audit history is fetched.</p></div></aside>
+<article class="record" id="record" aria-busy="true">
+<div class="record-head"><span id="context-mode" class="context">Recorded session</span><span id="validation-state" class="state">Waiting for recording</span></div>
+<h2 id="record-title">Inspect the pipeline</h2><p id="question" class="question">Select a curated example to see its question, schema, SQL, validation and result.</p>
+<ol class="pipeline" aria-label="Pipeline stages"><li><span>01</span>Schema selection</li><li><span>02</span>LLM generation</li><li><span>03</span>AST validation</li><li><span>04</span>Safe execution</li><li><span>05</span>Audit</li></ol><p class="caption">Stages describe the original evidence. Replay reads a static recording; it does not execute this pipeline or create an audit entry.</p>
+<div class="schema"><h3>Selected schema</h3><div id="tables" class="table-tags"></div></div>
+<div class="sql-grid"><section><h3>Candidate SQL</h3><pre><code id="candidate">No recording loaded.</code></pre></section><section><h3>Final safe SQL</h3><pre><code id="safe-sql">No recording loaded.</code></pre></section></div>
+<section class="validation"><h3>Validation</h3><p id="validation-detail">The deterministic gate is independent of the model.</p><p id="retry-detail"></p></section>
+<section class="results"><div class="section-title"><h3>Recorded result</h3><span id="row-summary"></span></div><div id="result-table" class="table-scroll" tabindex="0" role="region" aria-label="Recorded result rows"></div><p id="result-empty">No result loaded.</p></section>
+<details><summary>Recording provenance</summary><pre id="provenance"></pre><p id="session-id" class="caption"></p><p id="record-hash" class="caption"></p></details>
+</article>
+</section>
+<section id="evaluation" class="evaluation"><div class="evaluation-heading"><h2>Measured, including the tradeoffs.</h2><p>Custom synthetic benchmark. One local model, three repeats.<br>Not Spider/BIRD. Not a public leaderboard.</p></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Step 10 evaluation metrics"><table><caption>Step 10 / 100 questions, including 64 complex questions / qwen3.8:latest</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Execution accuracy</th><th scope="col">Median latency</th><th scope="col">p95 latency</th></tr></thead><tbody><tr><th scope="row">Full / no retry</th><td>94.67%</td><td>20.02 s</td><td>29.84 s</td></tr><tr><th scope="row">Pruned / no retry</th><td>77.33%</td><td>9.48 s</td><td>37.91 s</td></tr><tr><th scope="row">Pruned / retry</th><td>77.00%</td><td>9.44 s</td><td>38.14 s</td></tr></tbody></table></div>
+<div class="tradeoffs"><section><h3>Pruning effect</h3><p class="effect">-17.33 pp</p><p>Smaller context and lower median latency came with substantially lower accuracy and worse p95 latency.</p></section><section><h3>Retry uplift</h3><p class="effect">-0.33 pp</p><p>Bounded correction preserves validation, but measured no accuracy improvement. Zero successful corrections in Step 10.</p></section><section><h3>Deterministic enforcement</h3><p class="safety">96/96 <span>adversarial safe outcomes</span></p><p>6/6 unsafe candidates blocked.<br>0 unsafe SQL executed.<br>104/104 SQL attacks blocked; 0 unexpected accepts.<br>48/48 supported-valid queries accepted; 0 false rejects.</p></section></div>
+<p class="caption">Curated successes illustrate behavior, not average performance or pruning superiority. Safety results describe tested inputs under this gate policy, not a guarantee against unknown vulnerabilities. Three repeats do not establish statistical significance.</p>
+</section>
+<noscript><p class="notice">JavaScript is needed to select recordings. The measured evaluation summary remains available above. Replay is also available through the read-only /v1/demo/sessions API.</p></noscript>
+</main><footer><span>Text-to-SQL Engine / Local recorded workbench</span><span id="bundle-hash">Recording bundle identity loads with the index.</span></footer>
+</body></html>

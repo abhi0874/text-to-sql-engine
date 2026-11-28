@@ -1,0 +1,205 @@
+{
+  "metadata": {
+    "benchmark_version": "synthetic-enterprise-sql-v1",
+    "benchmark_sha256": "a442fdf7a3cee7c753f1a70eeb168bbd9bdbd9bdb83905aae2b356f5014141a0",
+    "dataset_fingerprint": "a40726e8ca53663ee4b4392cdc8c512a62f19d51c418027240b7353fc73eb9b3",
+    "schema_fingerprint": "e19b0da7db83c46d069ef5fdd00eb90628a1345a89887032d6d9d589e6bebff9",
+    "git_revision": "42a2785767afdf2c3820051cea5ad130e83ae420",
+    "dirty_worktree": true,
+    "ablation": "pruned-retry",
+    "repeat_index": 0,
+    "provider": "fake",
+    "model": "scripted-fixture",
+    "temperature": 0,
+    "seed": 42,
+    "prompt_version": "sql-generation-v1",
+    "generation_config": {
+      "temperature": 0,
+      "seed": 42,
+      "few_shot_sha256": "b68e1cf1b77fcfe6a023ebe40086b01e8d409761875edb963cbfbd024ab27886"
+    },
+    "pruning_config": {
+      "embedding_provider": "fake",
+      "embedding_dimension": 16,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "embedding_local_files_only": true,
+      "catalog_schemas": [
+        "business"
+      ],
+      "table_top_k": 5,
+      "max_join_hops": 3,
+      "max_expanded_tables": 12,
+      "column_candidates_per_table": 2,
+      "bridge_column_candidates": 0,
+      "max_columns_per_table": 8
+    },
+    "retry_config": {
+      "max_retries": 2
+    },
+    "execution_config": {
+      "execution_pool_min_size": 1,
+      "execution_pool_max_size": 2,
+      "execution_acquire_timeout": 3.0,
+      "execution_statement_timeout_ms": 3000,
+      "execution_max_cost": 500.0,
+      "execution_row_cap": 100
+    },
+    "gate_policy_sha256": "88f71d2b33bacee192947001f207f6d10c661ec62e12b02e1fabdbc42bfc1afd",
+    "timestamp": "2026-11-07T07:39:11.051508+00:00",
+    "label": "HARNESS VALIDATION ONLY"
+  },
+  "records": [
+    {
+      "benchmark_id": "synthetic-enterprise-sql-v1",
+      "question_id": "enterprise-001",
+      "repeat_index": 0,
+      "ablation": "pruned-retry",
+      "question": "How many prospect accounts are recorded?",
+      "complexity": "simple",
+      "comparison": "multiset",
+      "gold_result_hash": "ce586d85d9cecbb1ab862b8b29c911f81325989a1421f8f572237022fbda7418",
+      "selected_tables": [
+        "business.invoice_lines",
+        "business.invoices",
+        "business.order_items",
+        "business.payments",
+        "business.products",
+        "business.receipt_items"
+      ],
+      "context_type": "pruned",
+      "schema_context_sha256": "750b8fb769aad0b6b8a6dd05e7132e1e8e1d47cd511ca5e9e34b36efda7d32a0",
+      "generation_attempt_count": 2,
+      "attempts": [
+        {
+          "index": 0,
+          "candidate_sql": "SELECT missing_column FROM business.customers",
+          "safe_sql": null,
+          "gate_outcome": "rejected",
+          "execution_outcome": "gate_rejected",
+          "violation_codes": [
+            "column_not_found"
+          ],
+          "failure_category": "correctable",
+          "prompt_version": "sql-generation-v1",
+          "prompt_sha256": "a1d1b6597b6e26a676522e8e77c62d48d6a88845ce908bc8ba5d369a7339f7a2",
+          "provider": "fake",
+          "model": "scripted-fixture",
+          "temperature": 0.0,
+          "seed": 42
+        },
+        {
+          "index": 1,
+          "candidate_sql": "SELECT count(*) FROM business.customers WHERE status='prospect'",
+          "safe_sql": "SELECT COUNT(*) FROM \"business\".customers WHERE status = 'prospect' LIMIT 100",
+          "gate_outcome": "accepted",
+          "execution_outcome": "success",
+          "violation_codes": [],
+          "failure_category": null,
+          "prompt_version": "sql-correction-v1",
+          "prompt_sha256": "632cbb3cf03987fcf195348cceef1ea9108c941604f01a2bd6fc39458146dd71",
+          "provider": "fake",
+          "model": "scripted-fixture",
+          "temperature": 0.0,
+          "seed": 42
+        }
+      ],
+      "final_safe_sql": "SELECT COUNT(*) FROM \"business\".customers WHERE status = 'prospect' LIMIT 100",
+      "gate_outcome": "accepted",
+      "execution_outcome": "success",
+      "retry_count": 1,
+      "retry_exhausted": false,
+      "result_hash": "ce586d85d9cecbb1ab862b8b29c911f81325989a1421f8f572237022fbda7418",
+      "result_match": true,
+      "failure_category": null,
+      "retrieval_miss": true,
+      "provider": "fake",
+      "model": "scripted-fixture",
+      "prompt_version": "sql-generation-v1",
+      "prompt_sha256": "a1d1b6597b6e26a676522e8e77c62d48d6a88845ce908bc8ba5d369a7339f7a2",
+      "temperature": 0.0,
+      "seed": 42,
+      "pruning_seconds": 0.05654300001333468,
+      "generation_seconds": 1.0916992323473096e-05,
+      "validation_execution_seconds": 0.005949375001364388,
+      "total_seconds": 0.06338900000264402
+    },
+    {
+      "benchmark_id": "synthetic-enterprise-sql-v1",
+      "question_id": "enterprise-007",
+      "repeat_index": 0,
+      "ablation": "pruned-retry",
+      "question": "For each account status, count accounts with an owner ID at most 30 and those above 30.",
+      "complexity": "complex",
+      "comparison": "multiset",
+      "gold_result_hash": "2363b7d36f850c531de36709b263559448449fbf8250b34ed73446a20b9e30bd",
+      "selected_tables": [
+        "business.credit_notes",
+        "business.employees",
+        "business.goods_receipts",
+        "business.inventory",
+        "business.receipt_items",
+        "business.stock_movements",
+        "business.territories",
+        "business.warehouses"
+      ],
+      "context_type": "pruned",
+      "schema_context_sha256": "84ac246f35a0d4abd1cf934c4f5dd38c21625524acfff0647a5bb3436283007c",
+      "generation_attempt_count": 2,
+      "attempts": [
+        {
+          "index": 0,
+          "candidate_sql": "SELECT missing_column FROM business.customers",
+          "safe_sql": null,
+          "gate_outcome": "rejected",
+          "execution_outcome": "gate_rejected",
+          "violation_codes": [
+            "column_not_found"
+          ],
+          "failure_category": "correctable",
+          "prompt_version": "sql-generation-v1",
+          "prompt_sha256": "8d95ac1a17a481c2c66ae5545e8388857ab11a6ad28528f78c28fafa198e9f01",
+          "provider": "fake",
+          "model": "scripted-fixture",
+          "temperature": 0.0,
+          "seed": 42
+        },
+        {
+          "index": 1,
+          "candidate_sql": "SELECT status,sum(CASE WHEN owner_id<=30 THEN 1 ELSE 0 END),sum(CASE WHEN owner_id>30 THEN 1 ELSE 0 END) FROM business.customers GROUP BY status",
+          "safe_sql": "SELECT status, SUM(CASE WHEN owner_id <= 30 THEN 1 ELSE 0 END), SUM(CASE WHEN owner_id > 30 THEN 1 ELSE 0 END) FROM \"business\".customers GROUP BY status LIMIT 100",
+          "gate_outcome": "accepted",
+          "execution_outcome": "success",
+          "violation_codes": [],
+          "failure_category": null,
+          "prompt_version": "sql-correction-v1",
+          "prompt_sha256": "5f7284d5f747fa9cde3e2ffa18af36f34f8632eb14155d4038f467c78b729ed6",
+          "provider": "fake",
+          "model": "scripted-fixture",
+          "temperature": 0.0,
+          "seed": 42
+        }
+      ],
+      "final_safe_sql": "SELECT status, SUM(CASE WHEN owner_id <= 30 THEN 1 ELSE 0 END), SUM(CASE WHEN owner_id > 30 THEN 1 ELSE 0 END) FROM \"business\".customers GROUP BY status LIMIT 100",
+      "gate_outcome": "accepted",
+      "execution_outcome": "success",
+      "retry_count": 1,
+      "retry_exhausted": false,
+      "result_hash": "2363b7d36f850c531de36709b263559448449fbf8250b34ed73446a20b9e30bd",
+      "result_match": true,
+      "failure_category": null,
+      "retrieval_miss": true,
+      "provider": "fake",
+      "model": "scripted-fixture",
+      "prompt_version": "sql-generation-v1",
+      "prompt_sha256": "8d95ac1a17a481c2c66ae5545e8388857ab11a6ad28528f78c28fafa198e9f01",
+      "temperature": 0.0,
+      "seed": 42,
+      "pruning_seconds": 0.05599137500394136,
+      "generation_seconds": 7.291993824765086e-06,
+      "validation_execution_seconds": 0.005822917009936646,
+      "total_seconds": 0.06261087500024587
+    }
+  ],
+  "aggregates": null
+}

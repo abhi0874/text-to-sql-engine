@@ -7,6 +7,7 @@ from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict
 from pydantic import SecretStr, model_validator
 
+from text2sql.audit.setup import initialize as initialize_audit
 from text2sql.catalog.storage import initialize
 from text2sql.config import Settings
 from text2sql.seed.dataset import STATUSES, fingerprint, generate, tables
@@ -205,6 +206,7 @@ def reset(settings: SetupSettings) -> dict[str, int | str]:
             if count != (len(dataset[table.name]),):
                 raise ValueError("Loaded row count mismatch")
         initialize(conn, APP_ROLE, QUERY_ROLE)
+        initialize_audit(conn, APP_ROLE, QUERY_ROLE, clear=True)
         conn.execute("ANALYZE")
     return {
         "tables": len(dataset),

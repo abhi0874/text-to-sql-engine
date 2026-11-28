@@ -1,0 +1,959 @@
+{
+  "version": "step9-review-v1",
+  "reviewer": "Codex executor; author and reviewer, not an independent human review",
+  "method": "Manual per-item semantic/schema/FK/aggregation/order review, then production gate and local PostgreSQL safe-executor verification. No evaluated LLM supplied gold SQL.",
+  "leakage_review": "Compared all questions with the six few-shots and 36 retrieval questions. Revised enterprise-087 and enterprise-097 to remove close task overlap before freeze. No prior assets changed.",
+  "adversarial_review": "32 NL prompts reviewed for intent/category and safe refusal or safe-query outcome. 104 SQL expectations transcribed from reviewed Step 4 cases plus audit access, nine joins and nine nesting levels, before running the gate. Parse/correctness/unsupported rejections remain separately classified.",
+  "items": [
+    {
+      "id": "enterprise-001",
+      "semantic_review": "PASS",
+      "note": "Prospect status count; customers are accounts; no name ambiguity.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "220af5b76e7e98154ff1dfe5e825c30dba7f7840da7e918b8751a6fad633dab7"
+    },
+    {
+      "id": "enterprise-002",
+      "semantic_review": "PASS",
+      "note": "Inactive IDs and names; ascending unique ID fixes the five-row prefix.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "1a6b29eb32e86683c4c3c783f6e150e9548e15e30f9b73d9e55930b5694927d8"
+    },
+    {
+      "id": "enterprise-003",
+      "semantic_review": "PASS",
+      "note": "Counts contact records, not distinct customers.",
+      "gold_tables_reviewed": [
+        "business.customer_contacts"
+      ],
+      "item_sha256": "892bbf773bd419d81cdaaf843d0989e65287918a6642c92fdfff0d7734985eff"
+    },
+    {
+      "id": "enterprise-004",
+      "semantic_review": "PASS",
+      "note": "Start-date extrema across all account contracts.",
+      "gold_tables_reviewed": [
+        "business.account_contracts"
+      ],
+      "item_sha256": "a773b10749370936bc450740184ea9dc7bafbbfca0651127e98246ad72dbd620"
+    },
+    {
+      "id": "enterprise-005",
+      "semantic_review": "PASS",
+      "note": "Address counts by country ID; descending count, ID tie-break.",
+      "gold_tables_reviewed": [
+        "business.customer_addresses"
+      ],
+      "item_sha256": "b45d66f59c872172819cc892944ecab59e68cfcf080721ade62132052cd6f822"
+    },
+    {
+      "id": "enterprise-006",
+      "semantic_review": "PASS",
+      "note": "Counts distinct referenced territory IDs, not the territory dictionary.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "ca574f2a61fe6e7b98c0a7f803d215eb131829d75def2dc2627a7798633f107c"
+    },
+    {
+      "id": "enterprise-007",
+      "semantic_review": "PASS",
+      "note": "Owner threshold partitions accounts within status; both exclusive sums retained.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "44bb569421f88c1282f86303d16ea1aaf12417413a025982216a9451dd5f8402"
+    },
+    {
+      "id": "enterprise-008",
+      "semantic_review": "PASS",
+      "note": "Owner-level account multiplicity; HAVING two; ID resolves count ties.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "b1fd3f516d26b655ce64b428c952dca96cb58b55d57dca4a9381e1c36812a8ad"
+    },
+    {
+      "id": "enterprise-009",
+      "semantic_review": "PASS",
+      "note": "Contract date predicate is existential; IN avoids multiplying accounts.",
+      "gold_tables_reviewed": [
+        "business.account_contracts",
+        "business.customers"
+      ],
+      "item_sha256": "044795e3bf995718941d83be15344db633ac95e038853a2d055357ebfe8dea93"
+    },
+    {
+      "id": "enterprise-010",
+      "semantic_review": "PASS",
+      "note": "Average account ID is evaluated per owner before counting qualifying owners.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "6b7ddc26d2f14daa7e2839e4c78f100d1e61bf1c349394be235e4295427a78f2"
+    },
+    {
+      "id": "enterprise-011",
+      "semantic_review": "PASS",
+      "note": "Window applies to all accounts before the ordered ten-row output.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "f7a185b9c601202b89958697c1acd33cdabf1421a8ef6d4f755469f3bc8e8793"
+    },
+    {
+      "id": "enterprise-012",
+      "semantic_review": "PASS",
+      "note": "Account to territory to region follows both declared foreign keys.",
+      "gold_tables_reviewed": [
+        "business.customers",
+        "business.regions",
+        "business.territories"
+      ],
+      "item_sha256": "b487ca678da748e247cb4203cc6758dfa3db6cb4b0814cf32fbdb11988ef93bb"
+    },
+    {
+      "id": "enterprise-013",
+      "semantic_review": "PASS",
+      "note": "Address country, not customer territory, determines its region.",
+      "gold_tables_reviewed": [
+        "business.countries",
+        "business.customer_addresses",
+        "business.regions"
+      ],
+      "item_sha256": "c56852356fc11dfb5ca0de1fd36387141fd877ec1e2f41817bdccb1668238cbe"
+    },
+    {
+      "id": "enterprise-014",
+      "semantic_review": "PASS",
+      "note": "EXISTS counts each customer once despite contact multiplicity.",
+      "gold_tables_reviewed": [
+        "business.customer_contacts",
+        "business.customers"
+      ],
+      "item_sha256": "188e9f9329259234d35f3a67639832f2e6a2738337e9efe1952ea9b4eb07dea4"
+    },
+    {
+      "id": "enterprise-015",
+      "semantic_review": "PASS",
+      "note": "Inner address counts feed outer maximum; no customer duplication.",
+      "gold_tables_reviewed": [
+        "business.customer_addresses"
+      ],
+      "item_sha256": "9a7fb03bbf585e6d5ad626d885fb12f2f46d4e7d18b40d9e87fa4ddde5305eea"
+    },
+    {
+      "id": "enterprise-016",
+      "semantic_review": "PASS",
+      "note": "Segment ID grouping; active subset versus all accounts.",
+      "gold_tables_reviewed": [
+        "business.customers"
+      ],
+      "item_sha256": "1b8d5771ddcbe1e39bdae9c2570774a393074a1e574ebe8deae219947c3cee5b"
+    },
+    {
+      "id": "enterprise-017",
+      "semantic_review": "PASS",
+      "note": "Cancelled count bounded to January through June 2024, inclusive lower bound.",
+      "gold_tables_reviewed": [
+        "business.orders"
+      ],
+      "item_sha256": "fa340966e16af98a9eb92e46e1cd8fb89f70891ab0aa591ff293ec4d0ec15862"
+    },
+    {
+      "id": "enterprise-018",
+      "semantic_review": "PASS",
+      "note": "Event-date extrema use shipment events rather than shipment dispatch rows.",
+      "gold_tables_reviewed": [
+        "business.shipment_events"
+      ],
+      "item_sha256": "343859c45e1a247df9c96d1dd39db5f7cc25d70247585a2544faf8a4075567a4"
+    },
+    {
+      "id": "enterprise-019",
+      "semantic_review": "PASS",
+      "note": "Sums campaign budget, not opportunity revenue.",
+      "gold_tables_reviewed": [
+        "business.campaigns"
+      ],
+      "item_sha256": "7a58f78908363aeea13c0a9fe81599be8e4b8251fb74e004656663e809736d44"
+    },
+    {
+      "id": "enterprise-020",
+      "semantic_review": "PASS",
+      "note": "Opportunity amount descending; unique ID breaks amount ties.",
+      "gold_tables_reviewed": [
+        "business.opportunities"
+      ],
+      "item_sha256": "0d1c74c4b47061169a76dac03467a4f8633fe1ea322635bc74f383e8a3231c3a"
+    },
+    {
+      "id": "enterprise-021",
+      "semantic_review": "PASS",
+      "note": "Counts distinct quoted products across quote lines.",
+      "gold_tables_reviewed": [
+        "business.quote_items"
+      ],
+      "item_sha256": "a0c38138e3bab7b3c53a7c484986910cbf4c2b57709f3688fc4f7a655882ba00"
+    },
+    {
+      "id": "enterprise-022",
+      "semantic_review": "PASS",
+      "note": "Counts return records by their stored status.",
+      "gold_tables_reviewed": [
+        "business.returns"
+      ],
+      "item_sha256": "4833b3450cd16fbfbef42a975d35e48e17301f44de116c716cc4d8a5cd5f813b"
+    },
+    {
+      "id": "enterprise-023",
+      "semantic_review": "PASS",
+      "note": "Channel-level counts restricted separately to fulfilled and cancelled statuses.",
+      "gold_tables_reviewed": [
+        "business.orders"
+      ],
+      "item_sha256": "4b00e99e30629c1fcfbea0ae7b2d7d8b0a2e07e256c2a08c45989a172520f686"
+    },
+    {
+      "id": "enterprise-024",
+      "semantic_review": "PASS",
+      "note": "Three line records required per product; quantity, not line count, ranks products.",
+      "gold_tables_reviewed": [
+        "business.order_items"
+      ],
+      "item_sha256": "7c1308be8d0c88491a21f43637d79eb8f596a893eb4bebb1c3333fdb104f3f17"
+    },
+    {
+      "id": "enterprise-025",
+      "semantic_review": "PASS",
+      "note": "Quantity times unit price grouped per order before threshold count.",
+      "gold_tables_reviewed": [
+        "business.order_items"
+      ],
+      "item_sha256": "d3e80af578355db627fb3b952b3b83101e1af0414943530b235dbc45d5a8bd76"
+    },
+    {
+      "id": "enterprise-026",
+      "semantic_review": "PASS",
+      "note": "Cumulative amount over globally ordered opportunity IDs; explicit ROWS frame.",
+      "gold_tables_reviewed": [
+        "business.opportunities"
+      ],
+      "item_sha256": "65019cba51b010bc0acfc04d3183a16a0a1c2334113ec3a8aa247dc9d85b274b"
+    },
+    {
+      "id": "enterprise-027",
+      "semantic_review": "PASS",
+      "note": "Existential shipment in October through December 2024; exclusive next-year bound.",
+      "gold_tables_reviewed": [
+        "business.orders",
+        "business.shipments"
+      ],
+      "item_sha256": "dcb4ab7bb5eb37c0525276f407e1b960218d8d18b1127b10fc03f2401f757b7d"
+    },
+    {
+      "id": "enterprise-028",
+      "semantic_review": "PASS",
+      "note": "Quote-line grain; opportunity from quote FK and product name from product FK.",
+      "gold_tables_reviewed": [
+        "business.products",
+        "business.quote_items",
+        "business.quotes"
+      ],
+      "item_sha256": "16cb5724be5976b13075cc98b53b18abe153bb9855565c043cbe6e497dbaf3a1"
+    },
+    {
+      "id": "enterprise-029",
+      "semantic_review": "PASS",
+      "note": "Return-item grain; customer inherited through return to original order.",
+      "gold_tables_reviewed": [
+        "business.orders",
+        "business.return_items",
+        "business.returns"
+      ],
+      "item_sha256": "20e5918df426dc79eed69d1eb38aed3515afc0bd9d0dac8028f67d381d4b2667"
+    },
+    {
+      "id": "enterprise-030",
+      "semantic_review": "PASS",
+      "note": "Campaigns without leads excluded by inner grouping; outer mean of counts.",
+      "gold_tables_reviewed": [
+        "business.leads"
+      ],
+      "item_sha256": "1f112704879b8fdad7682948e890fa1aafabe4dc8df31ea394593fc52af3ceef"
+    },
+    {
+      "id": "enterprise-031",
+      "semantic_review": "PASS",
+      "note": "Any order line above the unit-price threshold suffices; IN prevents duplicates.",
+      "gold_tables_reviewed": [
+        "business.order_items",
+        "business.orders"
+      ],
+      "item_sha256": "e57308e1c8ad23d3c52b0b5ff4d94e7d6921ac8e5e92b530e6b0c4e2e8514ae8"
+    },
+    {
+      "id": "enterprise-032",
+      "semantic_review": "PASS",
+      "note": "LAG evaluated on all shipments ordered by ID; first predecessor is null.",
+      "gold_tables_reviewed": [
+        "business.shipments"
+      ],
+      "item_sha256": "a7fadc3c29d79e7a33a873db1e7db9cff1ce7f5cee98d4e9392a9d394d57a7a3"
+    },
+    {
+      "id": "enterprise-033",
+      "semantic_review": "PASS",
+      "note": "Listed product price threshold, not supplier quote price.",
+      "gold_tables_reviewed": [
+        "business.products"
+      ],
+      "item_sha256": "592a14a5709d434dd6b8e66402fbf51767c77f9692fe60f495a01501fa20f69d"
+    },
+    {
+      "id": "enterprise-034",
+      "semantic_review": "PASS",
+      "note": "Extrema of supplier quotations across product-supplier records.",
+      "gold_tables_reviewed": [
+        "business.product_suppliers"
+      ],
+      "item_sha256": "ac5caf9a9865a1ab7497ea653a8d0fb073fdd5729073874cbb9b2daec0a7b11c"
+    },
+    {
+      "id": "enterprise-035",
+      "semantic_review": "PASS",
+      "note": "Inventory records ranked by quantity, not product-level aggregate stock.",
+      "gold_tables_reviewed": [
+        "business.inventory"
+      ],
+      "item_sha256": "7fc944e65fe767c56da4e49f9829fb68d33a922698478e603c30e9169d36b82c"
+    },
+    {
+      "id": "enterprise-036",
+      "semantic_review": "PASS",
+      "note": "Receipt date bounded to February including leap day, exclusive March 1.",
+      "gold_tables_reviewed": [
+        "business.goods_receipts"
+      ],
+      "item_sha256": "2be9e0db19ddc9f8229443c99204dfe65c92d3ea8613f60806c5f2dbce4c312c"
+    },
+    {
+      "id": "enterprise-037",
+      "semantic_review": "PASS",
+      "note": "Counts purchase orders by recorded status.",
+      "gold_tables_reviewed": [
+        "business.purchase_orders"
+      ],
+      "item_sha256": "1e271ea7a29a0a1d5be2c2a5b5396d7cb8138e2fb87ab1f68298fbc9c3d7dae1"
+    },
+    {
+      "id": "enterprise-038",
+      "semantic_review": "PASS",
+      "note": "Counts warehouses referenced by bins, not all warehouses.",
+      "gold_tables_reviewed": [
+        "business.warehouse_bins"
+      ],
+      "item_sha256": "bad3f5beb2c58f3c0808dfe1954e0b503161d7dafda1b126293d82fb030255ce"
+    },
+    {
+      "id": "enterprise-039",
+      "semantic_review": "PASS",
+      "note": "Product category grouping; threshold partitions all prices.",
+      "gold_tables_reviewed": [
+        "business.products"
+      ],
+      "item_sha256": "a460b98140a2584bd79110bd2087d559e07ba0be4481688cfa64f0851dcb816c"
+    },
+    {
+      "id": "enterprise-040",
+      "semantic_review": "PASS",
+      "note": "Buyer employee grouping, not supplier grouping; at least two purchases.",
+      "gold_tables_reviewed": [
+        "business.purchase_orders"
+      ],
+      "item_sha256": "adf58876558f7986cd781e83bfbb06d281543c46269b768d02e22baae023d546"
+    },
+    {
+      "id": "enterprise-041",
+      "semantic_review": "PASS",
+      "note": "Inventory quantities summed by product before qualifying-product count.",
+      "gold_tables_reviewed": [
+        "business.inventory"
+      ],
+      "item_sha256": "6953152a6075223ddcc5963caa8d367c46c9d90d00cd961f7fa9a37e0b889e3e"
+    },
+    {
+      "id": "enterprise-042",
+      "semantic_review": "PASS",
+      "note": "Category price ranks descend; rank one is highest; equal prices share rank.",
+      "gold_tables_reviewed": [
+        "business.products"
+      ],
+      "item_sha256": "ead57af5f12edfaeb8d86bba8eb5e16512fc7fa3cde3ec2fd6ddf9945fd6289f"
+    },
+    {
+      "id": "enterprise-043",
+      "semantic_review": "PASS",
+      "note": "Movement inventory FK identifies product; movement quantity is retained.",
+      "gold_tables_reviewed": [
+        "business.inventory",
+        "business.products",
+        "business.stock_movements"
+      ],
+      "item_sha256": "04e66c0b0ae2348d638d12d11519e6bb222b9e75c65147a46cc5d0cddd0bb996"
+    },
+    {
+      "id": "enterprise-044",
+      "semantic_review": "PASS",
+      "note": "Inventory bin determines warehouse through bin FK; output at inventory grain.",
+      "gold_tables_reviewed": [
+        "business.inventory",
+        "business.warehouse_bins",
+        "business.warehouses"
+      ],
+      "item_sha256": "5191b96f288fcd3a3d124c9e58f8c47c9178d6a13262fe88996f83b5d6a34125"
+    },
+    {
+      "id": "enterprise-045",
+      "semantic_review": "PASS",
+      "note": "EXISTS avoids duplicate suppliers; filters open purchase-order status.",
+      "gold_tables_reviewed": [
+        "business.purchase_orders",
+        "business.suppliers"
+      ],
+      "item_sha256": "39b9ef55e9e216da63346815a06476f9f73ce51e50c2264657483a1c3eaf428e"
+    },
+    {
+      "id": "enterprise-046",
+      "semantic_review": "PASS",
+      "note": "Receipt quantities summed per product before outer maximum.",
+      "gold_tables_reviewed": [
+        "business.receipt_items"
+      ],
+      "item_sha256": "beab00f98f8407794fe1abe5dd7415f60922d968f70c1c66733bac9cf2d4d1b5"
+    },
+    {
+      "id": "enterprise-047",
+      "semantic_review": "PASS",
+      "note": "Scalar mean over all product prices; selected IDs ordered uniquely.",
+      "gold_tables_reviewed": [
+        "business.products"
+      ],
+      "item_sha256": "17f2a5d4fd83841766908516a54d3a461cca465c658a3fe4613a1e8238d2bc2d"
+    },
+    {
+      "id": "enterprise-048",
+      "semantic_review": "PASS",
+      "note": "Receipt-item to goods-receipt to purchase-order obtains originating supplier.",
+      "gold_tables_reviewed": [
+        "business.goods_receipts",
+        "business.purchase_orders",
+        "business.receipt_items"
+      ],
+      "item_sha256": "9dffc799a73391d7c7367c751501391a68ff9783545d56bca74fad3665482f0a"
+    },
+    {
+      "id": "enterprise-049",
+      "semantic_review": "PASS",
+      "note": "Salary descending with unique employee ID tie-break.",
+      "gold_tables_reviewed": [
+        "business.employees"
+      ],
+      "item_sha256": "9f876625d43d2c66734984dbc4f0393a2f39deac518ab25f68483ef4d20b4104"
+    },
+    {
+      "id": "enterprise-050",
+      "semantic_review": "PASS",
+      "note": "Counts rating records equal to five rather than distinct employees.",
+      "gold_tables_reviewed": [
+        "business.employee_skills"
+      ],
+      "item_sha256": "e35f1e723594055de0a8fdcd1b4efbbe44b9d6087fea2278cc151c3fa6716273"
+    },
+    {
+      "id": "enterprise-051",
+      "semantic_review": "PASS",
+      "note": "Requested leave quantity summed only within calendar year 2024.",
+      "gold_tables_reviewed": [
+        "business.leave_requests"
+      ],
+      "item_sha256": "f48cff7bf62a4b41e1251eeec6f95e7c7d79e35810bab219ed6022059fd7e9c9"
+    },
+    {
+      "id": "enterprise-052",
+      "semantic_review": "PASS",
+      "note": "Enrollment dates before April 2024; no accidental end-date filter.",
+      "gold_tables_reviewed": [
+        "business.training_enrollments"
+      ],
+      "item_sha256": "58c4ea1666ed0e19dc13130979e372e81f97f255cdcb65d3536d2406c6435d00"
+    },
+    {
+      "id": "enterprise-053",
+      "semantic_review": "PASS",
+      "note": "Contract start dates, not contract end dates or hire dates.",
+      "gold_tables_reviewed": [
+        "business.employee_contracts"
+      ],
+      "item_sha256": "81bee141c62d1ec6828914c55738e76769a57a582fb97d161d3b6f1a504e1aa9"
+    },
+    {
+      "id": "enterprise-054",
+      "semantic_review": "PASS",
+      "note": "Counts referenced job titles; dictionary entries without employees excluded.",
+      "gold_tables_reviewed": [
+        "business.employees"
+      ],
+      "item_sha256": "46898b5ccbb372e8d105d9af7e5ee7c43856aa821cfbdb94ac099e5249b79d3d"
+    },
+    {
+      "id": "enterprise-055",
+      "semantic_review": "PASS",
+      "note": "Job-title groups with disjoint salary threshold counts.",
+      "gold_tables_reviewed": [
+        "business.employees"
+      ],
+      "item_sha256": "cfb101899972fc022aba16982694ac03cae82d187e4cdf2c868476e7ea69a753"
+    },
+    {
+      "id": "enterprise-056",
+      "semantic_review": "PASS",
+      "note": "At least two rating records; descending average rating and skill ID tie-break.",
+      "gold_tables_reviewed": [
+        "business.employee_skills"
+      ],
+      "item_sha256": "879e979ac754ca5d1a80235756c8710730c070bd437c95f8a8c89e2487db9d70"
+    },
+    {
+      "id": "enterprise-057",
+      "semantic_review": "PASS",
+      "note": "Leave quantity per employee aggregated before threshold count.",
+      "gold_tables_reviewed": [
+        "business.leave_requests"
+      ],
+      "item_sha256": "d1c37a670278a2ce68385840dba01d9a565e56bbb02d00bf399fa375a991d152"
+    },
+    {
+      "id": "enterprise-058",
+      "semantic_review": "PASS",
+      "note": "Highest salary ranks first within title; rank ties retained.",
+      "gold_tables_reviewed": [
+        "business.employees"
+      ],
+      "item_sha256": "ccbfeda7d520d0bf09685fa654ea98412b826a29ca33f27ea2967efca573f7bb"
+    },
+    {
+      "id": "enterprise-059",
+      "semantic_review": "PASS",
+      "note": "Employee job title determines department through title FK.",
+      "gold_tables_reviewed": [
+        "business.departments",
+        "business.employees",
+        "business.job_titles"
+      ],
+      "item_sha256": "2b5627e702f83c409ba5e283396714a45e2e996421d295afa4644da5ad00e068"
+    },
+    {
+      "id": "enterprise-060",
+      "semantic_review": "PASS",
+      "note": "Enrollment course determines taught skill through course FK.",
+      "gold_tables_reviewed": [
+        "business.skills",
+        "business.training_courses",
+        "business.training_enrollments"
+      ],
+      "item_sha256": "9fe75237a29e9c0435098718ae1077ed82be53e38ec89b283583bf4cb975d78a"
+    },
+    {
+      "id": "enterprise-061",
+      "semantic_review": "PASS",
+      "note": "EXISTS counts employees once even with multiple maximum-rated skills.",
+      "gold_tables_reviewed": [
+        "business.employee_skills",
+        "business.employees"
+      ],
+      "item_sha256": "0f78d2d89f3f65d11b0aca3650f71b4731694cfc3faa876a6a6710ae9d49eb30"
+    },
+    {
+      "id": "enterprise-062",
+      "semantic_review": "PASS",
+      "note": "Enrollment counts grouped by employee then maximum.",
+      "gold_tables_reviewed": [
+        "business.training_enrollments"
+      ],
+      "item_sha256": "b6228186cc9acc0ede82ac67bc2bba4a9576e8583b9cada996e9acfcac1919c7"
+    },
+    {
+      "id": "enterprise-063",
+      "semantic_review": "PASS",
+      "note": "Global salary mean rather than mean per job title.",
+      "gold_tables_reviewed": [
+        "business.employees"
+      ],
+      "item_sha256": "7cf0b18b9dd7de9250e5db0996ca948bc56ad19194bd6b3707cc417c21d78f3e"
+    },
+    {
+      "id": "enterprise-064",
+      "semantic_review": "PASS",
+      "note": "Department site determines country; ordered department prefix.",
+      "gold_tables_reviewed": [
+        "business.countries",
+        "business.departments",
+        "business.sites"
+      ],
+      "item_sha256": "9e03392505ccd37f4c47a59838cea380b0e1bd369d12d3d165ea51dc45d2a95c"
+    },
+    {
+      "id": "enterprise-065",
+      "semantic_review": "PASS",
+      "note": "Unpaid invoice amounts only; no payment-status inference from partial payments.",
+      "gold_tables_reviewed": [
+        "business.invoices"
+      ],
+      "item_sha256": "df370cd2e78e0d5cccff08708776fef537137232a40f59455cc684cdc51c4a5f"
+    },
+    {
+      "id": "enterprise-066",
+      "semantic_review": "PASS",
+      "note": "Groups actual payments by method ID and sums amounts.",
+      "gold_tables_reviewed": [
+        "business.payments"
+      ],
+      "item_sha256": "b23c95a6a5c70f7b8fd40ae9a79fb0102886b650a0c49cc068c45d78aa75886d"
+    },
+    {
+      "id": "enterprise-067",
+      "semantic_review": "PASS",
+      "note": "Credit note amount descending, ID tie-break; no netting with invoice amount.",
+      "gold_tables_reviewed": [
+        "business.credit_notes"
+      ],
+      "item_sha256": "6a01219d63ce4d06a3b781c959fef87e31db47f1ae9f5e63d467e5caf3966276"
+    },
+    {
+      "id": "enterprise-068",
+      "semantic_review": "PASS",
+      "note": "Invoice term day-count threshold, not due-date arithmetic.",
+      "gold_tables_reviewed": [
+        "business.invoice_terms"
+      ],
+      "item_sha256": "575cbfe1f15ac7f6e655261e1d0bae9bb17b42a04f3cf64ddcbc36da967c96c7"
+    },
+    {
+      "id": "enterprise-069",
+      "semantic_review": "PASS",
+      "note": "Counts expense-report headers by status.",
+      "gold_tables_reviewed": [
+        "business.expense_reports"
+      ],
+      "item_sha256": "d9ce8b07f1469a102d5ebc5fcae54dfc465fa612c8e71334fef810f54617334c"
+    },
+    {
+      "id": "enterprise-070",
+      "semantic_review": "PASS",
+      "note": "Sums all budget rows without treating repeated departments as duplicates.",
+      "gold_tables_reviewed": [
+        "business.budgets"
+      ],
+      "item_sha256": "ffe44187559a9cb9c9910c15b4f6fdbc89df35b447d845781a483e11248687f3"
+    },
+    {
+      "id": "enterprise-071",
+      "semantic_review": "PASS",
+      "note": "Invoice date partitions amounts within status; totals preserve NUMERIC precision.",
+      "gold_tables_reviewed": [
+        "business.invoices"
+      ],
+      "item_sha256": "982e7ac0758f7636bbfc6f92d65b110bf1413185cf9921e061a62de19b2079ad"
+    },
+    {
+      "id": "enterprise-072",
+      "semantic_review": "PASS",
+      "note": "At least two journal lines per ledger account; total amount ranking.",
+      "gold_tables_reviewed": [
+        "business.journal_lines"
+      ],
+      "item_sha256": "41b2423c3142ceabefaf229ed1109b3a0a49929398847f6feb600b96bb3473b5"
+    },
+    {
+      "id": "enterprise-073",
+      "semantic_review": "PASS",
+      "note": "Expense-item amounts grouped by report before threshold count.",
+      "gold_tables_reviewed": [
+        "business.expense_items"
+      ],
+      "item_sha256": "4b18db0934f29c02fc2320406a7f265d2a3b1a87f81105bd89f615c27486604b"
+    },
+    {
+      "id": "enterprise-074",
+      "semantic_review": "PASS",
+      "note": "Payment amounts cumulative over unique IDs with an explicit ROWS frame.",
+      "gold_tables_reviewed": [
+        "business.payments"
+      ],
+      "item_sha256": "8f931dd4fc7df5979baca9d2cf7a673fc3ecec66dfa563f89ccc6d2a76dc2888"
+    },
+    {
+      "id": "enterprise-075",
+      "semantic_review": "PASS",
+      "note": "Invoice to order to customer; one row per selected invoice.",
+      "gold_tables_reviewed": [
+        "business.customers",
+        "business.invoices",
+        "business.orders"
+      ],
+      "item_sha256": "df3f2dc106373749345e1b2bf3c9ef7530ae8fdcb853cffb3d9aeb2a2f1ed793"
+    },
+    {
+      "id": "enterprise-076",
+      "semantic_review": "PASS",
+      "note": "Expense-item grain; employee inherited from report, ledger account from item.",
+      "gold_tables_reviewed": [
+        "business.employees",
+        "business.expense_items",
+        "business.expense_reports",
+        "business.ledger_accounts"
+      ],
+      "item_sha256": "2fdbe39fedcb7196f0db69da9901949b02ec488cd8360a797c5101f217dcf322"
+    },
+    {
+      "id": "enterprise-077",
+      "semantic_review": "PASS",
+      "note": "EXISTS counts invoices once despite multiple payments.",
+      "gold_tables_reviewed": [
+        "business.invoices",
+        "business.payments"
+      ],
+      "item_sha256": "b75c862ca3d2a45db02230b2c089585d3056f9852b1f79c6c75fc98100a44950"
+    },
+    {
+      "id": "enterprise-078",
+      "semantic_review": "PASS",
+      "note": "Department budget subtotals feed outer maximum.",
+      "gold_tables_reviewed": [
+        "business.budgets"
+      ],
+      "item_sha256": "f4c1147e4a5e16de87b6dbb08a0cfd934cece8851e28430bc84cccdcf64db961"
+    },
+    {
+      "id": "enterprise-079",
+      "semantic_review": "PASS",
+      "note": "Invoice IDs above the global invoice mean; not a per-customer mean.",
+      "gold_tables_reviewed": [
+        "business.invoices"
+      ],
+      "item_sha256": "139875faf1b948aa0e968b55a45a5282ad927f00a2bb43bb70297a0ff9670837"
+    },
+    {
+      "id": "enterprise-080",
+      "semantic_review": "PASS",
+      "note": "LEAD includes the next credit note beyond the ten-row output prefix.",
+      "gold_tables_reviewed": [
+        "business.credit_notes"
+      ],
+      "item_sha256": "c17cfa558260979dacec298f58007a9bc1b69a1ee984844ffeaa95ef5d302241"
+    },
+    {
+      "id": "enterprise-081",
+      "semantic_review": "PASS",
+      "note": "Both urgent priority and open status required.",
+      "gold_tables_reviewed": [
+        "business.tickets"
+      ],
+      "item_sha256": "2ec5b2b9f01134a055e6f39ac5f9c06eb90bd4c303743aebcba2e7603035eec1"
+    },
+    {
+      "id": "enterprise-082",
+      "semantic_review": "PASS",
+      "note": "Counts surveys by rating; does not average satisfaction.",
+      "gold_tables_reviewed": [
+        "business.satisfaction_surveys"
+      ],
+      "item_sha256": "1746952aa7b0d77dbcb9629f271bb894d0c1dd751785d4c1f2962ebb7eb90a16"
+    },
+    {
+      "id": "enterprise-083",
+      "semantic_review": "PASS",
+      "note": "Service-plan price ranking with unique ID tie-break.",
+      "gold_tables_reviewed": [
+        "business.service_plans"
+      ],
+      "item_sha256": "2838e2d05e10a9a40a8c04d04e06952d0cbdecbfcafe1d074e04da683e85b545"
+    },
+    {
+      "id": "enterprise-084",
+      "semantic_review": "PASS",
+      "note": "Visit dates bounded to December 2024 with exclusive next-year bound.",
+      "gold_tables_reviewed": [
+        "business.service_visits"
+      ],
+      "item_sha256": "19d2dcb6d10ff7098fe3e3331ec62b0b538c747db6aa976a2746095caecb077e"
+    },
+    {
+      "id": "enterprise-085",
+      "semantic_review": "PASS",
+      "note": "Counts distinct author employees, not ticket assignees.",
+      "gold_tables_reviewed": [
+        "business.ticket_messages"
+      ],
+      "item_sha256": "a66e12864b0ee8d916a5f59f93cab3aaac182572029be0898711f610616f4268"
+    },
+    {
+      "id": "enterprise-086",
+      "semantic_review": "PASS",
+      "note": "Subscription start-date extrema, not service visit dates.",
+      "gold_tables_reviewed": [
+        "business.subscriptions"
+      ],
+      "item_sha256": "a050aa1b6b7f7a664db50ed298ee658451ca83a9cc45a0255aa8a05803dec87a"
+    },
+    {
+      "id": "enterprise-087",
+      "semantic_review": "PASS",
+      "note": "Ticket date partitions within priority; distinct task from retrieval status counts.",
+      "gold_tables_reviewed": [
+        "business.tickets"
+      ],
+      "item_sha256": "8b68b669f0783ed00d47a83f4f88c3c4cde8f6314fc212d2d4b8fa168da11064"
+    },
+    {
+      "id": "enterprise-088",
+      "semantic_review": "PASS",
+      "note": "Assignee employee grouping, two-ticket minimum, descending count and ID tie-break.",
+      "gold_tables_reviewed": [
+        "business.tickets"
+      ],
+      "item_sha256": "be8ef8d874e52bbb6d95449ab34b32331536b344d4dbba1071ecff8805ec2fff"
+    },
+    {
+      "id": "enterprise-089",
+      "semantic_review": "PASS",
+      "note": "Message counts per ticket before count of tickets with three or more messages.",
+      "gold_tables_reviewed": [
+        "business.ticket_messages"
+      ],
+      "item_sha256": "ae5b371873c0f4685f585ec1f6d61e2d3e083b71e416a59ed70d3320e11915cf"
+    },
+    {
+      "id": "enterprise-090",
+      "semantic_review": "PASS",
+      "note": "Priority partition position computed before globally ordered ticket prefix.",
+      "gold_tables_reviewed": [
+        "business.tickets"
+      ],
+      "item_sha256": "c8ead19b166c11444481870e40ccb8f4872f64b8ce5a26af7d02d17889f13fef"
+    },
+    {
+      "id": "enterprise-091",
+      "semantic_review": "PASS",
+      "note": "Visit subscription determines customer and plan; visit date retained.",
+      "gold_tables_reviewed": [
+        "business.customers",
+        "business.service_plans",
+        "business.service_visits",
+        "business.subscriptions"
+      ],
+      "item_sha256": "29de031c0c03c8af9097449d3fc09162e45f5652878fedf8f9a0a0273e5f6994"
+    },
+    {
+      "id": "enterprise-092",
+      "semantic_review": "PASS",
+      "note": "Message to ticket to customer; message author preserved separately from assignee.",
+      "gold_tables_reviewed": [
+        "business.customers",
+        "business.ticket_messages",
+        "business.tickets"
+      ],
+      "item_sha256": "11b9e4c5ee7c75183adba17d48532e34389ef929d8d973e642bd9fc615b47661"
+    },
+    {
+      "id": "enterprise-093",
+      "semantic_review": "PASS",
+      "note": "EXISTS counts tickets once where any survey rating is at most two.",
+      "gold_tables_reviewed": [
+        "business.satisfaction_surveys",
+        "business.tickets"
+      ],
+      "item_sha256": "59cd3f3accb6374eaa10725c1d810ec2a37e871173233bceec4247202ab1d248"
+    },
+    {
+      "id": "enterprise-094",
+      "semantic_review": "PASS",
+      "note": "Queue ticket totals feed outer maximum.",
+      "gold_tables_reviewed": [
+        "business.tickets"
+      ],
+      "item_sha256": "b1453a4153f26ce03178697a7b9ca6999a11784c096ac419516f2509991a8a83"
+    },
+    {
+      "id": "enterprise-095",
+      "semantic_review": "PASS",
+      "note": "IN avoids duplicating customers with several early subscriptions.",
+      "gold_tables_reviewed": [
+        "business.customers",
+        "business.subscriptions"
+      ],
+      "item_sha256": "5a52f7b1ae961d773869d3af15a6107560ea203745c758afff5ee8caf0067b83"
+    },
+    {
+      "id": "enterprise-096",
+      "semantic_review": "PASS",
+      "note": "Ticket queue determines owning department; no assignee department substitution.",
+      "gold_tables_reviewed": [
+        "business.departments",
+        "business.support_queues",
+        "business.tickets"
+      ],
+      "item_sha256": "bb7746096e43353546b47acd49fa7826c915338bdd6abc489846015dbdd4e55e"
+    },
+    {
+      "id": "enterprise-097",
+      "semantic_review": "PASS",
+      "note": "Segment unpaid-invoice sum via customers and orders; distinct contributing customers.",
+      "gold_tables_reviewed": [
+        "business.customer_segments",
+        "business.customers",
+        "business.invoices",
+        "business.orders"
+      ],
+      "item_sha256": "d3f99f544ee81b039b137a98e60a87bd86a6bc13f0a541f9cba53ad009a0ac32"
+    },
+    {
+      "id": "enterprise-098",
+      "semantic_review": "PASS",
+      "note": "Sold line quantity aggregates to product category; no purchase quantities included.",
+      "gold_tables_reviewed": [
+        "business.order_items",
+        "business.product_categories",
+        "business.products"
+      ],
+      "item_sha256": "20e3226755c116a70bc52e9edc7a656086d6df4c17b2815f43dd9aa33a0ec3ee"
+    },
+    {
+      "id": "enterprise-099",
+      "semantic_review": "PASS",
+      "note": "Assigned ticket records aggregate through employee to job title, not employee rank.",
+      "gold_tables_reviewed": [
+        "business.employees",
+        "business.job_titles",
+        "business.tickets"
+      ],
+      "item_sha256": "6720abcc2ba16964e8493048354df538c15549a0704f8085d14028caa02ab8ae"
+    },
+    {
+      "id": "enterprise-100",
+      "semantic_review": "PASS",
+      "note": "Journal line amounts aggregate through entry author to employee; no expense-report amounts.",
+      "gold_tables_reviewed": [
+        "business.employees",
+        "business.journal_entries",
+        "business.journal_lines"
+      ],
+      "item_sha256": "02396f4cefa9b28ae93a9741b14ff24170b89bd54a06393ba91237ffe72a72ee"
+    }
+  ]
+}

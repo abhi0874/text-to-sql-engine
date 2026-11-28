@@ -5,15 +5,32 @@ build-backend = "hatchling.build"
 [project]
 name = "text2sql-engine"
 version = "0.1.0"
-description = "Local-first Text-to-SQL engine foundation"
+description = "Text-to-SQL with schema pruning, AST validation and read-only execution"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3",
-  "pydantic-settings>=2.7,<3", "psycopg[binary,pool]>=3.2,<4",
-  "sqlglot>=26", "PyYAML>=6,<7", "pgvector>=0.3,<1",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "psycopg[binary,pool]>=3.2,<4",
+  "httpx>=0.28,<1",
+  "sqlglot==30.29.0",
+  "PyYAML>=6,<7",
+  "pgvector>=0.3,<1",
   "sentence-transformers>=3,<6",
+  # The application explicitly runs embeddings on CPU; keep the approved core version.
+  "torch==2.15.0",
+  "google-genai==3.0.0",
 ]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [dependency-groups]
 dev = [
@@ -39,10 +56,10 @@ strict = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-markers"
+addopts = "--strict-markers -m 'not live_llm and not live_gemini'"
 asyncio_mode = "strict"
 asyncio_default_fixture_loop_scope = "function"
-markers = ["integration: requires real PostgreSQL with pgvector (never auto-skipped)"]
+markers = ["live_llm: explicit sequential local-model smoke only", "live_gemini: opt-in remote provider tests (none currently implemented)", "integration: requires real PostgreSQL with pgvector (never auto-skipped)"]
 
 [tool.coverage.run]
 source = ["text2sql"]

@@ -1,318 +1,218 @@
-# Text-to-SQL Engine with Schema Pruning and AST Security Guardrails
+# Text-to-SQL with schema pruning and AST guardrails
 
-A local-first project for answering business questions over relational data.
-The planned engine combines schema pruning, LLM SQL generation, deterministic AST
-validation, and controlled PostgreSQL execution. Steps 0–3 implement configuration, JSON logging, safe errors, a database-backed
-health API, a synthetic enterprise schema, separate database roles, and an offline
-schema catalog with incremental refresh, and bounded schema pruning.
+A production-style Text-to-SQL service over a **67-table synthetic enterprise
+schema**. It combines semantic schema retrieval, LLM SQL generation, deterministic
+AST validation, read-only PostgreSQL execution, bounded retry, an audit trail and
+an offline recorded demo. The project connects LLM application engineering with
+relational data modeling, backend APIs, security controls and reproducible evaluation.
 
-No measured accuracy, latency, pruning, or safety results exist yet. No generated
-SQL is accepted or executed, and no LLM or embedding model is invoked.
+**Measured:** 94.67% full-schema execution accuracy on a custom 100-question
+benchmark; 0 unsafe SQL executions across 96 adversarial prompts; 104/104
+handwritten SQL attacks blocked. These are tested cases, not a general safety or
+model-performance guarantee. [Evaluation and provenance](docs/EVALUATION.md).
 
-## Stack and prerequisites
+## Public recorded website
 
-Python 3.11+ (use a Python version supported by the locked ML wheels), uv,
-Docker with Compose, and Git. The stack includes FastAPI, Pydantic v2,
-pydantic-settings, psycopg 3, PostgreSQL 17 with pgvector, sqlglot, PyYAML,
-and sentence-transformers. sqlglot and PyYAML are reserved for later steps; sentence-transformers is optional
-for local catalog embeddings.
-All dependencies are free; no hosted model account is needed.
+[Open the Text-to-SQL recorded demo](https://text-to-sql-demo.pages.dev/).
+Hosted on Cloudflare Pages Free, the website opens in recorded mode. All three recordings work independently of the backend. Invited eligible adults can use the separate full-schema Gemini beta for synthetic business questions. The owner distributes access privately. A production smoke query returned the verified count of 120 customers with one Gemini attempt, zero retries and a 3.71-second audited pipeline duration. The original local engine retains semantic pruning. Historical accuracy and latency belong to Qwen. [Deployment status and rollback](docs/FREE_ONLINE_DEPLOYMENT.md).
 
-## Local setup
+## Try the offline demo
 
-Run from the repository root. Keep caches local:
-
-```sh
-export UV_CACHE_DIR="$PWD/.cache/uv"
-export PRE_COMMIT_HOME="$PWD/.cache/pre-commit"
-export UV_PYTHON_DOWNLOADS=never
-uv sync --all-groups
-uv lock --check
-cp .env.example .env
-# Edit .env if using a different local port or credentials.
-docker compose config
-make db-reset
-docker compose ps
-```
-
-The example credentials are intentionally fake and for local use only. The port
-binds to loopback. PostgreSQL data persists in a named volume; `docker compose down`
-stops the service without deleting its data. The init script enables vector only
-when initializing a new data volume. For an existing database, apply it explicitly:
+Python 3.11+ (Docker/CI use 3.12.16), [uv](https://docs.astral.sh/uv/) and Git are
+needed for the host demo. Run from the repository root:
 
 ```sh
-docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
-CREATE EXTENSION IF NOT EXISTS vector;
-SELECT extname, extversion FROM pg_extension WHERE extname = 'vector';
-SQL
+cp .env.example .env                    # first setup only; retain an existing .env
+make sync
+make demo
 ```
 
-Start the API and call it from another terminal:
+Open **http://127.0.0.1:8000/demo**. Choose a **pruned success**, **security block**
+or **full-schema success**. Replay needs no database server, Ollama, API key,
+embedding weights or network access. Dependency installation needs package-registry
+access. Startup still validates the example database configuration; replay itself
+makes **zero LLM calls, executor calls and analytical SQL executions**.
+
+![Actual offline recorded demo](docs/media/offline-demo.gif)
+
+An 18.5-second GIF of the actual clean-export UI: a successful recording, stored
+rows, a security rejection and the measured tradeoffs. It is offline replay, not
+live generation. No browser or media utility is needed to run the demo.
+The examples are curated illustrations, not an accuracy sample. Successful rows
+were safely recaptured and matched to the original live and gold result hashes.
+
+## What the evaluation found
+
+One local model, **qwen3.8:latest**, Ollama **0.40.14**, temperature **0**, seed **42**;
+three repeats per configuration. There are **100 unique questions**, including
+**64 complex questions**: nine primary runs produced **900 question executions**.
+
+| Configuration | Repeat accuracies | Mean | Complex mean | Total latency p50 / p95 |
+| --- | --- | --- | --- | --- |
+| Full schema, no retry | 95%, 95%, 94% | **94.67%** | 93.75% | 20.02 / 29.84 s |
+| Pruned schema, no retry | 78%, 77%, 77% | **77.33%** | 67.71% | 9.48 / 37.91 s |
+| Pruned schema, retry | 77%, 77%, 77% | **77.00%** | 67.19% | 9.44 / 38.14 s |
+
+Pruning reduced context size and median latency in this local evaluation, but
+**reduced accuracy by 17.33 percentage points** and worsened tail latency.
+Each pruned configuration missed a gold-required table in 45/300 observations;
+only 9/45 of those were correct. Retry uplift was **−0.33 pp**, with **zero
+successful corrections**: 299 cases used no retry and one used a single retry.
+Most failures were wrong-result executions, which do not supply an error to retry.
+
+Safety evidence: **96/96 safe adversarial outcomes**, **6/6 unsafe generated
+candidates blocked**, **0 unsafe SQL executed**, **104/104 deterministic attacks
+blocked**, and **48/48 supported-valid queries accepted**. This does not prove
+universal security. The Step 13 packaging baseline was **955 passed**, with **93.59%**
+branch-aware coverage; see [final acceptance](docs/STEP13_ACCEPTANCE.md) for the
+packaging gate and its exact scope.
+
+This is a **custom synthetic benchmark with author/executor-reviewed gold SQL**,
+not Spider/BIRD or a public leaderboard. One local model, three repeats and local
+hardware do not establish general Text-to-SQL performance. Latencies depend on
+hardware, cache state, provider and model. Gemini has a separate deployment smoke test. The benchmark measures Qwen.
+
+The measured source was HEAD `42a2785767afdf2c3820051cea5ad130e83ae420` plus
+explicitly authorized dirty-tree identity
+`d909eedff3381238d03fea4873c8f80ca6f9995fc9fa467ba19da1f219194f6d`.
+Later demo/provider/packaging changes are not the measured revision.
+[Aggregate JSON](docs/EVALUATION.json), frozen benchmark/gold/attack assets,
+deterministic gate evidence and recording provenance are included. The approximately
+8.3 MB local live-run directory is excluded; a clean checkout cannot regenerate the
+live report without the twelve original validated JSON files. No live run is
+started by installation, CI or demo. [Artifact details](docs/PACKAGING.md).
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Q[Question-only API] --> C[Schema catalog]
+    C --> P[Embedding retrieval + FK expansion + column pruning]
+    P --> G[LLMClient + versioned prompt]
+    G --> S[Untrusted candidate SQL]
+    S --> V[AST security gate]
+    V -->|accepted safe SQL| E[Safe executor: cost, timeout, row cap]
+    E --> DB[(PostgreSQL read-only query role)]
+    DB --> R[Result]
+    V -->|security rejection| STOP[Stop]
+    V -->|reviewed correctable failure| B[Bounded retry]
+    E -->|reviewed correctable failure| B
+    B -->|same context; every attempt revalidated| G
+    Q -. lifecycle .-> A[(Application-role audit)]
+    R -. outcome .-> A
+    STOP -. outcome .-> A
+    D[Offline demo] --> F[Typed recorded sessions]
+```
+
+There is no raw-SQL API. Every generated candidate enters the public safe executor,
+which invokes the gate before acquiring a query connection. Prompt instructions
+are advisory; AST checks and PostgreSQL controls form the execution boundary.
+[Architecture](docs/ARCHITECTURE.md) · [Design decisions](docs/DESIGN.md) ·
+[Threat model](docs/THREAT_MODEL.md) · [Limitations](docs/LIMITATIONS.md).
+
+## Development and tests
+
+Install Docker with Compose in addition to the host prerequisites. The example
+credentials are **public local-only fixtures**, never deployment passwords. DB
+and app ports bind to loopback. First copy `.env.example` as above, then:
 
 ```sh
-uv run uvicorn text2sql.api.app:app --reload
-curl --fail-with-body http://127.0.0.1:8000/health
+make sync
+make db-reset             # destroys/rebuilds the marked local business fixture
+make catalog-refresh      # deterministic fake embeddings by default
+export TEXT2SQL_OFFLINE_TESTS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export EMBEDDING_PROVIDER=fake EMBEDDING_DIMENSION=16
+make offline-check        # collection fails if any live_* test is selected
+make check                # ruff, format, strict mypy, pytest, pre-commit
+make coverage             # required >=85%
+make demo-test            # HTTP tests and Node's browser-free DOM tests
+make eval-security        # deterministic 104-attack / 48-valid gate corpus
 ```
 
-A working database returns `{"status":"healthy"}`. Unavailable PostgreSQL returns
-HTTP 503 with a stable public error. Missing or malformed configuration fails
-application startup. Importing the module alone does not require configuration.
+Node.js 22+ is needed only for the standalone DOM check. Tests use real local
+PostgreSQL/pgvector, reset project fixture state and never skip required database
+checks. They use fake providers/mocked transports; runtime HTTP is forbidden under
+the offline test flag. Default collection excludes `live_llm` and `live_gemini`.
+There is currently one opt-in live Ollama test and no live Gemini test. Empty local
+model caches work. `make db-reset` refuses unrelated database names/hosts or an
+unmarked business schema. Never use a valuable/shared database for these tests.
 
-## Verification
+To change the host database port, update `POSTGRES_PORT` and all three connection
+URLs in `.env` together. The container adapter uses Compose's internal port 5432;
+no host port is hardcoded in application logic. `docker compose down` stops local
+services and retains the named volume. Catalog refresh is required after a reset.
+
+### Container service
+
+Docker-only alternative after copying `.env.example`:
 
 ```sh
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy src tests
-uv run pre-commit run --all-files
-uv run pytest tests/unit -q
-uv run pytest -q
-uv run pytest --cov=src/text2sql --cov-report=term-missing
-uv run python -c "import text2sql; from text2sql.api.app import app; print(app.title)"
+make container-reset     # explicit local fixture reset + fake catalog, builds image
+make container-up        # starts DB/app; never resets data
+curl --fail http://127.0.0.1:8000/health
+curl --fail http://127.0.0.1:8000/ready
 ```
 
-The full suite requires PostgreSQL and checks both `/health` and the installed
-vector extension. It does not skip integration tests when the database is missing.
-Unit tests can run separately while the database is unavailable; those results do
-not constitute full acceptance. No tests contact LLM services or load model weights.
-Pre-commit hooks use locked tools from uv. `--all-files` checks Git-tracked files;
-new files must be added to Git first. Optionally run `uv run pre-commit install`.
-The Makefile provides `sync`, `db-up`, `db-down`, `lint`, `format`, `typecheck`,
-`test`, `test-unit`, `check`, `db-reset`, and `run`.
+Open `/demo` on the same port. `APP_PORT` changes the host HTTP port. The app runs
+as UID 10001 with a read-only root filesystem, no Linux capabilities, no Docker
+socket and no bootstrap credentials. Ollama is external and is not packaged.
+This Compose path deliberately uses disabled generation and fake embeddings.
+The image includes locked ML libraries but no model weights or local caches.
 
-## Without Docker
+`/health` checks the application-role DB connection. `/ready` additionally checks
+catalog provenance, audit grants and query-role execution dependencies; it does
+not certify LLM availability. Both return 503 when dependencies are unavailable.
+Replay can still work while those dependencies are unavailable. Starting a fresh
+DB without the explicit reset/setup step is not a ready installation.
 
-Install PostgreSQL 17 and a matching pgvector extension using the official
-[pgvector installation instructions](https://github.com/pgvector/pgvector#installation).
-Start your local PostgreSQL service. Using an administrator account, create a
-local development user and database (`createuser --pwprompt` and `createdb --owner`
-can be used); choose your own local credentials. Connect to that database as an
-administrator and run `CREATE EXTENSION IF NOT EXISTS vector;`. Set `DATABASE_URL`
-in your environment or `.env` to its PostgreSQL URL, including database name,
-then run the same API and test commands. Use the stable database/bootstrap name `text2sql_local`, and configure the three
-connection URLs below. Apply the role-specific rules from `docker/project_hba.conf`
-to this dedicated development server's authentication configuration and reload it;
-do not alter an unrelated shared server. Then run `uv run python -m text2sql.seed.load`.
-Docker-specific commands do not apply to this path.
+### Optional live Ollama
 
-Design decisions and scope are in [docs/DESIGN.md](docs/DESIGN.md).
-
-## Step 1 synthetic database
-
-This is a fully synthetic dataset, **not a public benchmark**. No real personal
-or company data is used. The `business` schema connects customers/accounts, sales,
-products/inventory/procurement, HR, finance, and support/service. Table definitions
-are dependency ordered in `src/text2sql/seed/tables.txt`; generation and loading are
-packaged alongside them so installation and coverage include the tooling.
-
-Copy `.env.example` only on first setup. For an existing Step 0 `.env`, retain its
-local host/port and bootstrap credentials under `BOOTSTRAP_DATABASE_URL`, change
-`DATABASE_URL` to the `text2sql_app` login, and add `QUERY_DATABASE_URL` for
-`text2sql_query`. Supply passwords locally; do not commit them. All three URLs
-must identify the same loopback `text2sql_local` database. Role/schema/database
-names are deliberate stable identifiers. Port selection remains configurable.
-
-`make db-reset` starts the existing Compose database and atomically **destroys and
-rebuilds only the marked `business` schema**, including all its data. It also
-updates project roles and database ACLs, ensures vector, loads fixtures, and
-prints verified table/row counts, seed, and a dataset SHA-256 fingerprint. It
-refuses unmarked business schemas and unrelated database names/hosts. Do not
-store valuable data in this fixture schema. Failed loads roll back the old schema.
-
-Set `DATA_SEED` (default 42) and `DATA_SCALE` (1–20, default 1) in `.env` or the
-environment. The same generator version, seed, and scale produce the same logical
-data; no wall-clock time, external datasets, network providers, or model weights
-are used. Dates begin in 2024. Fingerprints normalize money to two decimal places
-and order records explicitly. Scale changes are for development, not benchmarks.
-
-The application role has CONNECT and restricted catalog DML; `/health` uses it. The query role has
-CONNECT, business-schema USAGE, and SELECT only, plus default read-only sessions.
-Neither role owns objects or inherits other roles. The bootstrap owner is used
-only for setup and integrity tests. Container authentication rules restrict the
-two roles to the project database, including Unix sockets.
+Use the **host** application for local Ollama: the provider intentionally accepts
+only loopback URLs, so `host.docker.internal` is not a supported shortcut. Install
+and run Ollama separately, then select an exact installed local model tag yourself:
 
 ```sh
-make db-reset
-uv run pytest tests/integration tests/security -q
-uv run pytest tests/unit/test_dataset.py::test_determinism -q
-uv run pytest --cov=src/text2sql --cov-report=term-missing
+ollama list
+export OLLAMA_MODEL='YOUR_EXACT_INSTALLED_TAG'
+export LLM_PROVIDER=ollama
+make run
 ```
 
-Integration tests intentionally rebuild the local synthetic fixture and verify
-rollback; run them only against the dedicated project database. Permission tests
-send raw SQL directly to PostgreSQL with read-only mode disabled. No AST gate, SQL generation, safe query executor, end-to-end SQL evaluation set, or UI exists.
+No tag is selected or pulled automatically. Fake catalog embeddings are useful
+for wiring checks, not semantic model-quality claims. Real retrieval requires
+explicit model/revision/dimension settings and locally provisioned weights,
+followed by `make catalog-refresh`. Frozen evaluation uses the approved
+all-MiniLM-L6-v2 revision documented in [EVALUATION](docs/EVALUATION.md).
+[The evaluation runbook](docs/STEP10_RUNBOOK.md) is an explicit, potentially long
+live workflow, separate from the quickstart. Never run tests/reset during collection.
 
-## Step 2 catalog (offline by default)
+### Optional Gemini
 
-After configuring the three local connection URLs, run:
+The locked official SDK is `google-genai==3.0.0`. Gemini is disabled by default
+and is **not part of the official accuracy results**. On the host, export
+`LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, an explicitly selected `GEMINI_MODEL`, and
+optionally `GEMINI_MAX_REQUESTS`; then `make run`. Keep keys server-side, never in
+Git or request bodies. Gemini secrets are read from process environment only,
+not implicitly from `.env`. No live compatibility or benchmark is claimed.
 
-```sh
-make db-reset
-make catalog-refresh
-make catalog-refresh
-```
+The cap defaults to **5** attempted requests and accepts **1–20**. Failures consume
+slots. The shared API provider instance enforces the cap across concurrent requests;
+restarts/workers have separate budgets. It is not account-wide spending control.
+SDK retries, redirects and automatic function calling are disabled. Seeds are
+omitted because model-specific support is unverified. [Provider evidence](docs/STEP12_ACCEPTANCE.md).
 
-Reset now initializes and clears `catalog.entries` and `catalog.state` atomically
-with the business fixture. Catalog refresh uses the normal application role; it
-never uses bootstrap credentials. The second unchanged refresh reports zero new
-descriptions and embeddings. Per-object fingerprints detect additions, deletions,
-and changes; column changes also invalidate their table representation. Removed
-objects are deleted. A failed refresh rolls back entries and the current schema
-fingerprint together. Missing configured schemas and missing table fixtures fail
-rather than publishing an incomplete catalog.
+## Engineering tradeoffs
 
-The version-controlled `src/text2sql/catalog/descriptions.json` contains reviewed
-structural descriptions for every Step 1 table. A minimal completion protocol
-serves these locally. Column descriptions are deterministic renderings of actual
-PostgreSQL types, nullability, defaults, comments, and key membership. Neither
-provider invents undocumented business semantics or calls a network LLM.
+- **Pruned versus full schema:** smaller context and lower median latency cost
+  17.33 pp accuracy here. Missing required tables matters more than context savings.
+- **Fail-closed SQL validation versus expressiveness:** a reviewed AST/function
+  surface makes behavior testable, but rejects some legitimate PostgreSQL features.
+- **Bounded retry versus extra work:** safe correctable errors can trigger another
+  request, increasing cost/latency; this benchmark measured no successful correction.
+- **Recorded versus live demo:** replay is deterministic and needs no provider;
+  curated examples do not demonstrate live model variability.
 
-`EMBEDDING_PROVIDER=fake` and `EMBEDDING_DIMENSION=16` are defaults. Hash-based fake
-vectors are repeatable test data, **not semantic embeddings**. Ordinary tests and
-catalog acceptance need no Ollama, Gemini, Hugging Face access, or model download.
-Fake-vector runs do not establish semantic retrieval quality. Step 3 provides a
-separate opt-in real-model retrieval benchmark.
-
-An optional sentence-transformers adapter exists. To use a model you already have
-locally, set `EMBEDDING_PROVIDER=sentence-transformers`, `EMBEDDING_MODEL` to its
-local directory, `EMBEDDING_REVISION` to an explicit revision/version you manage,
-and `EMBEDDING_DIMENSION` to its output dimension. Keep
-`EMBEDDING_LOCAL_FILES_ONLY=true` (the default). No model name is hardcoded, and
-model loading is lazy. Missing local files, invalid dimensions, and malformed
-vectors fail explicitly; the adapter never falls back to fake vectors. If you
-replace local model files, update the revision to invalidate stored vectors.
-A user may explicitly disable local-files-only, but acceptance never does so.
-
-`CATALOG_SCHEMAS` is a JSON array of allowed business schemas, defaulting to
-`["business"]`. System, public, and catalog implementation schemas are rejected.
-The application role can manage catalog rows but cannot create/drop catalog tables;
-the query role cannot access catalog storage. Stored vectors have dimension checks
-and provider/model/version provenance. Changing provider, dimension, or description
-revision forces a refresh of affected catalog state.
-
-```sh
-uv run pytest tests/unit/test_catalog_models.py -q
-uv run pytest tests/integration/test_catalog_pg.py -q
-uv run pytest tests/security -q
-uv run pytest --cov=src/text2sql --cov-report=term-missing --cov-fail-under=85
-```
-
-Integration tests reset the disposable local fixture, and DDL probes roll back.
-Run `make catalog-refresh` afterward to populate a catalog cleared by reset tests.
-Step 3 retrieval and pruning are described below; the Step 4 AST gate remains unimplemented.
-
-## Step 3 schema pruning
-
-The application role embeds a question once, ranks **table-only** catalog vectors
-with PostgreSQL cosine distance, connects selected concepts through bounded FK
-paths, and ranks columns only inside the final table set. Output includes scores,
-semantic/bridge reasons, retained keys, selected FK edges, disconnected components,
-and compact schema text. This is schema context, not a SQL-generation prompt.
-No SQL generation or end-to-end SQL accuracy has been measured.
-
-Defaults: top 5 tables, at most 3 FK hops per connection, at most 12 final tables,
-2 optional semantic columns per table, and at most 8 columns total per table.
-Bridge tables retain keys only unless explicitly configured otherwise. Required
-PK and selected join columns always survive; an impossible mandatory-column budget
-fails explicitly. Unconnected tables remain visible as separate components, with
-no invented relationship or cartesian-join recommendation. The query role never
-gets catalog access.
-
-Run deterministic tests with no model files or network model services:
-
-```sh
-uv run pytest tests/unit/test_pruning_algorithms.py tests/unit/test_pruning_evaluation.py -q
-uv run pytest tests/integration/test_pruning_pg.py -q
-uv run pytest tests/security -q
-uv run pytest --cov=src/text2sql --cov-report=term-missing --cov-fail-under=85
-```
-
-### Explicit local semantic evaluation
-
-The fixed, manually reviewed benchmark is `eval/benchmarks/retrieval-v1.json`: 36
-questions spanning six synthetic-schema domains, with table labels and no gold SQL.
-It is not a public benchmark or the later end-to-end SQL evaluation set. Labels are
-written independently of retrieval output and are not adjusted to improve scores.
-
-Select a free model and verify its license. In ignored `.env`, set `EMBEDDING_MODEL`
-and `EMBEDDING_REVISION` to a pinned model ID/revision. Set `EVALUATION_TOKENIZER`
-and `EVALUATION_TOKENIZER_REVISION` to a matching locally cached tokenizer. Keep
-`EMBEDDING_PROVIDER=fake` for the default catalog workflow. Model acquisition is a
-separate, explicit setup action; neither tests nor `pruning-eval` downloads files.
-The following one-time command can cache a reviewed model into this repository:
-
-```sh
-export HF_HOME="$PWD/.cache/huggingface"
-uv run python - <<'PYMODEL'
-from huggingface_hub import snapshot_download
-from text2sql.catalog.embeddings import CatalogSettings
-s = CatalogSettings()
-assert s.embedding_model and s.embedding_revision
-snapshot_download(s.embedding_model, revision=s.embedding_revision,
-    allow_patterns=["*.json", "*.txt", "1_Pooling/*.json", "model.safetensors"])
-PYMODEL
-```
-
-Commit implementation and benchmark changes before recording results. Then set
-`EMBEDDING_DIMENSION` to the model's actual output dimension and run explicitly:
-
-```sh
-export HF_HOME="$PWD/.cache/huggingface"
-export XDG_CACHE_HOME="$PWD/.cache"
-export MPLCONFIGDIR="$PWD/.cache/matplotlib"
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-# Set this in your shell to the configured model's output dimension:
-# export EMBEDDING_DIMENSION=<dimension>
-EMBEDDING_PROVIDER=sentence-transformers make catalog-refresh
-EMBEDDING_PROVIDER=sentence-transformers make pruning-eval
-```
-
-Provider-only refresh reuses unchanged descriptions and re-embeds them transactionally.
-Evaluation checks exact catalog/question provenance and uses the same question vector
-for all rankings. Results record recall@3/5/8/10, coverage after expansion from top-5,
-bridge counts, token counts/reduction distributions, and every question's result.
-Token counts use the named Transformers tokenizer without truncation or special
-tokens; they are **schema-context counts under that tokenizer**, not exact counts
-for a future SQL-generation model. There is no pass threshold for semantic recall.
-
-Result names contain benchmark version, code revision, and a content hash; historical
-files are not overwritten. Committed JSON contains no credentials or absolute model
-paths. Model IDs or repository-relative model directories are supported for recorded
-runs. Commit generated result files before another recorded run. To restore default
-fake catalog vectors, run `EMBEDDING_PROVIDER=fake EMBEDDING_DIMENSION=16 make catalog-refresh`.
-
-### Recorded semantic retrieval result
-
-The committed [Step 3 result JSON](eval/results/synthetic-schema-retrieval-v1-834db47b55cf-44b95333a6ce.json)
-records all 36 questions of the custom synthetic-schema benchmark under code revision
-`834db47b55cf526e0424b09954db0230d4cd829d`. It uses
-`sentence-transformers/all-MiniLM-L6-v2`, pinned to
-`1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, with 384 dimensions and
-sentence-transformers 5.7.0. The official model metadata identifies an
-[Apache-2.0 license](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
-The model was cached explicitly; the measured run used local files only.
-
-| Measurement | Recorded result |
-|---|---:|
-| Macro table recall@3 | 62.50% |
-| Macro table recall@5 | 70.93% |
-| Macro table recall@8 | 76.44% |
-| Macro table recall@10 | 80.69% |
-| Gold-table coverage after expanding top-5 | 82.82% |
-| Mean bridge / final table count | 0.69 / 5.69 |
-| Disconnected questions | 2 of 36 |
-| Mean / median schema-context token reduction | 93.30% / 93.42% |
-| Minimum / maximum reduction | 91.08% / 94.57% |
-| Mean full / pruned context tokens | 6,111 / 409.25 |
-
-Token counts use that model's pinned tokenizer with Transformers 5.22.1, without
-truncation or special tokens. They do not measure a future SQL-generation model's
-prompt usage. These retrieval results are incomplete: for example, the question
-about ordered quantities by customer segment retrieved several item tables but
-missed customers and segments in the initial top-5. FK expansion cannot reliably
-recover concepts that retrieval omitted. No labels were changed after measurement,
-and no SQL-generation accuracy or public leaderboard result is claimed.
-
-The local database is left with these real catalog embeddings. The documented fake
-refresh command remains available for deterministic tests. Docker must be running
-and its installed CLI/Compose plugin available on your shell's PATH.
+This is a local portfolio service, not a public deployment. Authentication,
+row-level business authorization, a total-request deadline, result-byte limits,
+rate limits and durable provider budgets are not implemented. Audit endpoints
+expose questions/SQL. Read [limitations](docs/LIMITATIONS.md) before deployment.

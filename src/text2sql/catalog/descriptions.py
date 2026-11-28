@@ -1,21 +1,18 @@
 """Minimal completion protocol and reviewed, offline description provider."""
 
 from importlib.resources import files
-from typing import Protocol
+from typing import overload
 
 from pydantic import TypeAdapter
 
 from text2sql.catalog.models import CatalogObject, canonical, digest
 from text2sql.errors import AppError
+from text2sql.llm.client import LLMClient, Message, Request, Response
 
 
 class CatalogError(AppError):
     def __init__(self, message: str) -> None:
         super().__init__(code="catalog_error", public_message=message, status_code=503)
-
-
-class LLMClient(Protocol):
-    def complete(self, prompt: str) -> str: ...
 
 
 class FixtureClient:
@@ -29,11 +26,26 @@ class FixtureClient:
         )
         self.calls = 0
 
-    def complete(self, prompt: str) -> str:
+    @overload
+    def complete(self, prompt: str) -> str: ...
+
+    @overload
+    def complete(self, prompt: Request) -> Response: ...
+
+    def complete(self, prompt: str | Request) -> str | Response:
+        key = prompt if isinstance(prompt, str) else prompt.messages[0].content
         self.calls += 1
-        if prompt not in self.fixtures or not self.fixtures[prompt].strip():
+        if key not in self.fixtures or not self.fixtures[key].strip():
             raise CatalogError("A reviewed table description is missing.")
-        return self.fixtures[prompt]
+        if isinstance(prompt, str):
+            return self.fixtures[key]
+        return Response(
+            text=self.fixtures[key],
+            provider="fake",
+            model="catalog-fixture",
+            temperature=prompt.temperature,
+            seed=prompt.seed,
+        )
 
 
 class Describer:
@@ -45,7 +57,16 @@ class Describer:
     def describe(self, obj: CatalogObject) -> str:
         self.calls += 1
         if obj.column is None:
-            text = self.client.complete(f"{obj.table.schema_name}.{obj.table.name}")
+            text = self.client.complete(
+                Request(
+                    messages=(
+                        Message(
+                            role="user",
+                            content=f"{obj.table.schema_name}.{obj.table.name}",
+                        ),
+                    )
+                )
+            ).text
             table = obj.table
             structure = "; ".join(
                 f"{col.name}: {col.type}, "

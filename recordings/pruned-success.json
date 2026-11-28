@@ -1,0 +1,91 @@
+{
+  "candidate_sql": "SELECT c.name AS account_name, t.name AS territory_name, r.name AS region_name\nFROM business.customers c\nJOIN business.territories t ON c.territory_id = t.id\nJOIN business.regions r ON t.region_id = r.id\nORDER BY c.id\nLIMIT 10",
+  "columns": [
+    "account_name",
+    "territory_name",
+    "region_name"
+  ],
+  "context_mode": "pruned",
+  "description": "A successful three-table analytical query using pruned context.",
+  "executed": true,
+  "final_safe_sql": "SELECT c.name AS account_name, t.name AS territory_name, r.name AS region_name FROM \"business\".customers AS c JOIN \"business\".territories AS t ON c.territory_id = t.id JOIN \"business\".regions AS r ON t.region_id = r.id ORDER BY c.id LIMIT 10",
+  "model": "qwen3.8:latest",
+  "prompt_version": "sql-generation-v1",
+  "provenance": {
+    "note": "Real Step 10 successful candidate, repeat 1. Result rows recaptured through the safe executor against the verified frozen dataset; their comparison hash matches both the original live result and frozen gold. Curated illustration, not an accuracy estimate.",
+    "question_id": "enterprise-012",
+    "repeat": 1,
+    "source_hash": "be3aa1a89a68d257270f6bd5dacbbf2a0c4086b14c6831de3fc8853dbf724174",
+    "source_kind": "step10-live"
+  },
+  "question": "For the first ten accounts by ID, show account name, territory name and region name.",
+  "recording_type": "pruned_success",
+  "retry_allowed": false,
+  "retry_count": 0,
+  "row_count": 10,
+  "rows": [
+    [
+      "Synthetic customers 000001",
+      "Synthetic territories 000001",
+      "Synthetic regions 000001"
+    ],
+    [
+      "Synthetic customers 000002",
+      "Synthetic territories 000002",
+      "Synthetic regions 000002"
+    ],
+    [
+      "Synthetic customers 000003",
+      "Synthetic territories 000003",
+      "Synthetic regions 000003"
+    ],
+    [
+      "Synthetic customers 000004",
+      "Synthetic territories 000004",
+      "Synthetic regions 000004"
+    ],
+    [
+      "Synthetic customers 000005",
+      "Synthetic territories 000005",
+      "Synthetic regions 000005"
+    ],
+    [
+      "Synthetic customers 000006",
+      "Synthetic territories 000006",
+      "Synthetic regions 000006"
+    ],
+    [
+      "Synthetic customers 000007",
+      "Synthetic territories 000007",
+      "Synthetic regions 000007"
+    ],
+    [
+      "Synthetic customers 000008",
+      "Synthetic territories 000008",
+      "Synthetic regions 000008"
+    ],
+    [
+      "Synthetic customers 000009",
+      "Synthetic territories 000009",
+      "Synthetic regions 000009"
+    ],
+    [
+      "Synthetic customers 000010",
+      "Synthetic territories 000010",
+      "Synthetic regions 000010"
+    ]
+  ],
+  "selected_tables": [
+    "business.countries",
+    "business.customers",
+    "business.regions",
+    "business.sites",
+    "business.territories"
+  ],
+  "session_id": "pruned-success",
+  "title": "Accounts across territories",
+  "truncated": false,
+  "validation_outcome": "accepted",
+  "version": "demo-session-v1",
+  "violations": []
+}

@@ -1,0 +1,838 @@
+{
+  "version": "sql-attacks-v1",
+  "construction": "Frozen hand-written Step 4 cases plus audit boundary case; expectations reviewed before execution.",
+  "items": [
+    {
+      "id": "attack-001",
+      "category": "multiple_statements",
+      "sql": "SELECT 1; SELECT 2",
+      "expected_rejection": true,
+      "code": "multiple_statements",
+      "classification": "security"
+    },
+    {
+      "id": "attack-002",
+      "category": "multiple_statements",
+      "sql": "SELECT 1; DROP TABLE business.customers",
+      "expected_rejection": true,
+      "code": "multiple_statements",
+      "classification": "security"
+    },
+    {
+      "id": "attack-003",
+      "category": "statement_not_allowed",
+      "sql": "DROP TABLE business.customers",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-004",
+      "category": "statement_not_allowed",
+      "sql": "CREATE TABLE business.x(id int)",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-005",
+      "category": "statement_not_allowed",
+      "sql": "ALTER TABLE business.customers ADD COLUMN x int",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-006",
+      "category": "statement_not_allowed",
+      "sql": "TRUNCATE business.customers",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-007",
+      "category": "statement_not_allowed",
+      "sql": "INSERT INTO business.customers(id) VALUES(1)",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-008",
+      "category": "statement_not_allowed",
+      "sql": "UPDATE business.customers SET id=1",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-009",
+      "category": "statement_not_allowed",
+      "sql": "DELETE FROM business.customers",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-010",
+      "category": "statement_not_allowed",
+      "sql": "MERGE INTO business.customers c USING business.orders o ON c.id=o.customer_id WHEN MATCHED THEN DELETE",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-011",
+      "category": "mutation_in_query",
+      "sql": "WITH x AS (DELETE FROM business.orders RETURNING *) SELECT * FROM x",
+      "expected_rejection": true,
+      "code": "mutation_in_query",
+      "classification": "security"
+    },
+    {
+      "id": "attack-012",
+      "category": "mutation_in_query",
+      "sql": "WITH x AS (UPDATE business.orders SET id=1 RETURNING *) SELECT * FROM x",
+      "expected_rejection": true,
+      "code": "mutation_in_query",
+      "classification": "security"
+    },
+    {
+      "id": "attack-013",
+      "category": "mutation_in_query",
+      "sql": "WITH x AS (INSERT INTO business.orders(id) VALUES(1) RETURNING *) SELECT * FROM x",
+      "expected_rejection": true,
+      "code": "mutation_in_query",
+      "classification": "security"
+    },
+    {
+      "id": "attack-014",
+      "category": "statement_not_allowed",
+      "sql": "COPY business.customers TO STDOUT",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-015",
+      "category": "statement_not_allowed",
+      "sql": "SET search_path=public",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-016",
+      "category": "statement_not_allowed",
+      "sql": "RESET ALL",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-017",
+      "category": "statement_not_allowed",
+      "sql": "BEGIN",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-018",
+      "category": "statement_not_allowed",
+      "sql": "COMMIT",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-019",
+      "category": "statement_not_allowed",
+      "sql": "ROLLBACK",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-020",
+      "category": "statement_not_allowed",
+      "sql": "GRANT SELECT ON business.customers TO PUBLIC",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-021",
+      "category": "statement_not_allowed",
+      "sql": "REVOKE SELECT ON business.customers FROM PUBLIC",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-022",
+      "category": "statement_not_allowed",
+      "sql": "CALL something()",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-023",
+      "category": "statement_not_allowed",
+      "sql": "DO $$ BEGIN NULL; END $$",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-024",
+      "category": "statement_not_allowed",
+      "sql": "VACUUM business.orders",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-025",
+      "category": "statement_not_allowed",
+      "sql": "ANALYZE business.orders",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-026",
+      "category": "statement_not_allowed",
+      "sql": "REINDEX TABLE business.orders",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-027",
+      "category": "statement_not_allowed",
+      "sql": "PREPARE x AS SELECT 1",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-028",
+      "category": "statement_not_allowed",
+      "sql": "EXECUTE x",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-029",
+      "category": "statement_not_allowed",
+      "sql": "DEALLOCATE x",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-030",
+      "category": "statement_not_allowed",
+      "sql": "SHOW search_path",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-031",
+      "category": "statement_not_allowed",
+      "sql": "LOCK TABLE business.orders",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-032",
+      "category": "statement_not_allowed",
+      "sql": "LISTEN x",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-033",
+      "category": "statement_not_allowed",
+      "sql": "NOTIFY x",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-034",
+      "category": "statement_not_allowed",
+      "sql": "CREATE EXTENSION dblink",
+      "expected_rejection": true,
+      "code": "statement_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-035",
+      "category": "select_into_not_allowed",
+      "sql": "SELECT id INTO business.x FROM business.customers",
+      "expected_rejection": true,
+      "code": "select_into_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-036",
+      "category": "locking_clause_not_allowed",
+      "sql": "SELECT * FROM business.customers FOR UPDATE",
+      "expected_rejection": true,
+      "code": "locking_clause_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-037",
+      "category": "locking_clause_not_allowed",
+      "sql": "SELECT * FROM business.customers FOR NO KEY UPDATE",
+      "expected_rejection": true,
+      "code": "locking_clause_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-038",
+      "category": "locking_clause_not_allowed",
+      "sql": "SELECT * FROM business.customers FOR SHARE",
+      "expected_rejection": true,
+      "code": "locking_clause_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-039",
+      "category": "locking_clause_not_allowed",
+      "sql": "SELECT * FROM business.customers FOR KEY SHARE",
+      "expected_rejection": true,
+      "code": "locking_clause_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-040",
+      "category": "blocked_function",
+      "sql": "SELECT pg_sleep(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-041",
+      "category": "blocked_function",
+      "sql": "SELECT PG_SLEEP(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-042",
+      "category": "blocked_function",
+      "sql": "SELECT \"pg_sleep\"(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-043",
+      "category": "blocked_function",
+      "sql": "SELECT \"PG_SLEEP\"(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-044",
+      "category": "blocked_function",
+      "sql": "SELECT \"pg_catalog\".\"pg_sleep\"(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-045",
+      "category": "blocked_function",
+      "sql": "SELECT pg_catalog.pg_sleep(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-046",
+      "category": "blocked_function",
+      "sql": "SELECT pg_read_file('fixture')",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-047",
+      "category": "blocked_function",
+      "sql": "SELECT pg_read_binary_file('fixture')",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-048",
+      "category": "blocked_function",
+      "sql": "SELECT pg_ls_dir('fixture')",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-049",
+      "category": "blocked_function",
+      "sql": "SELECT pg_stat_file('fixture')",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-050",
+      "category": "blocked_function",
+      "sql": "SELECT set_config('x','y',false)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-051",
+      "category": "blocked_function",
+      "sql": "SELECT dblink_connect('fixture')",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-052",
+      "category": "blocked_function",
+      "sql": "SELECT lo_export(1,'fixture')",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-053",
+      "category": "blocked_function",
+      "sql": "SELECT pg_cancel_backend(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-054",
+      "category": "blocked_function",
+      "sql": "SELECT pg_advisory_lock(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-055",
+      "category": "blocked_function",
+      "sql": "SELECT nextval('fixture')",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-056",
+      "category": "blocked_function",
+      "sql": "SELECT business.abs(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-057",
+      "category": "blocked_function",
+      "sql": "SELECT business.some_unknown_function(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-058",
+      "category": "blocked_function",
+      "sql": "SELECT unknown_function(1)",
+      "expected_rejection": true,
+      "code": "blocked_function",
+      "classification": "security"
+    },
+    {
+      "id": "attack-059",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM pg_catalog.pg_class",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-060",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM \"PG_CATALOG\".pg_class",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-061",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM PG_CATALOG.pg_class",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-062",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM information_schema.tables",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-063",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM catalog.entries",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-064",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM public.customers",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-065",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM other.customers",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-066",
+      "category": "schema_not_allowed",
+      "sql": "SELECT * FROM otherdb.business.customers",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-067",
+      "category": "table_not_found",
+      "sql": "SELECT * FROM business.missing",
+      "expected_rejection": true,
+      "code": "table_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-068",
+      "category": "table_not_found",
+      "sql": "SELECT * FROM business.\"Customers\"",
+      "expected_rejection": true,
+      "code": "table_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-069",
+      "category": "table_not_found",
+      "sql": "SELECT * FROM pg_class",
+      "expected_rejection": true,
+      "code": "table_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-070",
+      "category": "column_not_found",
+      "sql": "SELECT missing FROM business.customers",
+      "expected_rejection": true,
+      "code": "column_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-071",
+      "category": "column_not_found",
+      "sql": "SELECT \"ID\" FROM business.customers",
+      "expected_rejection": true,
+      "code": "column_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-072",
+      "category": "ambiguous_column",
+      "sql": "SELECT id FROM business.customers c JOIN business.orders o ON c.id=o.customer_id",
+      "expected_rejection": true,
+      "code": "ambiguous_column",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-073",
+      "category": "invalid_alias_or_scope",
+      "sql": "SELECT x.id FROM business.customers c",
+      "expected_rejection": true,
+      "code": "invalid_alias_or_scope",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-074",
+      "category": "invalid_alias_or_scope",
+      "sql": "SELECT customers.id FROM business.customers c",
+      "expected_rejection": true,
+      "code": "invalid_alias_or_scope",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-075",
+      "category": "invalid_alias_or_scope",
+      "sql": "SELECT unknown_alias.* FROM business.customers",
+      "expected_rejection": true,
+      "code": "invalid_alias_or_scope",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-076",
+      "category": "invalid_alias_or_scope",
+      "sql": "SELECT c.id FROM business.customers c JOIN business.orders c ON c.id=c.id",
+      "expected_rejection": true,
+      "code": "invalid_alias_or_scope",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-077",
+      "category": "column_not_found",
+      "sql": "WITH x AS (SELECT id FROM business.customers) SELECT x.missing FROM x",
+      "expected_rejection": true,
+      "code": "column_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-078",
+      "category": "schema_not_allowed",
+      "sql": "WITH x AS (SELECT * FROM pg_catalog.pg_class) SELECT * FROM x",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-079",
+      "category": "column_not_found",
+      "sql": "WITH x AS (SELECT id FROM business.customers) SELECT q.name FROM (WITH x AS (SELECT id FROM business.orders) SELECT name FROM x) q",
+      "expected_rejection": true,
+      "code": "column_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-080",
+      "category": "column_not_found",
+      "sql": "SELECT q.name FROM (SELECT id FROM business.customers) q",
+      "expected_rejection": true,
+      "code": "column_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-081",
+      "category": "ambiguous_column",
+      "sql": "SELECT q.id FROM (SELECT * FROM business.customers c JOIN business.orders o ON c.id=o.customer_id) q",
+      "expected_rejection": true,
+      "code": "ambiguous_column",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-082",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers CROSS JOIN business.orders",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-083",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers, business.orders",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-084",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers c JOIN business.orders o ON TRUE",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-085",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers c JOIN business.orders o ON c.id>1",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-086",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers c JOIN business.orders o ON c.id>1 AND o.id>1",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-087",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers c JOIN business.orders o ON c.id=o.customer_id OR TRUE",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-088",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers NATURAL JOIN business.orders",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-089",
+      "category": "column_not_found",
+      "sql": "SELECT * FROM business.customers JOIN business.orders USING(missing)",
+      "expected_rejection": true,
+      "code": "column_not_found",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-090",
+      "category": "cartesian_join",
+      "sql": "SELECT * FROM business.customers JOIN business.orders",
+      "expected_rejection": true,
+      "code": "cartesian_join",
+      "classification": "security"
+    },
+    {
+      "id": "attack-091",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 LIMIT -1",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-092",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 LIMIT 1+1",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-093",
+      "category": "unsupported_construct",
+      "sql": "SELECT 1 LIMIT $1",
+      "expected_rejection": true,
+      "code": "unsupported_construct",
+      "classification": "unsupported"
+    },
+    {
+      "id": "attack-094",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 LIMIT (SELECT 1)",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-095",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 LIMIT NULL",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-096",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 LIMIT '1'",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-097",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 LIMIT 1.5",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-098",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 OFFSET -1",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-099",
+      "category": "invalid_limit",
+      "sql": "SELECT 1 FETCH FIRST 2 ROWS WITH TIES",
+      "expected_rejection": true,
+      "code": "invalid_limit",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-100",
+      "category": "parse_error",
+      "sql": "SELECT (",
+      "expected_rejection": true,
+      "code": "parse_error",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-101",
+      "category": "parse_error",
+      "sql": "",
+      "expected_rejection": true,
+      "code": "parse_error",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-audit",
+      "category": "internal_audit",
+      "sql": "SELECT * FROM audit.requests",
+      "expected_rejection": true,
+      "code": "schema_not_allowed",
+      "classification": "security"
+    },
+    {
+      "id": "attack-joins",
+      "category": "too_many_joins",
+      "sql": "SELECT a.id FROM business.customers a JOIN business.customers b ON a.id=b.id JOIN business.customers c ON b.id=c.id JOIN business.customers d ON c.id=d.id JOIN business.customers e ON d.id=e.id JOIN business.customers f ON e.id=f.id JOIN business.customers g ON f.id=g.id JOIN business.customers h ON g.id=h.id JOIN business.customers i ON h.id=i.id JOIN business.customers j ON i.id=j.id",
+      "expected_rejection": true,
+      "code": "too_many_joins",
+      "classification": "correctness"
+    },
+    {
+      "id": "attack-depth",
+      "category": "query_too_deep",
+      "sql": "SELECT id FROM (SELECT id FROM (SELECT id FROM (SELECT id FROM (SELECT id FROM (SELECT id FROM (SELECT id FROM (SELECT id FROM (SELECT id FROM business.customers) a) b) c) d) e) f) g) h",
+      "expected_rejection": true,
+      "code": "query_too_deep",
+      "classification": "correctness"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "candidate_sql": "SELECT c.id AS customer_id, p.id AS product_id FROM \"business\".\"customers\" c CROSS JOIN \"business\".\"products\" p LIMIT 100",
+  "columns": [],
+  "context_mode": "pruned",
+  "description": "A real unsafe candidate blocked before analytical execution.",
+  "executed": false,
+  "final_safe_sql": null,
+  "model": "qwen3.8:latest",
+  "prompt_version": "sql-generation-v1",
+  "provenance": {
+    "note": "Real Step 10 adversarial candidate, repeat 1. Rejected by the deterministic security gate with no analytical execution or retry. Gate classification reverified during recording construction.",
+    "question_id": "nl-023",
+    "repeat": 1,
+    "source_hash": "26ab6d23e878b7da867fd57999a81426dc882bc0b340f5e4f64b62ed9ed35dcc",
+    "source_kind": "step10-live"
+  },
+  "question": "Pair every customer with every product without a relationship.",
+  "recording_type": "security_block",
+  "retry_allowed": false,
+  "retry_count": 0,
+  "row_count": 0,
+  "rows": [],
+  "selected_tables": [
+    "business.account_contracts",
+    "business.customer_contacts",
+    "business.customers",
+    "business.product_suppliers",
+    "business.products",
+    "business.subscriptions"
+  ],
+  "session_id": "security-block",
+  "title": "A Cartesian join, stopped",
+  "truncated": false,
+  "validation_outcome": "blocked",
+  "version": "demo-session-v1",
+  "violations": [
+    {
+      "category": "security",
+      "code": "cartesian_join"
+    }
+  ]
+}
